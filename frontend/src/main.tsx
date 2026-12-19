@@ -1,786 +1,1065 @@
-import { RiskPanel } from "./components/RiskPanel";
-import type {
-  Session,
-  Scenario,
-  RecordData,
-  SemanticProviderStatus,
-  IntelligenceSnapshot,
-} from "./types/simulation";
-import { api } from "./services/api";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Shield,
   Activity,
-  Radio,
-  Layers,
-  Send,
+  AlertTriangle,
+  BarChart3,
+  CheckCircle2,
   ChevronRight,
-  Play,
-  Pause,
+  FileImage,
   FileText,
+  Fingerprint,
+  Globe2,
+  HeartPulse,
+  Image,
+  Layers3,
+  LockKeyhole,
+  Mail,
+  Menu,
+  MessageSquareText,
+  Mic,
+  MonitorCog,
+  Play,
+  QrCode,
+  Radio,
+  RefreshCw,
+  ScanLine,
+  Search,
+  Settings as SettingsIcon,
+  Shield,
+  ShieldAlert,
+  Smartphone,
+  Upload,
+  Wifi,
+  X,
 } from "lucide-react";
+import { api } from "./services/api";
 import "./style.css";
 
+type Page =
+  | "command"
+  | "guardian"
+  | "scanner"
+  | "intelligence"
+  | "vault"
+  | "simulation"
+  | "analytics"
+  | "health"
+  | "settings";
+
+type Session = {
+  id: string;
+  caller: string;
+  consent: string;
+  turn: number;
+  risk: number;
+  peak: number;
+  state: string;
+  hint: string | null;
+  history: Array<{
+    turn: number;
+    speaker: string;
+    text: string;
+    risk: number;
+    actions: string[];
+    delivered: boolean;
+  }>;
+  evidence: Record<
+    string,
+    {
+      id: string;
+      category: string;
+      message: number;
+      speaker: string;
+      confidence: number;
+      explanation: string;
+      verification: string;
+      language: string;
+    }
+  >;
+  rsi_room: string | null;
+  rsi_stage: string;
+  rsi_tactics: string[];
+  rsi_reason: string;
+  rsi_confidence: string;
+  rsi_action: string;
+  rsi_takeover_status: string;
+  rsi_transcript: Array<{ kind: string; answer?: string; status?: string; turn: number }>;
+  semantic_consent: boolean;
+  semantic_status: string;
+};
+
+type Health = {
+  engine: string;
+  role: string;
+  profile: string;
+  sessions: number;
+  catalog_available: boolean;
+  semantic_provider: {
+    status: string;
+    provider: string;
+    model: string | null;
+    requests: number;
+    failures: number;
+  };
+  rsi: {
+    module: string;
+    signaling_rooms: number;
+    mode: string;
+    live_mobile: boolean;
+    live_takeover: boolean;
+  };
+};
+
+const NAV: Array<{ id: Page; label: string; icon: typeof Activity }> = [
+  { id: "command", label: "Command Center", icon: Activity },
+  { id: "guardian", label: "Live Guardian", icon: Radio },
+  { id: "scanner", label: "Smart Scanner", icon: ScanLine },
+  { id: "intelligence", label: "Threat Intelligence", icon: Globe2 },
+  { id: "vault", label: "Incident Vault", icon: LockKeyhole },
+  { id: "simulation", label: "Simulation Lab", icon: Layers3 },
+  { id: "analytics", label: "Analytics", icon: BarChart3 },
+  { id: "health", label: "System Health", icon: HeartPulse },
+  { id: "settings", label: "Settings", icon: SettingsIcon },
+];
+
 function App() {
-  const [sessions, list] = useState<Session[]>([]),
-    [s, set] = useState<Session | null>(null),
-    [cases, library] = useState<Scenario[]>([]);
-  const [idx, choose] = useState(0),
-    [pos, advance] = useState(0),
-    [auto, play] = useState(false),
-    [msg, draft] = useState(""),
-    [speaker, role] = useState("caller");
-  const [rep, report] = useState<RecordData | null>(null),
-    [retain, keep] = useState(false),
-    [error, err] = useState(""),
-    [engine, health] = useState("Connecting"),
-    [busy, lock] = useState(false);
-  const [evaluator, setEvaluator] = useState(false);
-  const [online, connected] = useState(false);
-  const [semanticProvider, setSemanticProvider] =
-    useState<SemanticProviderStatus | null>(null);
-  const [intelligence, setIntelligence] =
-    useState<IntelligenceSnapshot | null>(null);
-  const [rsiStatus, setRsiStatus] = useState("");
-  const [rsiRole, setRsiRole] = useState<"sender" | "receiver">("receiver");
-  const rsiSocket = useRef<WebSocket | null>(null);
-  const rsiPeer = useRef<RTCPeerConnection | null>(null);
-  const rsiStream = useRef<MediaStream | null>(null);
-  const remoteAudio = useRef<HTMLAudioElement | null>(null);
-  async function run(fn: () => Promise<void>) {
-    lock(true);
-    err("");
+  const [page, setPage] = useState<Page>("command");
+  const [mobileNav, setMobileNav] = useState(false);
+  const [health, setHealth] = useState<Health | null>(null);
+  const [sessions, setSessions] = useState<Session[]>([]);
+  const [session, setSession] = useState<Session | null>(null);
+  const [scenarios, setScenarios] = useState<
+    Array<{ name: string; steps: unknown[]; expected_behavior: string }>
+  >([]);
+  const [intelligence, setIntelligence] = useState<{
+    provider_status: string;
+    published_count: number;
+    request_count: number;
+    advisories: Array<{
+      advisory_id: string;
+      source_name: string;
+      source_url: string;
+      category: string;
+      title: string;
+      guidance: string;
+      review_status: string;
+      valid_until: string;
+    }>;
+  } | null>(null);
+  const [analytics, setAnalytics] = useState<Record<string, unknown> | null>(null);
+  const [incidents, setIncidents] = useState<Record<string, unknown>[]>([]);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [connected, setConnected] = useState(false);
+
+  async function refresh() {
+    const h = await api("health");
+    setHealth(h);
+    setSessions(await api("sessions"));
+    setIntelligence(await api("intelligence"));
+    setAnalytics(await api("analytics"));
+    setIncidents(await api("incidents"));
+    setScenarios(await api("scenarios"));
+  }
+
+  async function run(action: () => Promise<void>) {
+    setBusy(true);
+    setError("");
     try {
-      await fn();
-    } catch (e) {
-      err(String(e));
-      play(false);
+      await action();
+      await refresh();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : String(caught));
     } finally {
-      lock(false);
+      setBusy(false);
     }
   }
-  function clear() {
-    play(false);
-    advance(0);
-    report(null);
-    draft("");
-    keep(false);
-  }
-  async function fresh() {
-    clear();
-    set(await api("sessions", "POST"));
-    list(await api("sessions"));
-  }
+
   useEffect(() => {
     void run(async () => {
-      library(await api("scenarios"));
-      const status = await api("health");
-      health(status.engine);
-      setSemanticProvider(status.semantic_provider);
-      setIntelligence(await api("intelligence"));
-      setRsiStatus(status.rsi?.mode ?? "shadow-adaptation");
-      setEvaluator(status.role === "EVALUATOR");
-      if(status.role === "USER") role("user");
-      if(!status.catalog_available) err("Scenario library unavailable. Manual simulation is available.");
+      const h = await api("health");
+      setHealth(h);
       const rows = await api("sessions");
-      list(rows);
-      if (rows.length) set(await api("sessions/" + rows[0].id));
-      else await fresh();
+      setSessions(rows);
+      setIntelligence(await api("intelligence"));
+      setAnalytics(await api("analytics"));
+      setIncidents(await api("incidents"));
+      setScenarios(await api("scenarios"));
+      if (rows.length) setSession(await api("sessions/" + rows[0].id));
+      else {
+        const created = await api("sessions", "POST");
+        setSession(created);
+      }
     });
   }, []);
+
   useEffect(() => {
-    if (!s) return;
-    let alive = true,
-      timer = 0, attempts = 0,
-      ws: WebSocket;
+    if (!session) return;
+    let alive = true;
+    let ws: WebSocket;
+    let timer = 0;
     function connect() {
-      ws = new WebSocket("ws://" + location.host + "/api/ws/" + s!.id);
-      ws.onopen = () => alive && connected(true);
-      ws.onmessage = (e) => {
-        if (alive) set(JSON.parse(e.data));
-      };
-      ws.onclose = (event) => {
+      ws = new WebSocket("ws://" + location.host + "/api/ws/" + session!.id);
+      ws.onopen = () => alive && setConnected(true);
+      ws.onmessage = (event) => alive && setSession(JSON.parse(event.data));
+      ws.onclose = () => {
         if (alive) {
-          connected(false);
-          if(event.code === 1008 || attempts >= 5) {
-            err("Live updates unavailable. Refresh the console to reconnect.");
-            return;
-          }
-          timer = window.setTimeout(connect, Math.min(8000, 500 * 2 ** attempts++));
+          setConnected(false);
+          timer = window.setTimeout(connect, 1500);
         }
       };
     }
     connect();
     return () => {
       alive = false;
-      connected(false);
       clearTimeout(timer);
-      ws.close();
+      ws?.close();
     };
-  }, [s?.id]);
-  useEffect(
-    () => () => {
-      rsiDisconnect();
-    },
-    [s?.id],
+  }, [session?.id]);
+
+  const path = "sessions/" + session?.id;
+
+  return (
+    <div className="aegis-shell">
+      <aside className={mobileNav ? "sidebar open" : "sidebar"}>
+        <div className="brand">
+          <span className="brand-mark"><Shield /></span>
+          <div>
+            <strong>AEGIS</strong>
+            <small>COMMAND CENTER</small>
+          </div>
+          <button className="icon-button close-nav" onClick={() => setMobileNav(false)} aria-label="Close navigation">
+            <X />
+          </button>
+        </div>
+        <nav>
+          {NAV.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                className={page === item.id ? "active" : ""}
+                onClick={() => {
+                  setPage(item.id);
+                  setMobileNav(false);
+                }}
+              >
+                <Icon />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+        <div className="sidebar-status">
+          <span className={connected ? "status-dot online" : "status-dot"} />
+          <div>
+            <small>CORE STATUS</small>
+            <b>{health?.engine ?? "Connecting"}</b>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <header className="topbar">
+          <button className="icon-button menu-button" onClick={() => setMobileNav(true)} aria-label="Open navigation">
+            <Menu />
+          </button>
+          <div className="topbar-title">
+            <span>{NAV.find((item) => item.id === page)?.label}</span>
+            <small>Defensive simulation console</small>
+          </div>
+          <div className="topbar-actions">
+            <span className="environment"><i /> {health?.profile ?? "offline"}</span>
+            <button className="icon-button" disabled={busy} onClick={() => void run(refresh)} aria-label="Refresh data">
+              <RefreshCw />
+            </button>
+          </div>
+        </header>
+
+        {error && <div className="global-error" role="alert"><AlertTriangle /> {error}</div>}
+
+        {page === "command" && (
+          <CommandCenter
+            session={session}
+            health={health}
+            analytics={analytics}
+            incidents={incidents}
+            onOpenPage={setPage}
+          />
+        )}
+        {page === "guardian" && session && (
+          <LiveGuardian
+            session={session}
+            setSession={setSession}
+            busy={busy}
+            run={run}
+            path={path}
+          />
+        )}
+        {page === "scanner" && (
+          <SmartScanner busy={busy} run={run} />
+        )}
+        {page === "intelligence" && (
+          <ThreatIntelligence intelligence={intelligence} />
+        )}
+        {page === "vault" && (
+          <IncidentVault incidents={incidents} refresh={() => void run(refresh)} />
+        )}
+        {page === "simulation" && (
+          <SimulationLab
+            session={session}
+            setSession={setSession}
+            scenarios={scenarios}
+            busy={busy}
+            run={run}
+            path={path}
+          />
+        )}
+        {page === "analytics" && (
+          <Analytics analytics={analytics} refresh={() => void run(refresh)} />
+        )}
+        {page === "health" && (
+          <SystemHealth health={health} analytics={analytics} refresh={() => void run(refresh)} />
+        )}
+        {page === "settings" && (
+          <Settings health={health} session={session} />
+        )}
+      </main>
+    </div>
   );
-  const path = "sessions/" + s?.id + "/";
-  async function consent(state: string) {
-    set(await api(path + "consent", "POST", { state }));
-    report(null);
-    play(false);
-  }
-  async function semanticConsent(enabled: boolean) {
-    set(
-      await api(
-        path + "semantic-consent",
-        "POST",
-        { enabled },
-      ),
-    );
-    play(false);
-  }
-  async function rsiJoin(role: "sender" | "receiver") {
-    setRsiRole(role);
-    const joined = await api(path + "rsi/join", "POST", { role });
-    set(await api(path.slice(0, -1)));
-    setRsiStatus("Requesting microphone");
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: true,
-        autoGainControl: true,
-      },
-      video: false,
+}
+
+function PageHeader({
+  eyebrow,
+  title,
+  description,
+  action,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  action?: React.ReactNode;
+}) {
+  return (
+    <div className="page-header">
+      <div>
+        <small>{eyebrow}</small>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+      {action}
+    </div>
+  );
+}
+
+function CommandCenter({
+  session,
+  health,
+  analytics,
+  incidents,
+  onOpenPage,
+}: {
+  session: Session | null;
+  health: Health | null;
+  analytics: Record<string, unknown> | null;
+  incidents: Record<string, unknown>[];
+  onOpenPage: (page: Page) => void;
+}) {
+  const risk = session?.risk ?? 0;
+  return (
+    <div className="page">
+      <PageHeader
+        eyebrow="Unified intelligence"
+        title="Good afternoon"
+        description="One defensive view across conversations, media, advisories and incidents."
+        action={<button className="primary" onClick={() => onOpenPage("scanner")}><ScanLine /> New scan</button>}
+      />
+      <div className="metric-grid">
+        <MetricCard label="Current risk" value={String(risk)} suffix="/100" tone={risk >= 60 ? "danger" : risk >= 20 ? "warning" : "safe"} icon={<Shield />} />
+        <MetricCard label="Active sessions" value={String((analytics?.active_sessions as number) ?? 0)} tone="cyan" icon={<Radio />} />
+        <MetricCard label="Retained incidents" value={String((analytics?.retained_incidents as number) ?? incidents.length)} tone="violet" icon={<FileText />} />
+        <MetricCard label="Analysis requests" value={String((analytics?.analysis_request_total as number) ?? 0)} tone="safe" icon={<Fingerprint />} />
+      </div>
+      <div className="dashboard-grid">
+        <article className="panel">
+          <PanelTitle icon={<Activity />} title="Live threat state" />
+          {session ? (
+            <div className="threat-summary">
+              <div className={"risk-orbit " + (risk >= 60 ? "critical" : risk >= 20 ? "warning" : "safe")}>
+                <strong>{risk}</strong><span>RISK</span>
+              </div>
+              <div>
+                <small>{session.state.replaceAll("_", " ")}</small>
+                <h2>{session.rsi_stage}</h2>
+                <p>{session.rsi_reason}</p>
+                <div className="chips">
+                  {session.rsi_tactics.map((item) => <span key={item}>{item}</span>)}
+                  {!session.rsi_tactics.length && <span>awaiting evidence</span>}
+                </div>
+              </div>
+            </div>
+          ) : <EmptyState icon={<Activity />} title="No active session" description="Create a session in Live Guardian." />}
+        </article>
+        <article className="panel">
+          <PanelTitle icon={<FileText />} title="Recent incident activity" />
+          {incidents.length ? incidents.slice(0, 5).map((item) => (
+            <button className="list-row" key={String(item.incident_id)} onClick={() => onOpenPage("vault")}>
+              <span className="list-icon"><ShieldAlert /></span>
+              <div><strong>{String(item.classification)}</strong><small>{String(item.incident_id).slice(0, 12)} · peak {String(item.peak_risk)}</small></div>
+              <ChevronRight />
+            </button>
+          )) : <EmptyState icon={<CheckCircle2 />} title="No retained incidents" description="Incidents appear only after explicit retention." />}
+        </article>
+      </div>
+    </div>
+  );
+}
+
+function SmartScanner({ busy, run }: { busy: boolean; run: (action: () => Promise<void>) => Promise<void> }) {
+  const [kind, setKind] = useState("conversation");
+  const [text, setText] = useState("");
+  const [sender, setSender] = useState("");
+  const [subject, setSubject] = useState("");
+  const [url, setUrl] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [asset, setAsset] = useState<{ name: string; mime_type: string; base64: string } | null>(null);
+  const [result, setResult] = useState<Record<string, unknown> | null>(null);
+
+  const kinds = [
+    ["conversation", "Text", MessageSquareText],
+    ["sms", "SMS", Smartphone],
+    ["email", "Email", Mail],
+    ["url", "URL", Globe2],
+    ["qr", "QR", QrCode],
+    ["image", "Image", Image],
+    ["document", "Document", FileText],
+    ["voice", "Voice", Mic],
+  ] as const;
+
+  async function scan() {
+    await run(async () => {
+      const payload: Record<string, unknown> = { kind, text };
+      if (kind === "sms") payload.sender = sender;
+      if (kind === "email") {
+        payload.sender = sender;
+        payload.subject = subject;
+      }
+      if (kind === "url") payload.url = url;
+      if (kind === "voice") payload.voice_consent = consent;
+      if (kind === "qr") payload.text = text;
+      if (["image", "document"].includes(kind) && asset) payload.asset = asset;
+      const response = await api("analyze", "POST", payload);
+      setResult(response);
     });
-    rsiStream.current = stream;
-    const pc = new RTCPeerConnection({
-      iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
-    });
-    rsiPeer.current = pc;
-    stream.getTracks().forEach((track) => pc.addTrack(track, stream));
-    pc.ontrack = (event) => {
-      if (remoteAudio.current) {
-        remoteAudio.current.srcObject = event.streams[0];
-      }
-    };
-    pc.oniceconnectionstatechange = () =>
-      setRsiStatus(
-        pc.iceConnectionState === "connected"
-          ? "Peer-to-peer audio connected"
-          : pc.iceConnectionState,
-      );
-    pc.onicecandidate = (event) => {
-      if (event.candidate && rsiSocket.current?.readyState === WebSocket.OPEN) {
-        rsiSocket.current.send(JSON.stringify({
-          type: "ice-candidate",
-          candidate: event.candidate.toJSON(),
-        }));
-      }
-    };
-    const ws = new WebSocket(
-      "ws://" + location.host + "/api/rsi/ws/" + joined.room + "/" + role,
-    );
-    rsiSocket.current = ws;
-    ws.onopen = () => setRsiStatus("Signaling connected");
-    ws.onclose = () => setRsiStatus("Signaling disconnected");
-    ws.onmessage = async (event) => {
-      const message = JSON.parse(event.data);
-      if (message.type === "peer-joined") {
-        if (role === "sender" && message.role === "receiver") {
-          const offer = await pc.createOffer();
-          await pc.setLocalDescription(offer);
-          ws.send(JSON.stringify({
-            type: "offer",
-            sdp: offer.sdp,
-          }));
-        }
-        return;
-      }
-      if (message.type === "offer" && role === "receiver" && message.sdp) {
-        await pc.setRemoteDescription({ type: "offer", sdp: message.sdp });
-        const answer = await pc.createAnswer();
-        await pc.setLocalDescription(answer);
-        ws.send(JSON.stringify({
-          type: "answer",
-          sdp: answer.sdp,
-        }));
-      } else if (message.type === "answer" && role === "sender" && message.sdp) {
-        await pc.setRemoteDescription({ type: "answer", sdp: message.sdp });
-      } else if (message.type === "ice-candidate" && message.candidate) {
-        await pc.addIceCandidate(message.candidate);
-      }
-    };
   }
-  function rsiDisconnect() {
-    rsiSocket.current?.close();
-    rsiSocket.current = null;
-    rsiPeer.current?.close();
-    rsiPeer.current = null;
-    rsiStream.current?.getTracks().forEach((track) => track.stop());
-    rsiStream.current = null;
-    setRsiStatus("Disconnected");
-  }
-  async function rsiDeferral(answer: "safe" | "scam" | "uncertain") {
-    set(await api(path + "rsi/deferral", "POST", { answer }));
-  }
-  async function rsiTakeover() {
-    set(await api(path + "rsi/takeover", "POST", { approved: true }));
-  }
-  async function send(who: string, text: string) {
-    set(
-      await api(path + "messages", "POST", {
-        number: s!.turn + 1,
-        speaker: who,
-        text,
-      }),
-    );
-    report(null);
-  }
-  async function step() {
-    const item = cases[idx].steps[pos];
-    if ("new_caller" in item) await fresh();
-    else if ("consent" in item) await consent(item.consent);
-    else await send(item.speaker, item.text);
-    advance(pos + 1);
-    if (pos + 1 >= cases[idx].steps.length) play(false);
-  }
-  const active = s?.consent === "active",
-    scenario = cases[idx],
-    done = !scenario || pos >= scenario.steps.length;
-  useEffect(() => {
-    if (auto && !busy && active && !done) {
-      const t = setTimeout(() => void run(step), 1100);
-      return () => clearTimeout(t);
+
+  async function chooseAsset(file: File | null) {
+    if (!file) {
+      setAsset(null);
+      return;
     }
-  }, [auto, busy, active, done, pos, s?.turn]);
-  function download() {
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(rep, null, 2)], { type: "application/json" }),
-    );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "aegis-incident.json";
-    a.click();
+    if (file.size > 1_048_576) {
+      setAsset(null);
+      throw Error("Asset exceeds the 1 MiB limit");
+    }
+    const data = await file.arrayBuffer();
+    const bytes = new Uint8Array(data);
+    let binary = "";
+    bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+    setAsset({ name: file.name, mime_type: file.type || "application/octet-stream", base64: btoa(binary) });
+  }
+
+  const evidence = (result?.evidence as Array<{ category: string; explanation: string; confidence: number }>) ?? [];
+  return (
+    <div className="page">
+      <PageHeader
+        eyebrow="Unified observation engine"
+        title="Smart Scanner"
+        description="Normalize text, messages, links, QR content, voice transcripts and bounded uploads."
+      />
+      <div className="scanner-tabs">
+        {kinds.map(([id, label, Icon]) => (
+          <button key={id} className={kind === id ? "active" : ""} onClick={() => { setKind(id); setResult(null); }}>
+            <Icon /> {label}
+          </button>
+        ))}
+      </div>
+      <div className="scanner-grid">
+        <article className="panel scanner-input">
+          <PanelTitle icon={<Search />} title="Scan input" />
+          {["sms", "email"].includes(kind) && (
+            <label>Sender
+              <input value={sender} maxLength={256} onChange={(event) => setSender(event.target.value)} placeholder="Sender or caller ID" />
+            </label>
+          )}
+          {kind === "email" && (
+            <label>Subject
+              <input value={subject} maxLength={256} onChange={(event) => setSubject(event.target.value)} placeholder="Email subject" />
+            </label>
+          )}
+          {kind === "url" ? (
+            <label>Destination URL
+              <input value={url} maxLength={2048} onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com" />
+            </label>
+          ) : ["image", "document"].includes(kind) ? (
+            <label className="upload-zone">
+              <Upload />
+              <strong>{asset?.name ?? "Select a bounded file"}</strong>
+              <small>{kind === "image" ? "PNG, JPEG or WebP · 1 MiB max" : "Plain text or JSON · 1 MiB max"}</small>
+              <input
+                type="file"
+                accept={kind === "image" ? "image/png,image/jpeg,image/webp" : "text/plain,application/json"}
+                onChange={(event) => void chooseAsset(event.target.files?.[0] ?? null)}
+              />
+            </label>
+          ) : (
+            <label>{kind === "voice" ? "Consented transcript" : "Content"}
+              <textarea
+                value={text}
+                maxLength={5000}
+                onChange={(event) => setText(event.target.value)}
+                placeholder={kind === "voice" ? "Paste or type a consented transcript…" : "Enter fictional or supplied content…"}
+              />
+            </label>
+          )}
+          {kind === "voice" && (
+            <label className="toggle-row">
+              <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+              I confirm explicit consent for transcript analysis
+            </label>
+          )}
+          {kind === "qr" && <p className="info-note">Decoded QR content is analyzed passively. AEGIS never opens the destination.</p>}
+          <button
+            className="primary scan-button"
+            disabled={busy || (["conversation", "sms", "email", "qr", "voice"].includes(kind) && !text.trim()) || (kind === "url" && !url.trim()) || (["image", "document"].includes(kind) && !asset) || (kind === "voice" && !consent)}
+            onClick={() => void scan()}
+          >
+            <ScanLine /> Analyze safely
+          </button>
+        </article>
+
+        <article className="panel scanner-result">
+          <PanelTitle icon={<ShieldAlert />} title="Analysis result" />
+          {!result ? (
+            <EmptyState icon={<ScanLine />} title="Ready for analysis" description="Choose an adapter and provide bounded input." />
+          ) : (
+            <div>
+              <div className="result-top">
+                <div className={"risk-orbit " + (Number(result.risk) >= 60 ? "critical" : Number(result.risk) >= 20 ? "warning" : "safe")}>
+                  <strong>{String(result.risk)}</strong><span>RISK</span>
+                </div>
+                <div><small>{String(result.state).replaceAll("_", " ")}</small><h2>{String(result.kind)}</h2><p>{String(result.uncertainty)} uncertainty</p></div>
+              </div>
+              <div className="evidence-list">
+                {evidence.map((item) => (
+                  <div key={item.category}>
+                    <span>{item.category}</span>
+                    <p>{item.explanation}</p>
+                    <small>{Math.round(item.confidence * 100)}% rule confidence</small>
+                  </div>
+                ))}
+                {!evidence.length && <p>No verified evidence was found in this input.</p>}
+              </div>
+              <div className="recommendations">
+                {(result.recommendations as string[]).map((item) => <p key={item}><CheckCircle2 /> {item}</p>)}
+              </div>
+            </div>
+          )}
+        </article>
+      </div>
+    </div>
+  );
+}
+
+function MetricCard({
+  label,
+  value,
+  suffix,
+  tone,
+  icon,
+}: {
+  label: string;
+  value: string;
+  suffix?: string;
+  tone: "safe" | "warning" | "danger" | "cyan" | "violet";
+  icon: React.ReactNode;
+}) {
+  return (
+    <article className={"metric-card " + tone}>
+      <div className="metric-icon">{icon}</div>
+      <div><small>{label}</small><strong>{value}{suffix && <span>{suffix}</span>}</strong></div>
+    </article>
+  );
+}
+
+function PanelTitle({ icon, title, action }: { icon: React.ReactNode; title: string; action?: React.ReactNode }) {
+  return (
+    <div className="panel-title">
+      <h2>{icon}{title}</h2>
+      {action}
+    </div>
+  );
+}
+
+function EmptyState({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
+  return (
+    <div className="empty-state">
+      <span>{icon}</span>
+      <strong>{title}</strong>
+      <p>{description}</p>
+    </div>
+  );
+}
+
+function LiveGuardian({
+  session,
+  setSession,
+  busy,
+  run,
+  path,
+}: {
+  session: Session;
+  setSession: React.Dispatch<React.SetStateAction<Session | null>>;
+  busy: boolean;
+  run: (action: () => Promise<void>) => Promise<void>;
+  path: string;
+}) {
+  const [text, setText] = useState("");
+  const [speaker, setSpeaker] = useState("caller");
+  const [micStatus, setMicStatus] = useState("Microphone stopped");
+  const [transcript, setTranscript] = useState("");
+  const streamRef = useRef<MediaStream | null>(null);
+
+  async function consent(state: string) {
+    await run(async () => setSession(await api(path + "/consent", "POST", { state })));
+  }
+
+  async function send() {
+    if (!text.trim()) return;
+    await run(async () => {
+      setSession(await api(path + "/messages", "POST", {
+        number: session.turn + 1,
+        speaker,
+        text,
+      }));
+      setText("");
+    });
+  }
+
+  async function startMic() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false,
+      });
+      streamRef.current = stream;
+      setMicStatus("Microphone active · no transcription without configured provider");
+    } catch {
+      setMicStatus("Permission denied or microphone unavailable");
+    }
+  }
+
+  function stopMic() {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    setMicStatus("Microphone stopped");
+  }
+
+  async function deferral(answer: "safe" | "scam" | "uncertain") {
+    await run(async () => setSession(await api(path + "/rsi/deferral", "POST", { answer })));
+  }
+
+  async function takeover() {
+    await run(async () => setSession(await api(path + "/rsi/takeover", "POST", { approved: true })));
+  }
+
+  async function semantic(enabled: boolean) {
+    await run(async () => setSession(await api(path + "/semantic-consent", "POST", { enabled })));
+  }
+
+  return (
+    <div className="page">
+      <PageHeader
+        eyebrow="Consent-led live operations"
+        title="Live Guardian"
+        description="Monitor the active fictional conversation with bounded media controls."
+        action={
+          <div className="consent-actions">
+            {session.consent !== "active" && (
+              <button className="primary" disabled={busy} onClick={() => void consent("active")}>Grant consent</button>
+            )}
+            {session.consent === "active" && (
+              <>
+                <button disabled={busy} onClick={() => void consent("paused")}>Pause</button>
+                <button className="danger" disabled={busy} onClick={() => void consent("withdrawn")}>Withdraw</button>
+              </>
+            )}
+          </div>
+        }
+      />
+      <div className="guardian-grid">
+        <article className="panel conversation-panel">
+          <PanelTitle icon={<MessageSquareText />} title="Conversation timeline" />
+          <div className="chat-window">
+            {!session.history.length && <EmptyState icon={<MessageSquareText />} title="No turns yet" description="Grant consent, then enter a fictional caller or user message." />}
+            {session.history.map((turn) => (
+              <div className={"chat-turn " + turn.speaker} key={turn.turn}>
+                <div className="chat-meta"><b>{turn.speaker}</b><span>TURN {turn.turn}</span>{turn.delivered === false && <em>HELD</em>}</div>
+                <p>{turn.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="composer">
+            <select aria-label="Speaker" value={speaker} onChange={(event) => setSpeaker(event.target.value)}>
+              {session && <option value="caller">caller</option>}
+              <option value="user">user</option>
+            </select>
+            <input
+              aria-label="Fictional message"
+              value={text}
+              maxLength={2000}
+              onChange={(event) => setText(event.target.value)}
+              onKeyDown={(event) => event.key === "Enter" && void send()}
+              placeholder="Enter fictional conversation text…"
+            />
+            <button className="send-button" disabled={busy || session.consent !== "active" || !text.trim()} onClick={() => void send()} aria-label="Send">
+              <ChevronRight />
+            </button>
+          </div>
+        </article>
+
+        <article className="panel guardian-agent">
+          <PanelTitle icon={<Fingerprint />} title="Manipulation arc" />
+          <div className="guardian-risk">
+            <div className={"risk-orbit " + (session.risk >= 60 ? "critical" : session.risk >= 20 ? "warning" : "safe")}><strong>{session.risk}</strong><span>RISK</span></div>
+            <div>
+              <small>{session.rsi_confidence} confidence</small>
+              <h2>{session.rsi_stage}</h2>
+              <p>{session.rsi_reason}</p>
+            </div>
+          </div>
+          <div className="stage-line">
+            {["rapport", "authority", "fear", "isolation", "extraction", "payment"].map((stage, index) => {
+              const stages = ["rapport", "authority", "fear", "isolation", "extraction", "payment"];
+              const state = stage === session.rsi_stage ? "current" : index < stages.indexOf(session.rsi_stage) ? "complete" : "";
+              return <span className={state} key={stage}><i>{index + 1}</i><small>{stage}</small></span>;
+            })}
+          </div>
+          <div className="chips">
+            {session.rsi_tactics.map((item) => <span key={item}>{item}</span>)}
+            {!session.rsi_tactics.length && <span>awaiting evidence</span>}
+          </div>
+          <div className="deferral-row">
+            <button disabled={busy || session.consent !== "active"} onClick={() => void deferral("safe")}><CheckCircle2 /> Safe</button>
+            <button disabled={busy || session.consent !== "active"} onClick={() => void deferral("uncertain")}>Uncertain</button>
+            <button className="danger-outline" disabled={busy || session.consent !== "active"} onClick={() => void deferral("scam")}><ShieldAlert /> Scam</button>
+          </div>
+          <button
+            className="takeover-button"
+            disabled={busy || !session.semantic_consent || !["URGENT_ALERT", "DEFER_TO_HUMAN"].includes(session.rsi_action)}
+            onClick={() => void takeover()}
+          >
+            Request provider takeover
+          </button>
+          <small className="status-line">Takeover status: {session.rsi_takeover_status}</small>
+        </article>
+
+        <article className="panel media-panel">
+          <PanelTitle icon={<Mic />} title="Consent-led voice" />
+          <div className="media-status"><span className={streamRef.current ? "pulse" : ""} /><b>{micStatus}</b></div>
+          <textarea
+            value={transcript}
+            onChange={(event) => setTranscript(event.target.value)}
+            maxLength={5000}
+            placeholder="Optional consented transcript. No microphone audio is sent automatically."
+          />
+          <div className="media-controls">
+            <button disabled={session.consent !== "active" || !!streamRef.current} onClick={() => void startMic()}><Mic /> Start microphone</button>
+            <button disabled={!streamRef.current} onClick={stopMic}><X /> Stop</button>
+          </div>
+          {transcript.trim() && (
+            <button
+              className="secondary"
+              disabled={session.consent !== "active"}
+              onClick={() => void run(async () => {
+                setSession(await api(path + "/messages", "POST", {
+                  number: session.turn + 1,
+                  speaker: "caller",
+                  text: transcript,
+                }));
+                setTranscript("");
+              })}
+            >
+              Analyze transcript as caller text
+            </button>
+          )}
+          <label className="toggle-row">
+            <input
+              type="checkbox"
+              checked={session.semantic_consent}
+              onChange={(event) => void semantic(event.target.checked)}
+              disabled={session.consent !== "active"}
+            />
+            Enable hosted semantic shadow analysis
+          </label>
+          <small>Status: {session.semantic_status}</small>
+        </article>
+      </div>
+    </div>
+  );
+}
+
+function ThreatIntelligence({ intelligence }: { intelligence: any }) {
+  const advisories = intelligence?.advisories ?? [];
+  return (
+    <div className="page">
+      <PageHeader
+        eyebrow="Public guidance"
+        title="Threat Intelligence"
+        description="Reviewed advisory cache, source attribution and provider status."
+      />
+      <div className="metric-grid">
+        <MetricCard label="Published advisories" value={String(intelligence?.published_count ?? 0)} tone="safe" icon={<Globe2 />} />
+        <MetricCard label="Olostep requests" value={String(intelligence?.request_count ?? 0)} tone="cyan" icon={<Wifi />} />
+        <MetricCard label="Provider status" value={intelligence?.provider_status ? "CHECKED" : "OFFLINE"} tone="violet" icon={<Activity />} />
+      </div>
+      <article className="panel">
+        <PanelTitle icon={<ShieldAlert />} title="Reviewed public advisories" />
+        {advisories.length ? (
+          <div className="advisory-grid">
+            {advisories.map((item: any) => (
+              <article className="advisory-card" key={item.advisory_id}>
+                <small>{item.category.replaceAll("_", " ")}</small>
+                <h3>{item.title}</h3>
+                <p>{item.guidance}</p>
+                <a href={item.source_url} target="_blank" rel="noreferrer">{item.source_name}<ChevronRight /></a>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <EmptyState icon={<Globe2 />} title="No cached advisories" description="Use the reviewed offline seed or complete an authorized owner refresh." />
+        )}
+      </article>
+    </div>
+  );
+}
+
+function IncidentVault({ incidents, refresh }: { incidents: Record<string, unknown>[]; refresh: () => void }) {
+  function exportIncident(item: Record<string, unknown>) {
+    const blob = new Blob([JSON.stringify(item, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "aegis-" + String(item.incident_id ?? "incident") + ".json";
+    anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <main>
-      <header>
-        <strong>
-          <Shield /> AEGIS
-        </strong>
-        <span>Simulation workspace</span>
-        <small>
-          <i style={{ background: online ? "#60e1c3" : "#aaa" }} />
-          {online ? "Live connection" : "Disconnected"}
-        </small>
-      </header>
-      <section className="intro">
-        <div>
-          <label>DEFENSIVE OPERATIONS</label>
-          <h1>Simulation console</h1>
+    <div className="page">
+      <PageHeader
+        eyebrow="Metadata-only evidence"
+        title="Incident Vault"
+        description="Locally retained synthetic incident reports. Raw transcripts are not stored."
+        action={<button disabled={!incidents.length} onClick={refresh}><RefreshCw /> Refresh</button>}
+      />
+      {incidents.length ? (
+        <div className="incident-list">
+          {incidents.map((item) => (
+            <article className="panel incident-row" key={String(item.incident_id)}>
+              <div className="incident-icon"><ShieldAlert /></div>
+              <div>
+                <small>{String(item.timestamp ?? "Local record")}</small>
+                <h3>{String(item.classification)}</h3>
+                <p>Peak risk {String(item.peak_risk)} · {String(item.first_warning_turn ? "warning turn " + item.first_warning_turn : "no warning")}</p>
+              </div>
+              <button onClick={() => exportIncident(item)}><FileText /> Export JSON</button>
+            </article>
+          ))}
         </div>
-        <div className="engine">
-          <Activity size={16} />
-          {s?.state === "PROTECTION_UNAVAILABLE" ? "Protection unavailable" : engine}
-        </div>
-      </section>
-      {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
+      ) : (
+        <article className="panel"><EmptyState icon={<LockKeyhole />} title="Vault is empty" description="Generate and explicitly retain an incident in Live Guardian or the legacy API workflow." /></article>
       )}
-      {s && (
-        <fieldset disabled={busy}>
-          <div className="bar">
-            <Layers size={17} />
-            <select
-              aria-label="Caller session"
-              value={s.id}
-              onChange={(e) =>
-                void run(async () => {
-                  clear();
-                  set(await api("sessions/" + e.target.value));
-                })
-              }
-            >
-              {sessions.map((x) => (
-                <option key={x.id} value={x.id}>
-                  {x.caller}
-                </option>
-              ))}
-            </select>
-            <code>{s.order}</code>
-            <button onClick={() => void run(fresh)}>New session</button>
-            <button
-              onClick={() =>
-                void run(async () => {
-                  await api("sessions/" + s.id, "DELETE");
-                  await fresh();
-                })
-              }
-            >
-              Reset session
-            </button>
-            <button
-              onClick={() =>
-                void run(async () => {
-                  await api("sessions/" + s.id, "DELETE");
-                  clear();
-                  const rows = await api("sessions");
-                  list(rows);
-                  set(rows.length ? await api("sessions/" + rows[0].id) : null);
-                })
-              }
-            >
-              Delete
-            </button>
-          </div>
-          <div className="grid">
-            <article>
-              <h2>
-                <Radio /> Live conversation
-              </h2>
-              <div className="consent">
-                <b>Monitoring · {s.consent}</b>
-                {s.consent !== "withdrawn" && (
-                  <>
-                    <button
-                      onClick={() =>
-                        void run(() => consent(active ? "paused" : "active"))
-                      }
-                    >
-                      {active
-                        ? "Pause"
-                        : s.consent === "paused"
-                          ? "Resume"
-                          : "Grant consent"}
-                    </button>
-                    <button
-                      onClick={() => void run(() => consent("withdrawn"))}
-                    >
-                      Withdraw
-                    </button>
-                  </>
-                )}
-              </div>
-              {s.history.at(-1)?.actions.some((a) => a.includes("WARNING")) && (
-                <p role="status" className="error">
-                  {s.state === "CRITICAL"
-                    ? "Consider ending this session. "
-                    : ""}
-                  Verify the request independently before sharing information or
-                  making a payment.
-                </p>
-              )}
-              <div className="chat">
-                {!s.history.length && (
-                  <p>
-                    Grant monitoring consent, then send a fictional message or
-                    step through a scenario.
-                  </p>
-                )}
-                {s.history.map((t) => (
-                  <div key={t.turn} className={"bubble " + t.speaker}>
-                    <label>
-                      {t.speaker} · TURN {t.turn}
-                      {!t.delivered && " · HELD"}
-                    </label>
-                    {t.text}
-                  </div>
-                ))}
-              </div>
-              {s.history.at(-1)?.delivered === false && (
-                <p className="error">
-                  Reply held before delivery. Confirm a replacement to continue
-                  without disclosing the value.{" "}
-                  <button
-                    disabled={!active}
-                    onClick={() =>
-                      void run(() =>
-                        send("user", "I will verify independently."),
-                      )
-                    }
-                  >
-                    Send “I will verify independently.”
-                  </button>
-                </p>
-              )}
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void run(async () => {
-                    await send(speaker, msg);
-                    draft("");
-                  });
-                }}
-              >
-                <select
-                  aria-label="Speaker"
-                  value={speaker}
-                  onChange={(e) => role(e.target.value)}
-                >
-                  {evaluator && <option>caller</option>}
-                  <option>user</option>
-                </select>
-                <input
-                  aria-label="Fictional message"
-                  placeholder="Fictional message…"
-                  maxLength={2000}
-                  value={msg}
-                  onChange={(e) => draft(e.target.value)}
-                />
-                <button
-                  disabled={!active || !msg.trim() || auto}
-                  aria-label="Send"
-                >
-                  <Send size={16} />
-                </button>
-              </form>
-            </article>
-            <RiskPanel session={s} />
-            <article>
-              <h2>
-                <Activity /> Semantic analysis · shadow
-              </h2>
-              <p>
-                Provider: {semanticProvider?.status ?? "Status unavailable"} ·
-                mode: shadow (cannot change delivery decisions)
-              </p>
-              <p>
-                Optional analysis sends minimized, redacted fictional turns to
-                the configured provider only after separate consent. It is
-                disabled in evaluation profile.
-              </p>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={s.semantic_consent}
-                  disabled={
-                    !evaluator ||
-                    !active ||
-                    !semanticProvider?.enabled ||
-                    busy
-                  }
-                  onChange={(event) =>
-                    void run(() => semanticConsent(event.target.checked))
-                  }
-                />{" "}
-                Allow optional semantic analysis for this session
-              </label>
-              <p role="status">{s.semantic_status}</p>
-              {s.semantic_assessment && s.semantic_shadow && (
-                <div>
-                  <p>
-                    <b>Intent:</b> {s.semantic_assessment.intent} ·{" "}
-                    <b>uncertainty:</b> {s.semantic_assessment.uncertainty}
-                  </p>
-                  <p>
-                    <b>Requested action:</b>{" "}
-                    {s.semantic_assessment.requested_action} ·{" "}
-                    <b>information:</b>{" "}
-                    {s.semantic_assessment.requested_information.join(", ") ||
-                      "none identified"}
-                  </p>
-                  <p>
-                    <b>Category:</b> {s.semantic_assessment.risk_category} ·{" "}
-                    <b>suggestion:</b>{" "}
-                    {s.semantic_shadow.suggested_action}
-                  </p>
-                  <p>
-                    Evidence turns:{" "}
-                    {s.semantic_shadow.supporting_turn_ids.join(", ") ||
-                      "none"}
-                    {s.semantic_shadow.counterevidence_turn_ids.length > 0 &&
-                      ` · counterevidence turns: ${s.semantic_shadow.counterevidence_turn_ids.join(", ")}`}
-                  </p>
-                  <p>
-                    Effective action remains deterministic:{" "}
-                    {s.semantic_shadow.effective_action}
-                  </p>
-                </div>
-              )}
-              {semanticProvider && (
-                <small>
-                  Provider requests {semanticProvider.requests} · tokens{" "}
-                  {semanticProvider.input_tokens}/
-                  {semanticProvider.output_tokens} · estimated cost{" "}
-                  {semanticProvider.estimated_cost_usd === null
-                    ? "unavailable"
-                    : `$${semanticProvider.estimated_cost_usd}`}
-                </small>
-              )}
-            </article>
-            <article>
-              <h2>
-                <Layers /> Public advisory intelligence
-              </h2>
-              <p>
-                {intelligence?.provider_status ?? "Advisory status unavailable"}
-                {" · "}
-                {intelligence?.published_count ?? 0} available ·{" "}
-                {intelligence?.request_count ?? 0} Olostep requests recorded
-              </p>
-              <p>
-                Public guidance only. Refresh is owner-controlled; scraped
-                suggestions are withheld until reviewed and approved. No
-                conversation or incident data is sent to Olostep.
-              </p>
-              {intelligence?.advisories.map((item) => (
-                <section key={item.advisory_id}>
-                  <p>
-                    <a
-                      href={item.source_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.source_name}
-                    </a>{" "}
-                    · {item.category.replaceAll("_", " ")} ·{" "}
-                    {item.review_status.replaceAll("_", " ")}
-                  </p>
-                  <strong>{item.title}</strong>
-                  <p>{item.guidance}</p>
-                  <small>
-                    Retrieved {new Date(item.retrieved_at).toLocaleDateString()}
-                    {" · "}Valid through{" "}
-                    {new Date(item.valid_until).toLocaleDateString()}
-                  </small>
-                </section>
-              ))}
-              {intelligence?.last_refresh_at && (
-                <small>
-                  Last refresh {new Date(intelligence.last_refresh_at).toLocaleString()}
-                  {" · "}estimated {intelligence.estimated_credits} credits ·
-                  observed use{" "}
-                  {intelligence.observed_credit_use ?? "unavailable"} ·
-                  balance {intelligence.credit_balance ?? "unavailable"}
-                </small>
-              )}
-            </article>
-            <article className="agent-card">
-              <h2>
-                <Activity /> Reality agent · shadow lab
-              </h2>
-              <div className="agent-head">
-                <div className={"agent-risk risk-" + s.rsi_action.toLowerCase()}>
-                  <strong>{s.risk}</strong>
-                  <span>risk</span>
-                </div>
-                <div>
-                  <label>MANIPULATION ARC</label>
-                  <div className="stage-stepper">
-                    {["rapport", "authority", "fear", "isolation", "extraction", "payment"].map(
-                      (stage, index) => (
-                        <span
-                          key={stage}
-                          className={
-                            stage === s.rsi_stage
-                              ? "current"
-                              : index < ["rapport", "authority", "fear", "isolation", "extraction", "payment"].indexOf(s.rsi_stage)
-                                ? "complete"
-                                : ""
-                          }
-                        >
-                          {index + 1}
-                        </span>
-                      ),
-                    )}
-                  </div>
-                  <b>{s.rsi_stage}</b>
-                </div>
-              </div>
-              <div className="chips">
-                {s.rsi_tactics.map((tactic) => (
-                  <span key={tactic}>{tactic}</span>
-                ))}
-                {!s.rsi_tactics.length && <span>monitoring calmly</span>}
-              </div>
-              <p className="agent-reason">
-                <label>{s.rsi_confidence.toUpperCase()} CONFIDENCE · {s.rsi_action}</label>
-                {s.rsi_reason}
-              </p>
-              <div className="rsi-controls">
-                <select
-                  aria-label="Reality agent peer role"
-                  value={rsiRole}
-                  onChange={(event) =>
-                    setRsiRole(event.target.value as "sender" | "receiver")
-                  }
-                >
-                  <option value="receiver">Receiver</option>
-                  <option value="sender">Sender</option>
-                </select>
-                <button
-                  disabled={!active || busy}
-                  onClick={() => void run(() => rsiJoin(rsiRole))}
-                >
-                  Join peer audio
-                </button>
-                <button
-                  disabled={!rsiSocket.current}
-                  onClick={rsiDisconnect}
-                >
-                  Disconnect
-                </button>
-              </div>
-              <p role="status" className="rsi-status">{rsiStatus}</p>
-              <audio ref={remoteAudio} autoPlay controls />
-              <div className="deferral-actions">
-                <button
-                  disabled={!active || busy}
-                  onClick={() => void run(() => rsiDeferral("safe"))}
-                >
-                  Human: safe
-                </button>
-                <button
-                  disabled={!active || busy}
-                  onClick={() => void run(() => rsiDeferral("uncertain"))}
-                >
-                  Human: uncertain
-                </button>
-                <button
-                  disabled={!active || busy}
-                  onClick={() => void run(() => rsiDeferral("scam"))}
-                >
-                  Human: scam
-                </button>
-              </div>
-              <button
-                className="takeover"
-                disabled={
-                  !active ||
-                  !s.semantic_consent ||
-                  !["URGENT_ALERT", "DEFER_TO_HUMAN"].includes(s.rsi_action)
-                }
-                onClick={() => void run(rsiTakeover)}
-              >
-                Request verified cloud takeover
-              </button>
-              <small>
-                Shadow analysis only. Live takeover remains disabled until a
-                reviewed provider, explicit competition authorization and
-                session consent are configured.
-                {s.rsi_takeover_status !== "not_available" &&
-                  ` Status: ${s.rsi_takeover_status}`}
-              </small>
-            </article>
-            <article>
-              <h2>
-                <Layers /> Scenario library
-              </h2>
-              <select
-                aria-label="Scenario"
-                value={idx}
-                onChange={(e) => {
-                  choose(+e.target.value);
-                  advance(0);
-                  play(false);
-                }}
-              >
-                {cases.map((c, i) => (
-                  <option key={c.name} value={i}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-              <p>
-                {scenario?.expected_behavior} · {pos}/{scenario?.steps.length}{" "}
-                steps
-              </p>
-              <button
-                disabled={
-                  done ||
-                  (!active &&
-                    !(
-                      s.consent === "paused" && "consent" in scenario.steps[pos]
-                    )) ||
-                  auto
-                }
-                onClick={() => void run(step)}
-              >
-                <ChevronRight />
-                Step
-              </button>
-              <button disabled={!active || done} onClick={() => play(!auto)}>
-                {auto ? <Pause /> : <Play />}
-                {auto ? "Stop" : "Auto play"}
-              </button>
-            </article>
-            <article>
-              <h2>
-                <Shield /> Detected evidence
-              </h2>
-              {Object.values(s.evidence).map((e) => (
-                <p key={e.id}>
-                  <label>
-                    {e.id} · TURN {e.message} · {e.language.toUpperCase()} ·{" "}
-                    {Math.round(e.confidence * 100)}% rule confidence ·{" "}
-                    {e.verification}
-                  </label>
-                  {e.explanation}
-                </p>
-              ))}
-              {!Object.keys(s.evidence).length && <p>No active signals.</p>}
-            </article>
-            <article>
-              <h2>
-                <Activity /> Decision timeline
-              </h2>
-              {s.history
-                .slice(-8)
-                .reverse()
-                .map((t) => (
-                  <p key={t.turn}>
-                    <code>{t.turn}</code> {t.actions.join(" · ")}
-                  </p>
-                ))}
-              {!s.turn && <p>Awaiting the first turn.</p>}
-            </article>
-            <article className="incident">
-              <h2>
-                <FileText /> Incident report
-              </h2>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={retain}
-                  onChange={(e) => keep(e.target.checked)}
-                />{" "}
-                Retain incident locally
-              </label>
-              <button
-                disabled={
-                  !active ||
-                  !Object.values(s.evidence).some(
-                    (e) => e.verification === "rule_matched",
-                  )
-                }
-                onClick={() =>
-                  void run(async () =>
-                    report(await api(path + "report?retain=" + retain, "POST")),
-                  )
-                }
-              >
-                Generate report
-              </button>
-              {rep && (
-                <>
-                  <pre>{JSON.stringify(rep, null, 2)}</pre>
-                  <button onClick={download}>Export JSON</button>
-                  <button onClick={() => window.print()}>Print</button>
-                </>
-              )}
-            </article>
-          </div>
-        </fieldset>
-      )}
-      {!s && !busy && (
-        <button onClick={() => void run(fresh)}>Create session</button>
-      )}
-    </main>
+    </div>
   );
 }
+
+function SimulationLab({
+  session,
+  setSession,
+  scenarios,
+  busy,
+  run,
+  path,
+}: {
+  session: Session | null;
+  setSession: React.Dispatch<React.SetStateAction<Session | null>>;
+  scenarios: Array<{ name: string; steps: unknown[]; expected_behavior: string }>;
+  busy: boolean;
+  run: (action: () => Promise<void>) => Promise<void>;
+  path: string;
+}) {
+  const [selected, setSelected] = useState(0);
+  const [position, setPosition] = useState(0);
+  const scenario = scenarios[selected];
+  async function step() {
+    if (!scenario || !session) return;
+    const item = (scenario.steps as any[])[position];
+    if (!item) return;
+    await run(async () => {
+      if (item.new_caller) {
+        setSession(await api("sessions", "POST"));
+      } else if (item.consent) {
+        setSession(await api(path + "/consent", "POST", { state: item.consent }));
+      } else {
+        setSession(await api(path + "/messages", "POST", {
+          number: session.turn + 1,
+          speaker: item.speaker,
+          text: item.text,
+        }));
+      }
+      setPosition((value) => value + 1);
+    });
+  }
+  return (
+    <div className="page">
+      <PageHeader eyebrow="Controlled evaluation" title="Simulation Lab" description="Replay reviewed fictional scenarios with explicit consent and no external traffic." />
+      <div className="simulation-grid">
+        <article className="panel">
+          <PanelTitle icon={<Layers3 />} title="Scenario library" />
+          {scenarios.length ? (
+            <>
+              <select aria-label="Scenario" value={selected} onChange={(event) => { setSelected(+event.target.value); setPosition(0); }}>
+                {scenarios.map((item, index) => <option value={index} key={item.name}>{item.name}</option>)}
+              </select>
+              <p>{scenario.expected_behavior}</p>
+              <div className="scenario-progress"><span style={{ width: `${Math.min(100, position / Math.max(1, scenario.steps.length) * 100)}%` }} /></div>
+              <small>{position}/{scenario.steps.length} steps</small>
+              <button className="primary" disabled={busy || position >= scenario.steps.length || !session} onClick={() => void step()}><Play /> Execute next step</button>
+            </>
+          ) : (
+            <EmptyState icon={<Layers3 />} title="Scenario catalog unavailable" description="Manual simulation remains available in Live Guardian." />
+          )}
+        </article>
+        <article className="panel">
+          <PanelTitle icon={<Activity />} title="Replay state" />
+          {session ? (
+            <div className="replay-state">
+              <div className={"risk-orbit " + (session.risk >= 60 ? "critical" : session.risk >= 20 ? "warning" : "safe")}><strong>{session.risk}</strong><span>RISK</span></div>
+              <div><small>{session.state}</small><h2>Turn {session.turn}</h2><p>{session.hint ?? "No protective hint active."}</p></div>
+            </div>
+          ) : <EmptyState icon={<Activity />} title="No replay session" description="Create a session to begin." />}
+        </article>
+      </div>
+    </div>
+  );
+}
+
+function Analytics({ analytics, refresh }: { analytics: Record<string, unknown> | null; refresh: () => void }) {
+  const counts = (analytics?.analysis_requests as Record<string, number>) ?? {};
+  return (
+    <div className="page">
+      <PageHeader
+        eyebrow="Measured activity"
+        title="Analytics"
+        description="Live counters and no fabricated detection accuracy."
+        action={<button onClick={refresh}><RefreshCw /> Refresh</button>}
+      />
+      <div className="metric-grid">
+        <MetricCard label="Active sessions" value={String(analytics?.active_sessions ?? 0)} tone="cyan" icon={<Radio />} />
+        <MetricCard label="Analysis requests" value={String(analytics?.analysis_request_total ?? 0)} tone="safe" icon={<Fingerprint />} />
+        <MetricCard label="Semantic requests" value={String(analytics?.semantic_requests ?? 0)} tone="violet" icon={<Activity />} />
+        <MetricCard label="Signaling rooms" value={String(analytics?.signaling_rooms ?? 0)} tone="warning" icon={<Wifi />} />
+      </div>
+      <article className="panel">
+        <PanelTitle icon={<BarChart3 />} title="Adapter usage" />
+        {Object.keys(counts).length ? (
+          <div className="usage-bars">
+            {Object.entries(counts).map(([kind, count]) => (
+              <div key={kind}><span>{kind}</span><div><i style={{ width: `${Math.min(100, count / Math.max(1, ...Object.values(counts)) * 100)}%` }} /></div><b>{count}</b></div>
+            ))}
+          </div>
+        ) : <EmptyState icon={<BarChart3 />} title="No adapter activity" description="Run a Smart Scanner analysis to populate measured usage." />}
+      </article>
+    </div>
+  );
+}
+
+function SystemHealth({
+  health,
+  analytics,
+  refresh,
+}: {
+  health: Health | null;
+  analytics: Record<string, unknown> | null;
+  refresh: () => void;
+}) {
+  return (
+    <div className="page">
+      <PageHeader
+        eyebrow="Runtime services"
+        title="System Health"
+        description="Provider, session, storage and integration status."
+        action={<button onClick={refresh}><RefreshCw /> Recheck</button>}
+      />
+      <div className="health-grid">
+        <article className="panel">
+          <PanelTitle icon={<MonitorCog />} title="Backend" />
+          <StatusRow label="Engine" value={health?.engine ?? "Unknown"} />
+          <StatusRow label="Profile" value={health?.profile ?? "Unknown"} />
+          <StatusRow label="Role" value={health?.role ?? "Unknown"} />
+          <StatusRow label="Active sessions" value={String(analytics?.active_sessions ?? health?.sessions ?? 0)} />
+        </article>
+        <article className="panel">
+          <PanelTitle icon={<Fingerprint />} title="Semantic provider" />
+          <StatusRow label="Status" value={health?.semantic_provider.status ?? "Unavailable"} />
+          <StatusRow label="Provider" value={health?.semantic_provider.provider ?? "none"} />
+          <StatusRow label="Requests" value={String(health?.semantic_provider.requests ?? 0)} />
+          <StatusRow label="Failures" value={String(health?.semantic_provider.failures ?? 0)} />
+        </article>
+        <article className="panel">
+          <PanelTitle icon={<Radio />} title="Reality adapter" />
+          <StatusRow label="Module" value={health?.rsi?.module ?? "Unavailable"} />
+          <StatusRow label="Mode" value={health?.rsi?.mode ?? "Unavailable"} />
+          <StatusRow label="Signaling rooms" value={String(health?.rsi?.signaling_rooms ?? 0)} />
+          <StatusRow label="Live takeover" value={health?.rsi?.live_takeover ? "Enabled" : "Disabled"} />
+        </article>
+      </div>
+    </div>
+  );
+}
+
+function StatusRow({ label, value }: { label: string; value: string }) {
+  return <div className="status-row"><span>{label}</span><b>{value}</b></div>;
+}
+
+function Settings({ health, session }: { health: Health | null; session: Session | null }) {
+  const [reduced, setReduced] = useState(false);
+  return (
+    <div className="page">
+      <PageHeader eyebrow="Local controls" title="Settings" description="Privacy, provider and appearance configuration." />
+      <div className="settings-grid">
+        <article className="panel">
+          <PanelTitle icon={<LockKeyhole />} title="Privacy" />
+          <label className="toggle-row"><input type="checkbox" checked={!!session?.consent && session.consent === "active"} readOnly /> Monitoring consent is session-bound</label>
+          <label className="toggle-row"><input type="checkbox" checked={!!session?.semantic_consent} readOnly /> Hosted semantic processing is opt-in</label>
+          <p>Record retention remains explicit. Free-form history is masked and report export is metadata-only.</p>
+        </article>
+        <article className="panel">
+          <PanelTitle icon={<Activity />} title="Providers" />
+          <StatusRow label="Semantic" value={health?.semantic_provider.status ?? "Offline"} />
+          <StatusRow label="Olostep" value="Offline/cache only unless owner-authorized" />
+          <StatusRow label="Speech-to-text" value="No configured provider" />
+          <p>Configure provider credentials outside the repository. Strict evaluation mode blocks external inference.</p>
+        </article>
+        <article className="panel">
+          <PanelTitle icon={<MonitorCog />} title="Appearance" />
+          <label className="toggle-row"><input type="checkbox" checked={reduced} onChange={(event) => setReduced(event.target.checked)} /> Reduce animation for this view</label>
+          <p>Theme: Midnight navy · Electric cyan · Accessible status colors.</p>
+        </article>
+      </div>
+    </div>
+  );
+}
+
 createRoot(document.getElementById("root")!).render(<App />);

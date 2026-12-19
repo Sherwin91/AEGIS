@@ -1,4 +1,4 @@
-# AEGIS 0.6.0
+# AEGIS 1.0.0
 
 CYBER-02 local defensive conversation simulator. The browser and single-worker API run on loopback. Use fictional messages only. No credentials, GPU, external model, audio service or messaging account are needed.
 
@@ -60,6 +60,19 @@ The 0.4 implementation baseline was exercised on Linux Mint 22.3 with an i3-1115
 The 0.6 development build adds strict Pydantic semantic-analysis interfaces, separate session semantic consent and shadow-only provider results. Deterministic rules remain authoritative. Strict evaluation mode constructs no hosted provider. No hosted credential is bundled, no live model was executed and no mock-provider accuracy is represented as real-model accuracy.
 
 The public advisory Intelligence Center reads curated seed or owner-approved guidance. Paid Olostep refresh is available only through `python3 aegis_olostep.py refresh --authorize-spend --max-credits N` in an owner shell with explicit environment gates. `python3 aegis_olostep.py test` verifies the offline seed without network access. LangGraph is not installed; no large local model is required.
+
+## 1.0 unified Command Center
+
+The 1.0 development branch provides a nine-page React Command Center and a shared
+`/api/analyze` adapter contract for conversation, SMS, email, URL, voice transcript,
+QR, image and document inputs. The deterministic engine remains authoritative. URLs
+are parsed passively, QR content is never opened, uploads are limited to 1 MiB, and
+document/image OCR is not silently performed.
+
+Hosted semantic providers, Olostep refresh and live RSI takeover require explicit
+configuration and authorization. The project has not reached an independent-accuracy
+or production-ready gate; the frozen diagnostic and mobile/live-provider limitations
+remain documented.
 
 ## Hardened evaluation build (0.4.0)
 

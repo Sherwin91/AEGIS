@@ -58,3 +58,9 @@ The standalone Olostep offline seed check passed. Mocked Olostep HTTP tests pass
 The external repository is pinned as submodule commit `7f206b1` for reference and is not copied into release source. AEGIS now has a strict RSI adapter, session-owned sender/receiver room relay, human deferral state and shadow takeover status. Browser WebRTC signaling and the polished agent dashboard build successfully.
 
 Focused RSI and boundary tests pass. The workspace suite reports 232 passing tests, with 230 passing in the clean-build backend suite. Session ownership, invalid protocol input, withdrawal, room clearing and takeover eligibility are covered. iOS/Android builds, Gemini Live credentials, LiteRT-LM hardware memory and real phone calls remain unverified; no live provider or model was executed.
+
+## Version 1.0.0 development branch
+
+The unified scanner contract covers conversation, SMS, email, URL, voice transcript, QR, image and document inputs. The browser build includes the nine-page Command Center and live API navigation. Provider and Olostep live execution remain credential-gated. Independent accuracy evidence and the 90/95/90 production gates remain unverified; the frozen diagnostic remains outside the 1.0 production claim.
+
+The final workspace suite reports 242 passing tests. The clean-build backend reports 240 passing tests and the 1.0 frontend production build passes. Browser E2E passes live consent, caller text, Smart Scanner URL analysis, Threat Intelligence, Incident Vault, Analytics and System Health. A clean 25-session benchmark passed 500 turns with 58.376 ms API p95, 0.046 ms detection p95 and 52.9 MiB backend idle RSS. A 226.50-second stability smoke passed 1,875 turns across 25 sessions with zero failed workers and 54.27 MiB peak backend RSS. Hosted AI and the full four-hour stability target remain unverified.

@@ -28,6 +28,7 @@ backend/app/intelligence.py
 backend/app/semantic.py
 backend/app/semantic_policy.py
 backend/app/rsi.py
+backend/app/unified.py
 backend/requirements.txt
 backend/requirements-ml.txt
 backend/tests/test_boundaries.py
@@ -36,6 +37,7 @@ backend/tests/test_simulation.py
 backend/tests/test_semantic.py
 backend/tests/test_intelligence.py
 backend/tests/test_rsi_integration.py
+backend/tests/test_unified.py
 benchmarks/blind-baseline-0.3.json
 benchmarks/blind-results-0.4.json
 benchmarks/browser-performance-0.4.json
@@ -81,6 +83,9 @@ docs/RECOVERY.md
 docs/REFERENCE_ANALYSIS.md
 docs/RELIABILITY.md
 docs/RSI_INTEGRATION.md
+docs/FEATURE_COMPLETION_1.0.md
+docs/EVALUATION_1.0.md
+docs/PERFORMANCE_1.0.md
 docs/ROOT_CAUSE_0.5.md
 docs/SECURITY_ARCHITECTURE.md
 docs/TEST_RESULTS.md

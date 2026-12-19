@@ -41,6 +41,7 @@ from .rsi import (
     RSI_MAX_ROOM_LENGTH,
     RSI_MAX_SIGNAL_BYTES,
 )
+from .unified import UnifiedRequest, UnifiedAnalysis, analyze
 
 ROOT = Path(__file__).resolve().parents[2]
 logger = logging.getLogger("aegis.semantic")
@@ -83,6 +84,7 @@ semantic_tasks = {}
 semantic_inputs: dict[str, deque[Turn]] = {}
 intelligence = IntelligenceService.for_profile(access.PROFILE)
 rsi_rooms: dict[str, RSIRoom] = {}
+analysis_counts: dict[str, int] = {}
 
 
 def cancel_advice(sid):
@@ -271,6 +273,57 @@ async def health():
                 "live_mobile": False,
                 "live_takeover": False,
             }}
+
+
+@app.post("/api/analyze", response_model=UnifiedAnalysis)
+async def unified_analyze(body: UnifiedRequest):
+    try:
+        result = analyze(body)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from None
+    analysis_counts[body.kind] = analysis_counts.get(body.kind, 0) + 1
+    return result
+
+
+@app.get("/api/analytics")
+async def analytics():
+    cleanup()
+    actor = access.principal.get()
+    own_sessions = [
+        sid for sid, owner in owners.items()
+        if owner == actor
+    ]
+    incident_count = 0
+    with closing(db()) as conn:
+        incident_count = conn.execute(
+            "SELECT count(*) FROM report_turns WHERE owner=?",
+            (actor,),
+        ).fetchone()[0]
+    return {
+        "active_sessions": len(own_sessions),
+        "retained_incidents": incident_count,
+        "signaling_rooms": len(rsi_rooms),
+        "analysis_requests": dict(sorted(analysis_counts.items())),
+        "analysis_request_total": sum(analysis_counts.values()),
+        "semantic_requests": semantic_engine.calls,
+        "semantic_failures": semantic_engine.failures,
+        "backend_profile": access.PROFILE,
+        "provider_status": semantic_engine.status,
+        "olostep_status": intelligence.status.provider_status,
+    }
+
+
+@app.get("/api/incidents")
+async def incidents():
+    actor = access.principal.get()
+    with closing(db()) as conn:
+        return [
+            json.loads(row[0])
+            for row in conn.execute(
+                "SELECT incident FROM report_turns WHERE owner=? ORDER BY rowid DESC LIMIT 64",
+                (actor,),
+            )
+        ]
 
 
 @app.get("/api/scenarios")
