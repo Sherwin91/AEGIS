@@ -1,4 +1,4 @@
-# AEGIS 1.0.0
+# AEGIS 1.1.0 development candidate
 
 CYBER-02 local defensive conversation simulator. The browser and single-worker API run on loopback. Use fictional messages only. No credentials, GPU, external model, audio service or messaging account are needed.
 

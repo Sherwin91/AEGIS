@@ -166,3 +166,40 @@ def test_local_dashboard_advisories_are_offline_and_metadata_only(monkeypatch, t
             card["review_status"] == "curated_seed"
             for card in data["advisories"]
         )
+
+
+def test_stargazing_agent_uses_fixed_nasa_source_and_validates_result():
+    import asyncio
+    from backend.app.stargazing import StargazingAgent
+    requested=[]
+    def handler(request):
+        body=json.loads(request.content)
+        requested.append(body["url_to_scrape"])
+        assert body["url_to_scrape"].startswith("https://science.nasa.gov/")
+        return httpx.Response(200,json={"result":{"json_content":json.dumps({
+            "source":"NASA Skywatching","topic":"meteor showers",
+            "summary":"Check local darkness and weather before choosing a viewing site.",
+            "viewing_safety":"Never view the Sun directly. Use safe equipment for solar events."
+        })}})
+    agent=StargazingAgent("test-only",transport=httpx.MockTransport(handler))
+    result=asyncio.run(agent.research("NASA Skywatching","meteor showers"))
+    assert result["source"]=="NASA Skywatching" and agent.calls==1
+    assert requested==["https://science.nasa.gov/solar-system/skywatching/"]
+
+
+def test_stargazing_rejects_arbitrary_urls_and_mismatched_output():
+    import asyncio
+    from backend.app.stargazing import StargazingAgent
+    agent=StargazingAgent("test-only",transport=httpx.MockTransport(
+        lambda request:httpx.Response(200,json={"result":{"json_content":"{}"}})))
+    with pytest.raises(ValueError): asyncio.run(agent.research("https://attacker.invalid","night sky"))
+    with pytest.raises(RuntimeError): asyncio.run(agent.research("NASA Skywatching","night sky"))
+    assert agent.calls==1
+
+
+def test_stargazing_offline_status_exposes_no_credentials():
+    import os
+    from backend.app.stargazing import status
+    os.environ.pop("OLOSTEP_API_KEY",None)
+    result=status()
+    assert result["configured"] is False and "api_key" not in result

@@ -36,7 +36,7 @@ const { chromium } = require("playwright-core");
     await page.getByRole("heading", { name: "Settings", exact: true }).waitFor();
 
     if (errors.length) throw Error(errors.join(", "));
-    console.log("Browser verified the 1.0 Command Center, live consent, scanner, intelligence, vault, analytics and health pages.");
+    console.log("Browser verified the 1.1.0 Command Center, live consent, scanner, intelligence, vault, analytics and health pages.");
   } finally {
     await browser.close();
   }

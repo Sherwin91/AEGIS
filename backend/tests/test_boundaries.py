@@ -187,7 +187,7 @@ def test_rate_limit():
     from time import monotonic
     from starlette.responses import Response
     boundary=main.access.RequestBoundary(Response("accepted"))
-    boundary.arrivals.extend([monotonic()]*600)
+    boundary.arrivals.extend([monotonic()]*main.access.REQUEST_LIMIT_GLOBAL)
     c=TestClient(boundary)
     try:
         assert c.get("/").status_code==429
@@ -256,3 +256,34 @@ def test_log_formatter_masks_fields_and_exception():
     assert json.loads(formatted)=={
         "service":"AEGIS","event":"service_event","level":"ERROR"}
     assert "synthetic-private-value" not in formatted
+
+
+def test_http_limiter_isolated_per_signed_browser():
+    from time import monotonic
+    from fastapi.responses import Response
+    boundary=main.access.RequestBoundary(Response("accepted"))
+    now=monotonic()
+    first="browser-one"
+    boundary.by_actor[first]=__import__("collections").deque([now]*main.access.REQUEST_LIMIT_PER_ACTOR)
+    client=TestClient(boundary,base_url="http://localhost")
+    try:
+        client.cookies.set(main.access.COOKIE,main.access.signer.dumps(first))
+        assert client.get("/").status_code==429
+        client.cookies.set(main.access.COOKIE,main.access.signer.dumps("browser-two"))
+        assert client.get("/").status_code==200
+    finally:
+        client.close()
+
+
+def test_http_limiter_discards_expired_global_arrivals():
+    from time import monotonic
+    from collections import deque
+    from fastapi.responses import Response
+    boundary=main.access.RequestBoundary(Response("accepted"))
+    boundary.arrivals=deque([monotonic()-120])
+    client=TestClient(boundary,base_url="http://localhost")
+    try:
+        assert client.get("/").status_code==200
+        assert len(boundary.arrivals)==1
+    finally:
+        client.close()

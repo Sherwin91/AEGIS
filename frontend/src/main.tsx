@@ -144,6 +144,7 @@ function App() {
       title: string;
       guidance: string;
       review_status: string;
+      retrieved_at: string;
       valid_until: string;
     }>;
   } | null>(null);
@@ -822,7 +823,8 @@ function ThreatIntelligence({ intelligence }: { intelligence: any }) {
       <div className="metric-grid">
         <MetricCard label="Published advisories" value={String(intelligence?.published_count ?? 0)} tone="safe" icon={<Globe2 />} />
         <MetricCard label="Olostep requests" value={String(intelligence?.request_count ?? 0)} tone="cyan" icon={<Wifi />} />
-        <MetricCard label="Provider status" value={intelligence?.provider_status ? "CHECKED" : "OFFLINE"} tone="violet" icon={<Activity />} />
+        <MetricCard label="Olostep provider" value={String(intelligence?.provider_status ?? "Loading")}
+          tone={String(intelligence?.provider_status ?? "").toLowerCase().includes("warning") ? "warning" : "violet"} icon={<Activity />} />
       </div>
       <article className="panel">
         <PanelTitle icon={<ShieldAlert />} title="Reviewed public advisories" />
@@ -833,6 +835,8 @@ function ThreatIntelligence({ intelligence }: { intelligence: any }) {
                 <small>{item.category.replaceAll("_", " ")}</small>
                 <h3>{item.title}</h3>
                 <p>{item.guidance}</p>
+                <small>{item.review_status === "owner_approved" ? "Olostep refresh · owner approved" : "Curated offline seed"}</small>
+                <p className="advisory-meta">Retrieved {new Date(item.retrieved_at).toLocaleDateString()} · valid until {new Date(item.valid_until).toLocaleDateString()}</p>
                 <a href={item.source_url} target="_blank" rel="noreferrer">{item.source_name}<ChevronRight /></a>
               </article>
             ))}

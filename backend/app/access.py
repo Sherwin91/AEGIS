@@ -31,6 +31,8 @@ if len(key) != 32:
 signer = URLSafeTimedSerializer(key, salt="aegis-browser-" + PROFILE + ROLE)
 COOKIE = "aegis_" + PROFILE
 principal = ContextVar("principal")
+REQUEST_LIMIT_PER_ACTOR = 300
+REQUEST_LIMIT_GLOBAL = 5000
 ORIGINS = {f"http://{host}:{port}" for host in ("127.0.0.1","localhost") for port in ((8001,) if PROFILE == "evaluation" else (5173,8000))}
 
 
@@ -45,6 +47,7 @@ class RequestBoundary:
     def __init__(self, app):
         self.app = app
         self.arrivals = deque()
+        self.by_actor = {}
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -54,12 +57,33 @@ class RequestBoundary:
             await JSONResponse({"detail":detail}, status_code=status)(scope, receive, send)
         if request.headers.get("origin") not in ORIGINS | {None} or request.headers.get("sec-fetch-site") == "cross-site":
             return await reject(403, "Local console origin required")
+        actor = identity(request.cookies.get(COOKIE))
         now = time.monotonic()
         while self.arrivals and self.arrivals[0] <= now - 60:
             self.arrivals.popleft()
-        if len(self.arrivals) >= 600:
-            return await reject(429, "Local request limit reached")
+        if len(self.arrivals) >= REQUEST_LIMIT_GLOBAL:
+            return await reject(429, "Local capacity limit reached")
+        arrivals = self.by_actor.get(actor) if actor else None
+        # Keep the limiter's per-principal state bounded and discard idle buckets.
+        if len(self.by_actor) >= 1024:
+            expired = [key for key, bucket in self.by_actor.items()
+                       if not bucket or bucket[-1] <= now - 60]
+            for key in expired:
+                self.by_actor.pop(key, None)
+        if actor and arrivals is None:
+            if len(self.by_actor) >= 1024:
+                # Evict the least recently active bucket, not an arbitrary principal.
+                oldest = min(self.by_actor, key=lambda key: self.by_actor[key][-1]
+                             if self.by_actor[key] else float("-inf"))
+                del self.by_actor[oldest]
+            arrivals = self.by_actor[actor] = deque()
+        while arrivals and arrivals[0] <= now - 60:
+            arrivals.popleft()
+        if arrivals is not None and len(arrivals) >= REQUEST_LIMIT_PER_ACTOR:
+            return await reject(429, "Browser request limit reached")
         self.arrivals.append(now)
+        if arrivals is not None:
+            arrivals.append(now)
         data = bytearray()
         try:
             async with asyncio.timeout(5):
@@ -92,7 +116,6 @@ class RequestBoundary:
                 return await receive()
             body, data = bytes(data), None
             return {"type":"http.request", "body":body, "more_body":False}
-        actor = identity(request.cookies.get(COOKIE))
         issue = actor is None
         actor = actor or secrets.token_hex(24)
         token = principal.set(actor)
