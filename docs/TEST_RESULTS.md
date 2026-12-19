@@ -52,3 +52,9 @@ The immutable frozen 540-conversation corpus remains unchanged: 20 TP, 270 TN, 0
 A 25-session probe validated 500 API turns: detection p95 0.106 ms, API p95 527.570 ms, 51.7 MiB backend idle RSS and 178.9 MiB app process-tree peak. A fresh 228.42-second stability smoke completed 1,861 turns with 25 sessions and no failed workers; backend peak RSS was 52.83 MiB and an API p95 upper bound was 115 ms. Four-hour stability and independent real-device 4 GiB qualification remain unverified.
 
 The standalone Olostep offline seed check passed. Mocked Olostep HTTP tests passed source allowlist, response bounds, schema extraction, credit accounting and owner approval. Live source refresh and credit usage remain pending credentials and authorization.
+
+## Reality Scam Intercept integration
+
+The external repository is pinned as submodule commit `7f206b1` for reference and is not copied into release source. AEGIS now has a strict RSI adapter, session-owned sender/receiver room relay, human deferral state and shadow takeover status. Browser WebRTC signaling and the polished agent dashboard build successfully.
+
+Focused RSI and boundary tests pass. The workspace suite reports 232 passing tests, with 230 passing in the clean-build backend suite. Session ownership, invalid protocol input, withdrawal, room clearing and takeover eligibility are covered. iOS/Android builds, Gemini Live credentials, LiteRT-LM hardware memory and real phone calls remain unverified; no live provider or model was executed.

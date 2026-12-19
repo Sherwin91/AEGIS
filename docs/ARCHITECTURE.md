@@ -18,6 +18,13 @@ LangGraph is not installed or part of the runtime. The fixed controller sequence
 
 Olostep is isolated behind the public-advisory service. The dashboard displays only seed or owner-approved cache entries and never sends a conversation or incident. Refresh is a paid CLI operation with an explicit environment authorization, a CLI/owner credit budget, source allowlisting, bounded HTTP responses, balance checks, pending-review storage and owner publication. The service adds no LLM inference to local detection.
 
+## Reality Scam Intercept adaptation
+
+The external RSI repository is pinned as a submodule for independent architecture review.
+AEGIS exposes a separate text-only shadow stage and owner-bound room relay. The relay
+exchanges WebRTC offer, answer and ICE metadata only. Browser media remains explicit and
+local to the peer. Cloud takeover, mobile audio and Gemini Live are not enabled.
+
 ## 0.4 conversation context
 
 Each Session owns its original and current purpose, per-speaker intent and a single pending banking-code antecedent. A caller's anaphoric disclosure directive can reference a recent caller antecedent within two turns. Intervening caller discussion replaces the antecedent; consent transitions clear it. No raw text is retained in this memory. Existing evidence, history and actions supply the snapshot's stage, categories, interventions, eight-point trajectory and uncertainty. Verified multi-turn evidence includes its antecedent turn in the report. Callers sharing an order still receive separate state.

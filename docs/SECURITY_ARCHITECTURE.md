@@ -23,3 +23,12 @@ The optional hosted semantic provider is fail-open only for local availability, 
 Provider responses are not executed instructions. Pydantic rejects extra fields and unsupported values. Caller evidence is limited to existing caller turn IDs; unsupported references invalidate the entire result. The provider's confidence field is not requested or treated as calibrated. Model output cannot change consent, authorization, session isolation or disclosure policy.
 
 Olostep public refresh has a separate owner-controlled CLI and credit budget. It accepts only a fixed list of government/public authority HTTPS URLs. It sends no conversation text. Responses are bounded, schema-validated and stored as pending; publication requires an interactive owner approval. Curated seed guidance remains available offline and the cache is bounded and fail-soft.
+
+## RSI room boundary
+
+RSI WebSocket rooms are created only for an active owner-scoped session. Each room may
+contain one sender and one receiver. Origin, actor and role are checked before
+acceptance. Offer, answer and ICE fields are strict Pydantic objects capped at 16 KiB
+per message. Relay records only metadata, never audio or message text. Withdrawal,
+pause and session deletion invalidate the room. RSI stage, tactic and deferral fields
+are shadow data and cannot change risk or delivery policy.

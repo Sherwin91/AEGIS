@@ -17,7 +17,7 @@ from fastapi import FastAPI, HTTPException, WebSocket
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 from typing_extensions import Annotated
 from .session import Session, Conflict
 from .semantic import (
@@ -32,6 +32,15 @@ from .semantic import (
 )
 from .semantic_policy import shadow_decision
 from .intelligence import IntelligenceService
+from .rsi import (
+    RSIDeferral,
+    RSIRoom,
+    RSIRoomPeer,
+    RSISignal,
+    RSITakeover,
+    RSI_MAX_ROOM_LENGTH,
+    RSI_MAX_SIGNAL_BYTES,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 logger = logging.getLogger("aegis.semantic")
@@ -73,6 +82,7 @@ semantic_engine = build_semantic_engine(access.PROFILE)
 semantic_tasks = {}
 semantic_inputs: dict[str, deque[Turn]] = {}
 intelligence = IntelligenceService.for_profile(access.PROFILE)
+rsi_rooms: dict[str, RSIRoom] = {}
 
 
 def cancel_advice(sid):
@@ -179,6 +189,10 @@ class SemanticConsent(Input):
     enabled: bool
 
 
+class RSIJoin(Input):
+    role: Literal["sender", "receiver"]
+
+
 def db():
     conn = sqlite3.connect(os.getenv("AEGIS_DB", str(access.STATE_DIR / "incidents.sqlite3")), timeout=0.15)
     conn.execute("CREATE TABLE IF NOT EXISTS report_turns(owner TEXT, session TEXT, turn INTEGER, incident TEXT, PRIMARY KEY(owner,session,turn))")
@@ -248,6 +262,14 @@ async def health():
                 "input_tokens": semantic_engine.input_tokens,
                 "output_tokens": semantic_engine.output_tokens,
                 "estimated_cost_usd": semantic_engine.estimated_cost_usd,
+            },
+            "rsi": {
+                "module": "Reality-Scam-Intercept",
+                "reference_commit": "7f206b1",
+                "signaling_rooms": len(rsi_rooms),
+                "mode": "shadow-adaptation",
+                "live_mobile": False,
+                "live_takeover": False,
             }}
 
 
@@ -320,6 +342,69 @@ async def semantic_consent(sid: str, body: SemanticConsent):
         semantic_inputs[sid] = deque(maxlen=8)
     else:
         semantic_inputs.pop(sid, None)
+    publish(sid)
+    return s.snapshot()
+
+
+@app.post("/api/sessions/{sid}/rsi/join")
+async def rsi_join(sid: str, body: RSIJoin):
+    s = session(sid)
+    if s.consent != "active":
+        raise Conflict("Active monitoring consent is required")
+    s.rsi_room = f"rsi-{sid}"
+    publish(sid)
+    return {
+        "room": s.rsi_room,
+        "role": body.role,
+        "signaling": "self-hosted",
+        "status": "ready",
+    }
+
+
+@app.post("/api/sessions/{sid}/rsi/deferral")
+async def rsi_deferral(sid: str, body: RSIDeferral):
+    s = session(sid)
+    if s.consent != "active":
+        raise Conflict("Active monitoring consent is required")
+    s.rsi_transcript = (s.rsi_transcript + [{
+        "kind": "deferral",
+        "answer": body.answer,
+        "turn": s.turn,
+    }])[-16:]
+    if body.answer == "safe":
+        s.rsi_action = "CONTINUE_MONITORING"
+        s.rsi_confidence = "medium"
+        s.rsi_reason = "Human review marked the current situation as safe."
+    elif body.answer == "scam":
+        s.rsi_action = "URGENT_ALERT"
+        s.rsi_confidence = "high"
+        s.rsi_reason = "Human review corroborated the manipulation indicators."
+    else:
+        s.rsi_action = "DEFER_TO_HUMAN"
+        s.rsi_confidence = "uncertain"
+        s.rsi_reason = "Human review retained uncertainty."
+    publish(sid)
+    return s.snapshot()
+
+
+@app.post("/api/sessions/{sid}/rsi/takeover")
+async def rsi_takeover(sid: str, body: RSITakeover):
+    s = session(sid)
+    if s.consent != "active":
+        raise Conflict("Active monitoring consent is required")
+    if not body.approved:
+        s.rsi_takeover_status = "cancelled"
+    elif s.rsi_action not in {"URGENT_ALERT", "DEFER_TO_HUMAN"}:
+        s.rsi_takeover_status = "not_eligible"
+    elif not s.semantic_consent:
+        s.rsi_takeover_status = "requires-semantic-consent"
+    else:
+        s.rsi_takeover_status = "disabled-live-provider"
+    s.rsi_transcript = (s.rsi_transcript + [{
+        "kind": "takeover",
+        "status": s.rsi_takeover_status,
+        "turn": s.turn,
+    }])[-16:]
     publish(sid)
     return s.snapshot()
 
@@ -415,6 +500,69 @@ async def delete(sid: str):
     if sid in sessions:
         discard(sid)
     return {"deleted": True}
+
+
+@app.websocket("/api/rsi/ws/{room}/{role}")
+async def rsi_stream(ws: WebSocket, room: str, role: Literal["sender", "receiver"]):
+    from starlette.websockets import WebSocketDisconnect
+
+    actor = access.identity(ws.cookies.get(access.COOKIE))
+    if (
+        not actor
+        or len(room) > RSI_MAX_ROOM_LENGTH
+        or ws.headers.get("origin") not in access.ORIGINS
+    ):
+        await ws.close(code=1008)
+        return
+    owned = next(
+        (
+            s
+            for sid, s in sessions.items()
+            if s.rsi_room == room
+            and owners.get(sid) == actor
+            and s.consent == "active"
+        ),
+        None,
+    )
+    if owned is None:
+        await ws.close(code=1008)
+        return
+    rsi_room = rsi_rooms.setdefault(room, RSIRoom(room))
+    if role in rsi_room.peers:
+        await ws.close(code=1008)
+        return
+    await ws.accept()
+    peer = RSIRoomPeer(websocket=ws, actor=actor, role=role)
+    rsi_room.peers[role] = peer
+    try:
+        for existing in rsi_room.peers.values():
+            if existing.websocket is not ws:
+                await existing.websocket.send_json({"type": "peer-joined", "role": role})
+        await ws.send_json({"type": "peer-joined", "role": "sender" if role == "receiver" else "receiver"})
+        while True:
+            text = await ws.receive_text()
+            if len(text.encode()) > RSI_MAX_SIGNAL_BYTES:
+                await ws.close(code=1009)
+                return
+            try:
+                signal = RSISignal.model_validate_json(text)
+            except ValidationError:
+                await ws.close(code=1007)
+                return
+            rsi_room.messages.append(
+                {"role": role, "type": signal.type}
+            )
+            payload = signal.model_dump(mode="json", exclude_none=True)
+            for peer_role, other in tuple(rsi_room.peers.items()):
+                if peer_role != role:
+                    await other.websocket.send_json(payload)
+    except (WebSocketDisconnect, RuntimeError):
+        pass
+    finally:
+        if rsi_room.peers.get(role) is peer:
+            rsi_room.peers.pop(role, None)
+        if not rsi_room.peers:
+            rsi_rooms.pop(room, None)
 
 
 @app.websocket("/api/ws/{sid}")

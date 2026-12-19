@@ -50,6 +50,14 @@ export type Session = {
     counterevidence_turn_ids: number[];
     safety_note: string;
   } | null;
+  rsi_room: string | null;
+  rsi_stage: "rapport" | "authority" | "fear" | "isolation" | "extraction" | "payment";
+  rsi_tactics: string[];
+  rsi_reason: string;
+  rsi_confidence: "low" | "medium" | "high" | "uncertain";
+  rsi_action: "CONTINUE_MONITORING" | "SOFT_WARNING" | "URGENT_ALERT" | "DEFER_TO_HUMAN";
+  rsi_takeover_status: string;
+  rsi_transcript: Array<{ kind: string; answer?: string; status?: string; turn: number }>;
 };
 export type SemanticProviderStatus = {
   status: string;

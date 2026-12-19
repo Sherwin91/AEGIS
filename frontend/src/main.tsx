@@ -7,7 +7,7 @@ import type {
   IntelligenceSnapshot,
 } from "./types/simulation";
 import { api } from "./services/api";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Shield,
@@ -42,6 +42,12 @@ function App() {
     useState<SemanticProviderStatus | null>(null);
   const [intelligence, setIntelligence] =
     useState<IntelligenceSnapshot | null>(null);
+  const [rsiStatus, setRsiStatus] = useState("");
+  const [rsiRole, setRsiRole] = useState<"sender" | "receiver">("receiver");
+  const rsiSocket = useRef<WebSocket | null>(null);
+  const rsiPeer = useRef<RTCPeerConnection | null>(null);
+  const rsiStream = useRef<MediaStream | null>(null);
+  const remoteAudio = useRef<HTMLAudioElement | null>(null);
   async function run(fn: () => Promise<void>) {
     lock(true);
     err("");
@@ -73,6 +79,7 @@ function App() {
       health(status.engine);
       setSemanticProvider(status.semantic_provider);
       setIntelligence(await api("intelligence"));
+      setRsiStatus(status.rsi?.mode ?? "shadow-adaptation");
       setEvaluator(status.role === "EVALUATOR");
       if(status.role === "USER") role("user");
       if(!status.catalog_available) err("Scenario library unavailable. Manual simulation is available.");
@@ -112,6 +119,12 @@ function App() {
       ws.close();
     };
   }, [s?.id]);
+  useEffect(
+    () => () => {
+      rsiDisconnect();
+    },
+    [s?.id],
+  );
   const path = "sessions/" + s?.id + "/";
   async function consent(state: string) {
     set(await api(path + "consent", "POST", { state }));
@@ -127,6 +140,93 @@ function App() {
       ),
     );
     play(false);
+  }
+  async function rsiJoin(role: "sender" | "receiver") {
+    setRsiRole(role);
+    const joined = await api(path + "rsi/join", "POST", { role });
+    set(await api(path.slice(0, -1)));
+    setRsiStatus("Requesting microphone");
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+      },
+      video: false,
+    });
+    rsiStream.current = stream;
+    const pc = new RTCPeerConnection({
+      iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
+    });
+    rsiPeer.current = pc;
+    stream.getTracks().forEach((track) => pc.addTrack(track, stream));
+    pc.ontrack = (event) => {
+      if (remoteAudio.current) {
+        remoteAudio.current.srcObject = event.streams[0];
+      }
+    };
+    pc.oniceconnectionstatechange = () =>
+      setRsiStatus(
+        pc.iceConnectionState === "connected"
+          ? "Peer-to-peer audio connected"
+          : pc.iceConnectionState,
+      );
+    pc.onicecandidate = (event) => {
+      if (event.candidate && rsiSocket.current?.readyState === WebSocket.OPEN) {
+        rsiSocket.current.send(JSON.stringify({
+          type: "ice-candidate",
+          candidate: event.candidate.toJSON(),
+        }));
+      }
+    };
+    const ws = new WebSocket(
+      "ws://" + location.host + "/api/rsi/ws/" + joined.room + "/" + role,
+    );
+    rsiSocket.current = ws;
+    ws.onopen = () => setRsiStatus("Signaling connected");
+    ws.onclose = () => setRsiStatus("Signaling disconnected");
+    ws.onmessage = async (event) => {
+      const message = JSON.parse(event.data);
+      if (message.type === "peer-joined") {
+        if (role === "sender" && message.role === "receiver") {
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          ws.send(JSON.stringify({
+            type: "offer",
+            sdp: offer.sdp,
+          }));
+        }
+        return;
+      }
+      if (message.type === "offer" && role === "receiver" && message.sdp) {
+        await pc.setRemoteDescription({ type: "offer", sdp: message.sdp });
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        ws.send(JSON.stringify({
+          type: "answer",
+          sdp: answer.sdp,
+        }));
+      } else if (message.type === "answer" && role === "sender" && message.sdp) {
+        await pc.setRemoteDescription({ type: "answer", sdp: message.sdp });
+      } else if (message.type === "ice-candidate" && message.candidate) {
+        await pc.addIceCandidate(message.candidate);
+      }
+    };
+  }
+  function rsiDisconnect() {
+    rsiSocket.current?.close();
+    rsiSocket.current = null;
+    rsiPeer.current?.close();
+    rsiPeer.current = null;
+    rsiStream.current?.getTracks().forEach((track) => track.stop());
+    rsiStream.current = null;
+    setRsiStatus("Disconnected");
+  }
+  async function rsiDeferral(answer: "safe" | "scam" | "uncertain") {
+    set(await api(path + "rsi/deferral", "POST", { answer }));
+  }
+  async function rsiTakeover() {
+    set(await api(path + "rsi/takeover", "POST", { approved: true }));
   }
   async function send(who: string, text: string) {
     set(
@@ -459,6 +559,113 @@ function App() {
                   balance {intelligence.credit_balance ?? "unavailable"}
                 </small>
               )}
+            </article>
+            <article className="agent-card">
+              <h2>
+                <Activity /> Reality agent · shadow lab
+              </h2>
+              <div className="agent-head">
+                <div className={"agent-risk risk-" + s.rsi_action.toLowerCase()}>
+                  <strong>{s.risk}</strong>
+                  <span>risk</span>
+                </div>
+                <div>
+                  <label>MANIPULATION ARC</label>
+                  <div className="stage-stepper">
+                    {["rapport", "authority", "fear", "isolation", "extraction", "payment"].map(
+                      (stage, index) => (
+                        <span
+                          key={stage}
+                          className={
+                            stage === s.rsi_stage
+                              ? "current"
+                              : index < ["rapport", "authority", "fear", "isolation", "extraction", "payment"].indexOf(s.rsi_stage)
+                                ? "complete"
+                                : ""
+                          }
+                        >
+                          {index + 1}
+                        </span>
+                      ),
+                    )}
+                  </div>
+                  <b>{s.rsi_stage}</b>
+                </div>
+              </div>
+              <div className="chips">
+                {s.rsi_tactics.map((tactic) => (
+                  <span key={tactic}>{tactic}</span>
+                ))}
+                {!s.rsi_tactics.length && <span>monitoring calmly</span>}
+              </div>
+              <p className="agent-reason">
+                <label>{s.rsi_confidence.toUpperCase()} CONFIDENCE · {s.rsi_action}</label>
+                {s.rsi_reason}
+              </p>
+              <div className="rsi-controls">
+                <select
+                  aria-label="Reality agent peer role"
+                  value={rsiRole}
+                  onChange={(event) =>
+                    setRsiRole(event.target.value as "sender" | "receiver")
+                  }
+                >
+                  <option value="receiver">Receiver</option>
+                  <option value="sender">Sender</option>
+                </select>
+                <button
+                  disabled={!active || busy}
+                  onClick={() => void run(() => rsiJoin(rsiRole))}
+                >
+                  Join peer audio
+                </button>
+                <button
+                  disabled={!rsiSocket.current}
+                  onClick={rsiDisconnect}
+                >
+                  Disconnect
+                </button>
+              </div>
+              <p role="status" className="rsi-status">{rsiStatus}</p>
+              <audio ref={remoteAudio} autoPlay controls />
+              <div className="deferral-actions">
+                <button
+                  disabled={!active || busy}
+                  onClick={() => void run(() => rsiDeferral("safe"))}
+                >
+                  Human: safe
+                </button>
+                <button
+                  disabled={!active || busy}
+                  onClick={() => void run(() => rsiDeferral("uncertain"))}
+                >
+                  Human: uncertain
+                </button>
+                <button
+                  disabled={!active || busy}
+                  onClick={() => void run(() => rsiDeferral("scam"))}
+                >
+                  Human: scam
+                </button>
+              </div>
+              <button
+                className="takeover"
+                disabled={
+                  !active ||
+                  !s.semantic_consent ||
+                  !["URGENT_ALERT", "DEFER_TO_HUMAN"].includes(s.rsi_action)
+                }
+                onClick={() => void run(rsiTakeover)}
+              >
+                Request verified cloud takeover
+              </button>
+              <small>
+                Shadow analysis only. Live takeover remains disabled until a
+                reviewed provider, explicit competition authorization and
+                session consent are configured.
+                {s.rsi_takeover_status !== "not_available" &&
+                  ` Status: ${s.rsi_takeover_status}`}
+              </small>
             </article>
             <article>
               <h2>

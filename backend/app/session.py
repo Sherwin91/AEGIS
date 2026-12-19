@@ -7,6 +7,7 @@ from .context import Context, REQUESTED, PRESSURE, verified_rule
 from .advice import HINTS
 from .detection import detect, detect_language
 from .policy import CONFIG, classify, decide
+from .rsi import scam_stage, tactic_names
 
 
 class Conflict(ValueError):
@@ -41,6 +42,14 @@ class Session:
     semantic_status: str = "disabled"
     semantic_assessment: dict | None = None
     semantic_shadow: dict | None = None
+    rsi_room: str | None = None
+    rsi_stage: str = "rapport"
+    rsi_tactics: list = field(default_factory=list)
+    rsi_reason: str = "Awaiting caller evidence."
+    rsi_confidence: str = "uncertain"
+    rsi_action: str = "CONTINUE_MONITORING"
+    rsi_takeover_status: str = "not_available"
+    rsi_transcript: list = field(default_factory=list)
 
     def transition(self, target):
         if target not in TRANSITIONS[self.consent]:
@@ -53,6 +62,8 @@ class Session:
             self.semantic_status = "disabled"
             self.semantic_assessment = None
             self.semantic_shadow = None
+            self.rsi_room = None
+            self.rsi_takeover_status = "not_available"
 
     def process(self, number, speaker, text, safe_lines):
         if self.consent != "active":
@@ -65,6 +76,18 @@ class Session:
             hits = detect(text)
             support = self.context.assess(text, number, hits)
             language = detect_language(text)
+            self.rsi_stage = scam_stage(hits, text)
+            self.rsi_tactics = tactic_names(hits, text)
+            if hits:
+                self.rsi_reason = " ".join(
+                    dict.fromkeys(
+                        rule.explanation
+                        for rule in hits.values()
+                        if getattr(rule, "explanation", None)
+                    )
+                )[:500]
+            elif self.rsi_reason == "Awaiting caller evidence.":
+                self.rsi_confidence = "uncertain"
             new_categories = hits.keys() - self.evidence.keys()
             for key, rule in hits.items():
                 if not verified_rule(key, rule, speaker, number, self.turn):
@@ -89,6 +112,19 @@ class Session:
                                  for e in self.evidence.values()))
         self.peak = max(self.peak, self.risk)
         self.state = classify(self.risk)
+        if speaker == "caller":
+            if self.risk >= CONFIG["thresholds"]["CRITICAL"]:
+                self.rsi_confidence = "high"
+                self.rsi_action = "URGENT_ALERT"
+            elif self.risk >= CONFIG["thresholds"]["HIGH_RISK"]:
+                self.rsi_confidence = "medium"
+                self.rsi_action = "URGENT_ALERT"
+            elif hits:
+                self.rsi_confidence = "medium"
+                self.rsi_action = "SOFT_WARNING"
+            else:
+                self.rsi_confidence = "uncertain"
+                self.rsi_action = "CONTINUE_MONITORING"
         if self.state == "SAFE" and text not in safe_lines:
             self.state = "INSUFFICIENT_EVIDENCE"
         # At elevated risk, free-form replies require review, including
