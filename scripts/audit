@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")/.."
+result=0
+"${PIP_AUDIT:-pip-audit}" --strict --no-deps --disable-pip -r backend/requirements.txt || result=1
+(cd frontend && npm audit --audit-level=low) || result=1
+exit "$result"

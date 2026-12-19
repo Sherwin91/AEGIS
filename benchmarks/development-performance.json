@@ -1,0 +1,14 @@
+{
+  "concurrent_sessions": 8,
+  "validated_api_turns": 160,
+  "api_p95_ms": 33.395,
+  "detection_samples": 950,
+  "detection_p95_ms": 0.039,
+  "backend_idle_MiB": 26.5,
+  "app_idle_MiB": 492.7,
+  "sampled_peak_app_MiB": 511.4,
+  "wall_seconds": 0.88,
+  "app_cpu_percent_one_core": 57.9,
+  "llm_calls": 0,
+  "estimated_tokens": 0
+}

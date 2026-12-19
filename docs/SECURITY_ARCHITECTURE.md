@@ -1,0 +1,17 @@
+# Security architecture
+
+FastAPI holds authoritative state. The controller validates the actor, consent, role and expected turn before evaluating a bounded candidate state. The policy chooses protective actions from a fixed vocabulary. A successful turn atomically replaces the previous state in one worker. The detector and policy operate offline. Browser input and model advice have no action dispatch path.
+
+| Role | Authority |
+|---|---|
+| OWNER | OS owner of the installation validates or atomically applies policy with python -m scripts.owner, runs diagnostics and controls official signing keys outside the checkout. Configuration changes take effect on backend restart. There is no web owner role. |
+| EVALUATOR | Default local simulator role. Can script caller and user turns, consent on behalf of the fictional participant, and manage only the current browser's sessions and records. |
+| USER | Set AEGIS_ROLE=USER at launch. Can manage personal consent, submit user turns and view or delete owned data. The backend denies caller turns and omits the scenario library. |
+
+The operator chooses one client role per running instance. A signed, timed HttpOnly SameSite=Strict cookie carries a random identifier. The signer is scoped to role and profile, and the key lives under XDG_STATE_HOME/aegis outside the checkout. Cookies expire after 30 days. Stateless browser identities avoid an unbounded account table. The development HTTP listener assumes a trusted local machine and browser. Run a separate OS account or VM when changing trust domains.
+
+Request bodies are bounded to 16 KiB, messages to 2,000 characters and ingress reads to five seconds. The limiter allows 600 HTTP requests per rolling minute per process; message intake is separately capped at 60 turns per session per rolling minute using a fixed-size timestamp deque. The launcher caps connections; WebSockets additionally require a signed owner cookie, an exact allowed Origin and an available slot (four per actor, 32 total). Cross-site browser traffic is rejected. React renders text nodes, and parameterized queries bind owner and session. Only the reviewed catalog digest allows scripted text to be displayed verbatim. Approved catalog JSON is additionally schema-validated with strict Pydantic models and bounded fields before replay data becomes available.
+
+INSUFFICIENT_EVIDENCE represents initialization or a free-form turn with no verified risk. A detector failure changes the assessment to PROTECTION_UNAVAILABLE, preserves the last committed turn and evidence, and holds outgoing delivery until a successful caller assessment. A low numerical risk is the previous score during failure. Caller identity and criminal intent cannot be established by a rule match.
+
+Messages, catalogs and provider outputs are data; message content has no tool or policy-dispatch path. Optional async adapters receive synthetic session ID, state and rule-matched references. Pydantic rejects extra fields, invalid confidence and unauthorized actions. A suggestion must match the session, speaker, category and supporting turn before it can display a predefined hint. No production adapter, external service or model tool is configured. Displayed rule confidence is a heuristic value, not a calibrated probability.

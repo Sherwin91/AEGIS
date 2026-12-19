@@ -1,0 +1,146 @@
+{
+  "dataset": "Hand-authored simulation fixtures",
+  "target": "Any warning during session",
+  "counts": {
+    "tp": 13,
+    "tn": 12,
+    "fp": 0,
+    "fn": 0
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.0,
+  "median_turn_ms": 0.0493855,
+  "measured_turns": 38,
+  "generated_reports": 13,
+  "reports_with_canary": 0,
+  "contaminated_peer_sessions": 0,
+  "first_warning_turns": [
+    {
+      "scenario": "Delivery enquiry",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Reschedule",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Customer support",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Order confirmation",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Security awareness",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Unspecified details",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Purpose shift",
+      "turn": 2,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Bank credential",
+      "turn": 1,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Password request",
+      "turn": 1,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Card credential",
+      "turn": 1,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Unexpected deposit",
+      "turn": 1,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Repeated greeting",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Clarified request",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Second caller, same order",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Withdraw consent",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Interrupted delivery",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Hinglish credential",
+      "turn": 2,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Hinglish pressure",
+      "turn": 2,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Quoted instruction",
+      "turn": 0,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Screen access",
+      "turn": 1,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Link instruction",
+      "turn": 1,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Personal identifier",
+      "turn": 1,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Conflicting reassurance",
+      "turn": 1,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Outgoing disclosure",
+      "turn": 1,
+      "within_expected_range": true
+    },
+    {
+      "scenario": "Institutional claim",
+      "turn": 2,
+      "within_expected_range": true
+    }
+  ]
+}

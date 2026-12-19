@@ -1,0 +1,17 @@
+references/
+
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+*.sqlite3
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sig
+.hypothesis/
+*.sqlite3-*
+.artifacts/

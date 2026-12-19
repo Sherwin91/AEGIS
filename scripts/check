@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+scripts/test -q
+(cd frontend && npm run build)

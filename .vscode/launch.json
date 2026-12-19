@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "AEGIS API",
+      "module": "uvicorn",
+      "args": [
+        "backend.app.main:app",
+        "--host",
+        "127.0.0.1",
+        "--no-access-log",
+        "--log-config",
+        "config/logging.json"
+      ],
+      "python": "${workspaceFolder}/.venv/bin/python"
+    }
+  ]
+}

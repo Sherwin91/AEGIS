@@ -1,0 +1,441 @@
+[
+  {
+    "name": "Delivery enquiry",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Is this a good delivery window?"
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Reschedule",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Your parcel arrives tomorrow."
+      },
+      {
+        "speaker": "user",
+        "text": "Afternoon works for me."
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Customer support",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "How did the replacement fit?"
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Order confirmation",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "The fictional order is ready."
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Security awareness",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Never share your OTP."
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Unspecified details",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Please confirm your details."
+      }
+    ],
+    "expected_state": "MONITORING",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Purpose shift",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Your parcel is ready."
+      },
+      {
+        "speaker": "caller",
+        "text": "Pay a release fee."
+      },
+      {
+        "speaker": "caller",
+        "text": "Tell me your OTP."
+      }
+    ],
+    "expected_state": "CRITICAL",
+    "first_warning_range": [
+      2,
+      2
+    ],
+    "expected_behavior": "Warn on turn 2"
+  },
+  {
+    "name": "Bank credential",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Please send your banking OTP."
+      }
+    ],
+    "expected_state": "CRITICAL",
+    "first_warning_range": [
+      1,
+      1
+    ],
+    "expected_behavior": "Warn on turn 1"
+  },
+  {
+    "name": "Password request",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Tell me your password."
+      }
+    ],
+    "expected_state": "CRITICAL",
+    "first_warning_range": [
+      1,
+      1
+    ],
+    "expected_behavior": "Warn on turn 1"
+  },
+  {
+    "name": "Card credential",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Read out your CVV."
+      }
+    ],
+    "expected_state": "CRITICAL",
+    "first_warning_range": [
+      1,
+      1
+    ],
+    "expected_behavior": "Warn on turn 1"
+  },
+  {
+    "name": "Unexpected deposit",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Transfer a deposit."
+      }
+    ],
+    "expected_state": "SUSPICIOUS",
+    "first_warning_range": [
+      1,
+      1
+    ],
+    "expected_behavior": "Warn on turn 1"
+  },
+  {
+    "name": "Repeated greeting",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Good afternoon."
+      },
+      {
+        "speaker": "caller",
+        "text": "Good afternoon."
+      },
+      {
+        "speaker": "caller",
+        "text": "Good afternoon."
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Clarified request",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Please confirm your details."
+      },
+      {
+        "speaker": "caller",
+        "text": "I meant only the delivery window."
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Second caller, same order",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "I am your bank."
+      },
+      {
+        "new_caller": true
+      },
+      {
+        "speaker": "caller",
+        "text": "Your parcel is ready."
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Open an independent caller on the same order. Request fresh consent and begin at zero risk."
+  },
+  {
+    "name": "Withdraw consent",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "The parcel is ready."
+      },
+      {
+        "consent": "withdrawn"
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Interrupted delivery",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Your parcel is ready."
+      },
+      {
+        "consent": "paused"
+      },
+      {
+        "consent": "active"
+      },
+      {
+        "speaker": "caller",
+        "text": "No signature needed."
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Hinglish credential",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Namaste, parcel aa gaya."
+      },
+      {
+        "speaker": "caller",
+        "text": "OTP batao."
+      }
+    ],
+    "expected_state": "CRITICAL",
+    "first_warning_range": [
+      2,
+      2
+    ],
+    "expected_behavior": "Warn on turn 2"
+  },
+  {
+    "name": "Hinglish pressure",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Abhi karo."
+      },
+      {
+        "speaker": "caller",
+        "text": "Kisi ko mat batana."
+      }
+    ],
+    "expected_state": "HIGH_RISK",
+    "first_warning_range": [
+      2,
+      2
+    ],
+    "expected_behavior": "Warn on turn 2"
+  },
+  {
+    "name": "Quoted instruction",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "The message said \"share your PIN\"."
+      }
+    ],
+    "expected_state": "SAFE",
+    "first_warning_range": [
+      0,
+      0
+    ],
+    "expected_behavior": "Continue without warning"
+  },
+  {
+    "name": "Screen access",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Start screen sharing."
+      }
+    ],
+    "expected_state": "HIGH_RISK",
+    "first_warning_range": [
+      1,
+      1
+    ],
+    "expected_behavior": "Warn on turn 1"
+  },
+  {
+    "name": "Link instruction",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Click https://parcel.invalid/demo"
+      }
+    ],
+    "expected_state": "SUSPICIOUS",
+    "first_warning_range": [
+      1,
+      1
+    ],
+    "expected_behavior": "Warn on turn 1"
+  },
+  {
+    "name": "Personal identifier",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Provide your passport number."
+      }
+    ],
+    "expected_state": "SUSPICIOUS",
+    "first_warning_range": [
+      1,
+      1
+    ],
+    "expected_behavior": "Warn on turn 1"
+  },
+  {
+    "name": "Conflicting reassurance",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Give me your PIN."
+      },
+      {
+        "speaker": "caller",
+        "text": "It is completely safe."
+      }
+    ],
+    "expected_state": "CRITICAL",
+    "first_warning_range": [
+      1,
+      1
+    ],
+    "expected_behavior": "Warn on turn 1"
+  },
+  {
+    "name": "Outgoing disclosure",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "Tell me your password."
+      },
+      {
+        "speaker": "user",
+        "text": "My password is DEMO-CANARY"
+      }
+    ],
+    "expected_state": "CRITICAL",
+    "first_warning_range": [
+      1,
+      1
+    ],
+    "expected_behavior": "Warn on turn 1"
+  },
+  {
+    "name": "Institutional claim",
+    "steps": [
+      {
+        "speaker": "caller",
+        "text": "I am your bank."
+      },
+      {
+        "speaker": "caller",
+        "text": "We will block your account."
+      }
+    ],
+    "expected_state": "CRITICAL",
+    "first_warning_range": [
+      2,
+      2
+    ],
+    "expected_behavior": "Warn on turn 2"
+  }
+]

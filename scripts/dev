@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+scripts/backend & backend_pid=$!
+(cd frontend && exec node node_modules/vite/bin/vite.js) & frontend_pid=$!
+trap 'kill "$backend_pid" "$frontend_pid" 2>/dev/null || true' EXIT
+wait -n

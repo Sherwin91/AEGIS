@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Reinstall and build from the explicit release source list in a fresh directory.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+target=$(mktemp -d)
+echo "Clean build directory: $target"
+(cd "$root" && tar -cf - -T release/files.txt) | tar -xf - -C "$target"
+cd "$target"
+python3 -m venv .venv
+.venv/bin/pip install -q -r backend/requirements.txt
+XDG_STATE_HOME="$target/local-state" ./scripts/test -q
+(cd frontend && npm ci --no-audit --no-fund && npm run build)

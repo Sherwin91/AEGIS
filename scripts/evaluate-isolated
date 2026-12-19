@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Invoke this trusted host-side launcher with a separate release bundle.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+bundle=$(realpath -e "${1:?Supply the path to a staged evaluation bundle}")
+if [[ "$bundle" == "$root" || "$bundle" == "$root/"* ]]; then
+  echo "Use a separate evaluation directory." >&2
+  exit 2
+fi
+exec timeout --kill-after=3 120 bwrap --die-with-parent --new-session --unshare-all --cap-drop ALL --clearenv \
+  --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+  --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home --dir /home/evaluator \
+  --ro-bind "$bundle" /simulation --ro-bind "$root/.venv" /runtime \
+  --chdir /simulation --setenv HOME /home/evaluator --setenv AEGIS_PROFILE evaluation \
+  --setenv PATH /runtime/bin:/usr/bin --setenv PYTHONDONTWRITEBYTECODE 1 \
+  --setenv HYPOTHESIS_STORAGE_DIRECTORY /tmp/hypothesis \
+  /usr/bin/prlimit --as=536870912 --cpu=75 --fsize=16777216 --nofile=256 -- /runtime/bin/python -m pytest -p no:cacheprovider backend/tests -q

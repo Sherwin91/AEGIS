@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+umask 077
+cd "$(dirname "$0")/.."
+exec .venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --env-file "${AEGIS_ENV:-config/development.env}" --log-config config/logging.json --no-access-log --limit-concurrency 64 --ws-max-size 1024 --ws-max-queue 2 --timeout-graceful-shutdown 8

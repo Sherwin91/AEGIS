@@ -1,0 +1,27 @@
+{
+  "name": "aegis-console",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test:e2e": "node tests/simulation.cjs"
+  },
+  "dependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10",
+    "lucide-react": "^0.468.0",
+    "postcss": "^8",
+    "react": "^19",
+    "react-dom": "^19",
+    "recharts": "^3",
+    "tailwindcss": "^3.4",
+    "typescript": "^5",
+    "vite": "^6"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "version": "0.3.0"
+}

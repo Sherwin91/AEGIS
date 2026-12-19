@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "disable_existing_loggers": true,
+  "formatters": {"service": {"()":"backend.app.logging.ServiceFormatter"}},
+  "handlers": {"console": {"class":"logging.StreamHandler","formatter":"service"}},
+  "root":{"level":"INFO","handlers":["console"]},
+  "loggers":{"uvicorn":{"handlers":["console"],"level":"INFO","propagate":false},"uvicorn.access":{"handlers":[],"propagate":false}}
+}

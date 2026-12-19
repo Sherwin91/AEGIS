@@ -1,0 +1,21 @@
+{
+  "version": "0.3.0",
+  "workload": "25 concurrent simulated sessions, 20 validated API turns each",
+  "validated_api_turns": 500,
+  "api_p95_ms": 43.846,
+  "detection_samples": 950,
+  "detection_p95_ms": 0.041,
+  "browser_samples": 20,
+  "browser_click_to_visible_p95_ms": 103.96,
+  "backend_idle_mib": 46.9,
+  "sampled_peak_application_mib": 48.5,
+  "wall_seconds": 1.22,
+  "application_cpu_percent_one_core": 55.6,
+  "provider_calls": 0,
+  "estimated_tokens": 0,
+  "limitations": [
+    "Short synthetic workload; not a sustained stability test.",
+    "RSS was sampled at approximately 20 ms intervals.",
+    "Browser, benchmark driver, frontend process, and whole-machine memory were excluded."
+  ]
+}

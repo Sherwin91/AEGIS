@@ -1,0 +1,1 @@
+{"thresholds":{"SAFE":0,"MONITORING":20,"SUSPICIOUS":40,"HIGH_RISK":60,"CRITICAL":80},"weights":{},"cooldown_turns":3}
