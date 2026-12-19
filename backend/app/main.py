@@ -5,11 +5,11 @@ import sqlite3
 import time
 from collections import deque
 from copy import deepcopy
+from . import classifier
 from . import access
 from .advice import AdvisoryEngine
 from .catalog import load_catalog
 from contextlib import closing, asynccontextmanager, suppress
-from dataclasses import asdict
 from pathlib import Path
 from typing import Literal
 from fastapi import FastAPI, HTTPException, WebSocket
@@ -132,7 +132,7 @@ async def health():
     own = [s for sid,s in sessions.items() if owners[sid] == access.principal.get()]
     degraded = any(s.state == "PROTECTION_UNAVAILABLE" for s in own)
     return {"engine":"Protection unavailable" if degraded else "Deterministic rules",
-            "provider":advisor.status, "llm_calls":advisor.calls, "estimated_tokens":0 if not advisor.calls else None, "role":access.ROLE,
+            "classifier":classifier.STATUS, "provider":advisor.status, "llm_calls":advisor.calls, "estimated_tokens":0 if not advisor.calls else None, "role":access.ROLE,
             "profile":access.PROFILE, "catalog_available":catalog_available, "sessions":len(own)}
 
 
@@ -160,12 +160,12 @@ async def create():
     sessions[s.id] = s
     events[s.id] = asyncio.Event()
     message_arrivals[s.id] = deque(maxlen=MESSAGE_LIMIT)
-    return asdict(s)
+    return s.snapshot()
 
 
 @app.get("/api/sessions/{sid}")
 async def snapshot(sid: str):
-    return asdict(session(sid))
+    return session(sid).snapshot()
 
 
 @app.post("/api/sessions/{sid}/consent")
@@ -174,7 +174,7 @@ async def consent(sid: str, body: Consent):
     s.transition(body.state)
     cancel_advice(sid)
     publish(sid)
-    return asdict(s)
+    return s.snapshot()
 
 
 @app.post("/api/sessions/{sid}/messages")
@@ -210,7 +210,7 @@ async def message(sid: str, body: Message):
             if sessions.get(sid) is candidate:
                 publish(sid)
         advice_tasks[sid] = asyncio.create_task(optional_advice())
-    return asdict(session(sid))
+    return session(sid).snapshot()
 
 
 @app.post("/api/sessions/{sid}/report")
@@ -268,7 +268,7 @@ async def stream(ws: WebSocket, sid: str):
                 break
             event = events[sid]
             async with asyncio.timeout(4):
-                await ws.send_json(asdict(sessions[sid]))
+                await ws.send_json(sessions[sid].snapshot())
             try:
                 await asyncio.wait_for(event.wait(), 5)
             except TimeoutError:

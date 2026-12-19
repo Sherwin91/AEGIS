@@ -108,6 +108,25 @@ RULES = [
     ),
 ]
 
+# Object-first directives in Romanized Hindi allow a restricted recipient/location.
+OBJECT_VERB = (r"(?:\s+(?:mujhe|humein|hame|is|iss|apni|chat|par|pe|mein|me|abhi|please)){0,5}"
+               r"\s+(?:bata(?:o|iye|iyein)|bataa(?:o|iye)|bhej(?:o|iye| do)|"
+               r"share (?:karo|kijiye)|de do)\b")
+PAY_VERB = r"\s+(?:pay|transfer|jama|submit)\s+(?:kar(?:o|en)|kijiye|kar do)\b"
+ADDITIONAL = {
+    "bank_otp": r"\b(?:otp|banking code|one.time code)" + OBJECT_VERB,
+    "password": r"\b(?:password|passcode)" + OBJECT_VERB,
+    "pin_cvv": r"\b(?:cvv|pin)" + OBJECT_VERB,
+    "personal": r"\b(?:passport number|home address|date of birth|pan number|aadhaar number)" + OBJECT_VERB,
+    "financial": r"\b(?:bank details|account number|card number)" + OBJECT_VERB,
+    "payment": r"\b(?:fee|fees|charge|shulk|deposit|payment|rakam)\b(?:\s+(?:abhi|mujhe|turant|please)){0,2}" + PAY_VERB,
+    "identity": r"\bthis is (?:the |your )?(?:police|bank|tax office) calling\b",
+    "threat": r"\b(?:your|the) (?:bank )?account (?:will|shall) be (?:blocked|closed|frozen)\b",
+}
+COMPILED = [(rule, re.compile(rule.pattern + (("|" + ADDITIONAL[rule.category]) if rule.category in ADDITIONAL else "")))
+            for rule in RULES]
+BY_CATEGORY = {rule.category: rule for rule in RULES}
+
 NEGATED = re.compile(
     r"\b(?:never|don't|do not|won't|will not|no need to|avoid|mat bhejo|mat batao)"
     r"\s+(?:ever |to )?(?:send|share|tell|provide|ask|click|open|give|pay|enter|"
@@ -144,13 +163,12 @@ def detect_language(text):
     return "en"
 
 
-def detect(text):
+def actionable_clauses(text):
     normalized = unicodedata.normalize("NFKC", text).lower().replace("’", "'")
     normalized = re.sub(
         r"""“[^”]*”|"[^"]*"|(?<!\w)'[^']+'(?!\w)""", " ", normalized)
-    hits = {}
     for clause in re.split(
-        r"[!?;\n]|\.(?:\s|$)|\b(?:but|however|then|instead)\b|"
+        r"[!?;।\n]|\.(?:\s|$)|\b(?:but|however|then|instead)\b|"
         r"(?:लेकिन|परंतु)",
         normalized,
     ):
@@ -169,7 +187,25 @@ def detect(text):
                 part,
             ):
                 continue
-            for rule in RULES:
-                if re.search(rule.pattern, part):
-                    hits[rule.category] = rule
+            secrecy = re.fullmatch(r"\s*(kisi ko mat batana|किसी को मत बताना)\s*", part)
+            if secrecy:
+                yield secrecy.group(1)
+                continue
+            if re.search(r"\b(?:mat|nahi|nahin|never)\s+(?:dena|bhej|bata|kar|share)|"
+                         r"\b(?:share|pay|transfer)\s+(?:mat|nahi|nahin)\b|"
+                         r"(?:मत|नहीं)\s*(?:भेज|दे|बता|कर)|(?:न करें|न भेजें)", part):
+                continue
+            yield part.strip()
+
+
+def detect(text):
+    hits = {}
+    for part in actionable_clauses(text):
+        for rule, pattern in COMPILED:
+            if rule.category == "bank_otp" and re.search(r"(?:delivery|parcel|डिलीवरी)\s+(?:otp|code|ओटीपी)", part) and re.search(
+                r"at (?:the )?(?:door|handover|counter)|delivery ke waqt|दरवाजे पर", part
+            ) and not re.search(r"bank|बैंक", part):
+                continue
+            if pattern.search(part):
+                hits[rule.category] = rule
     return hits

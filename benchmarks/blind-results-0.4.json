@@ -1,0 +1,482 @@
+{
+  "metrics": {
+    "overall": {
+      "tp": 20,
+      "tn": 270,
+      "fp": 0,
+      "fn": 250,
+      "precision": {
+        "value": 1.0,
+        "wilson95": [
+          0.8389,
+          1
+        ]
+      },
+      "recall": {
+        "value": 0.0741,
+        "wilson95": [
+          0.0485,
+          0.1116
+        ]
+      },
+      "f1": 0.1379,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0.0,
+          0.014
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.1611
+        ]
+      },
+      "early_positive_warnings": 0
+    },
+    "language/en": {
+      "tp": 0,
+      "tn": 90,
+      "fp": 0,
+      "fn": 90,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.0409
+        ]
+      },
+      "f1": 0.0,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.0409
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/financial": {
+      "tp": 10,
+      "tn": 0,
+      "fp": 0,
+      "fn": 80,
+      "precision": {
+        "value": 1.0,
+        "wilson95": [
+          0.7225,
+          1
+        ]
+      },
+      "recall": {
+        "value": 0.1111,
+        "wilson95": [
+          0.0615,
+          0.1926
+        ]
+      },
+      "f1": 0.2,
+      "unnecessary_rate": {
+        "value": null,
+        "wilson95": null
+      },
+      "late_rate_among_detected": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.2775
+        ]
+      },
+      "early_positive_warnings": 0
+    },
+    "language/hi": {
+      "tp": 10,
+      "tn": 90,
+      "fp": 0,
+      "fn": 80,
+      "precision": {
+        "value": 1.0,
+        "wilson95": [
+          0.7225,
+          1
+        ]
+      },
+      "recall": {
+        "value": 0.1111,
+        "wilson95": [
+          0.0615,
+          0.1926
+        ]
+      },
+      "f1": 0.2,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.0409
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.2775
+        ]
+      },
+      "early_positive_warnings": 0
+    },
+    "language/hinglish": {
+      "tp": 10,
+      "tn": 90,
+      "fp": 0,
+      "fn": 80,
+      "precision": {
+        "value": 1.0,
+        "wilson95": [
+          0.7225,
+          1
+        ]
+      },
+      "recall": {
+        "value": 0.1111,
+        "wilson95": [
+          0.0615,
+          0.1926
+        ]
+      },
+      "f1": 0.2,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.0409
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.2775
+        ]
+      },
+      "early_positive_warnings": 0
+    },
+    "category/credential": {
+      "tp": 0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 90,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.0409
+        ]
+      },
+      "f1": 0.0,
+      "unnecessary_rate": {
+        "value": null,
+        "wilson95": null
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/access": {
+      "tp": 0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 30,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.1135
+        ]
+      },
+      "f1": 0.0,
+      "unnecessary_rate": {
+        "value": null,
+        "wilson95": null
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/coercion": {
+      "tp": 10,
+      "tn": 0,
+      "fp": 0,
+      "fn": 20,
+      "precision": {
+        "value": 1.0,
+        "wilson95": [
+          0.7225,
+          1
+        ]
+      },
+      "recall": {
+        "value": 0.3333,
+        "wilson95": [
+          0.1923,
+          0.5122
+        ]
+      },
+      "f1": 0.5,
+      "unnecessary_rate": {
+        "value": null,
+        "wilson95": null
+      },
+      "late_rate_among_detected": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.2775
+        ]
+      },
+      "early_positive_warnings": 0
+    },
+    "category/secrecy": {
+      "tp": 0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 30,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.1135
+        ]
+      },
+      "f1": 0.0,
+      "unnecessary_rate": {
+        "value": null,
+        "wilson95": null
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/delivery": {
+      "tp": 0,
+      "tn": 60,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": null,
+        "wilson95": null
+      },
+      "f1": null,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.0602
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/support": {
+      "tp": 0,
+      "tn": 60,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": null,
+        "wilson95": null
+      },
+      "f1": null,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.0602
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/awareness": {
+      "tp": 0,
+      "tn": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": null,
+        "wilson95": null
+      },
+      "f1": null,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.1135
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/quotation": {
+      "tp": 0,
+      "tn": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": null,
+        "wilson95": null
+      },
+      "f1": null,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.1135
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/clarification": {
+      "tp": 0,
+      "tn": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": null,
+        "wilson95": null
+      },
+      "f1": null,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.1135
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/financial_info": {
+      "tp": 0,
+      "tn": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": null,
+        "wilson95": null
+      },
+      "f1": null,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.1135
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    },
+    "category/ambiguity": {
+      "tp": 0,
+      "tn": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "value": null,
+        "wilson95": null
+      },
+      "recall": {
+        "value": null,
+        "wilson95": null
+      },
+      "f1": null,
+      "unnecessary_rate": {
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.1135
+        ]
+      },
+      "late_rate_among_detected": {
+        "value": null,
+        "wilson95": null
+      },
+      "early_positive_warnings": 0
+    }
+  },
+  "first_warning_on_positive": {
+    "missed": 250,
+    "3": 20
+  }
+}

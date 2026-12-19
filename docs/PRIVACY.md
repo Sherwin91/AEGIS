@@ -7,3 +7,5 @@ Free-form input exists transiently during validation and rule evaluation. Maskin
 Profile keys and SQLite data live outside the repository by default. Record retention is opt-in. Minimal synthetic incident metadata is stored without application-level encryption. Use host storage encryption where required. No raw credentials or transcripts are retained. A lost browser cookie or key prevents normal retrieval. An operator with filesystem privileges can read metadata directly. Legacy unowned report tables are never assigned to a new browser.
 
 Both Uvicorn launchers and the VS Code configuration use a severity-only JSON service formatter. It excludes message arguments, URLs and exception text. The API and health responses provide actionable diagnostics through fixed descriptions.
+
+The 0.4 contextual summary retains purpose labels, speaker intents, a short-lived caller turn reference and derived views of masked history and evidence. No raw free-form text is stored by the context or classifier. The optional classifier uses category presence and aggregate synthetic class counts. Its estimate has no policy authority.

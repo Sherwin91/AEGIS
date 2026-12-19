@@ -9,3 +9,5 @@
 In-memory turns cannot be recovered after restart. Clock changes affect timed cookies. Replacing the signing key revokes identities and can orphan metadata. No automatic migration grants access to legacy unowned data. The application never deletes files during integrity verification. The documented backup procedure has not been validated against a damaged or partially written filesystem.
 
 On 2026-12-19 a stopped synthetic profile was copied to a fresh private state directory and reopened in a fresh process. The restored cookie and signing key retrieved the original retained report. A separate browser identity saw no reports, and the prior in-memory session was absent.
+
+The local 0.3.0 baseline is bc79f09, with a separately verified recovery bundle in .artifacts/aegis-0.3.0. The 0.2.0 bundle remains at its original location. To inspect a prior version without changing the active working tree, use git worktree add --detach /new/inspection/path bc79f09. The 0.4 tests verify that a temporary incident-storage outage can be repaired and retried without losing the active session.

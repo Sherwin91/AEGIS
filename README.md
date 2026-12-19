@@ -1,4 +1,4 @@
-# AEGIS 0.3.0
+# AEGIS 0.4.0
 
 CYBER-02 local defensive conversation simulator. The browser and single-worker API run on loopback. Use fictional messages only. No credentials, GPU, external model, audio service or messaging account are needed.
 
@@ -32,7 +32,7 @@ Only curated simulation lines are displayed verbatim. Free-form text is evaluate
 (cd frontend && npm run build)
 ```
 
-The original 25 replay fixtures remain regression inputs. A separately stored 500-conversation synthetic corpus lives in evaluation/heldout.jsonl; it is not human-annotated and does not establish independent real-world accuracy. Its fixed-run metrics are in benchmarks/results-0.3.0.json. For load checks, run the API and use `.venv/bin/python -m benchmarks.performance API_PID API_PID PORT`. The four-hour harness is `.venv/bin/python -m benchmarks.stability` (25 sessions, at least three seconds between turns). The sustained test has not been run for four hours.
+The 25 replay fixtures and the former 500-conversation evaluation set are development inputs. The separately frozen 540-conversation corpus measures detection on new stories. See [evaluation results](docs/EVALUATION_0.4.md), [false negative analysis](docs/FALSE_NEGATIVE_ANALYSIS.md) and [verification](docs/VERIFICATION_0.4.md). Set AEGIS_CLASSIFIER=enabled for an optional offline advisory estimate. Policy and evidence remain deterministic.
 
 ## Layout
 
@@ -52,7 +52,7 @@ The future provider contracts in interfaces.py are advisory. Runtime uses determ
 
 The implementation was exercised on Linux Mint 22.3 with an i3-1115G4 and 3.6 GiB usable memory. One post-replay process snapshot showed about 47 MiB resident for Uvicorn and 128 MiB for Vite. This excludes the browser, build tools and other processes. Local dependencies occupied 53 MiB for Python and 164 MiB for Node.
 
-## Hardened evaluation build (0.3.0)
+## Hardened evaluation build (0.4.0)
 
 Build the frontend once with (cd frontend && npm ci && npm run build), then run ./scripts/evaluation and open http://127.0.0.1:8001. This profile serves the built UI and API in one process and uses its own browser key and report database. ./scripts/dev remains the hot-reload development entry point. For user-only intake set AEGIS_ROLE=USER before starting an instance. Interactive API documentation is disabled. Owner diagnostics are available with .venv/bin/python -m scripts.owner diagnostics.
 

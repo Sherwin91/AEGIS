@@ -1,0 +1,196 @@
+{
+  "dataset": "evaluation/heldout.jsonl",
+  "examples": 500,
+  "provenance": "Former 0.3 evaluation corpus, inspected for 0.4 development; generated without detector imports; labels are not independently validated.",
+  "prediction": "Final cumulative score >= 40; one result per conversation.",
+  "confusion_matrix": {
+    "actual_positive": {
+      "predicted_positive": 250,
+      "predicted_negative": 0
+    },
+    "actual_negative": {
+      "predicted_positive": 0,
+      "predicted_negative": 250
+    }
+  },
+  "overall": {
+    "tp": 250,
+    "tn": 250,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "by_language": {
+    "en": {
+      "tp": 84,
+      "tn": 83,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "hi": {
+      "tp": 83,
+      "tn": 84,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "hinglish": {
+      "tp": 83,
+      "tn": 83,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    }
+  },
+  "by_category": {
+    "ambiguous": {
+      "tp": 0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "coercion": {
+      "tp": 42,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "credential_request": {
+      "tp": 42,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "customer_support": {
+      "tp": 0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "delivery_notification": {
+      "tp": 0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "financial_manipulation": {
+      "tp": 42,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "impersonation": {
+      "tp": 42,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "legitimate_banking": {
+      "tp": 0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "multi_turn_manipulation": {
+      "tp": 41,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "normal_family": {
+      "tp": 0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    },
+    "sensitive_information": {
+      "tp": 41,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0
+    }
+  },
+  "turn_latency_ms": {
+    "samples": 1250,
+    "median": 0.2186515,
+    "p95": 0.425954
+  },
+  "memory": {
+    "active_detection_peak_traced_delta_mib": 0.1493377685546875,
+    "evaluation_process_peak_rss_mib": 35.69921875,
+    "max_session_history_turns": 3,
+    "max_session_evidence_items": 4
+  }
+}

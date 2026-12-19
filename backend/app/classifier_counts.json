@@ -1,0 +1,38 @@
+{
+  "positive": {
+    "total": 250,
+    "counts": {
+      "bank_otp": 63,
+      "financial": 0,
+      "identity": 21,
+      "link": 0,
+      "password": 21,
+      "payment": 63,
+      "personal": 41,
+      "pin_cvv": 0,
+      "screen": 0,
+      "secrecy": 56,
+      "threat": 97,
+      "uncertain": 0,
+      "urgency": 97
+    }
+  },
+  "negative": {
+    "total": 250,
+    "counts": {
+      "bank_otp": 0,
+      "financial": 0,
+      "identity": 0,
+      "link": 0,
+      "password": 0,
+      "payment": 0,
+      "personal": 0,
+      "pin_cvv": 0,
+      "screen": 0,
+      "secrecy": 0,
+      "threat": 0,
+      "uncertain": 0,
+      "urgency": 0
+    }
+  }
+}

@@ -2,6 +2,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from uuid import uuid4
 import re
+from . import classifier
+from .context import Context, REQUESTED, PRESSURE, verified_rule
 from .advice import HINTS
 from .detection import detect, detect_language
 from .policy import CONFIG, classify, decide
@@ -32,11 +34,14 @@ class Session:
     actions: dict = field(default_factory=dict)
     hint: str | None = None
     delivery_context: bool = False
+    classifier_estimate: float | None = None
+    context: Context = field(default_factory=Context)
 
     def transition(self, target):
         if target not in TRANSITIONS[self.consent]:
             raise Conflict("Invalid consent transition")
         self.consent = target
+        self.context.pending_bank_code = None
 
     def process(self, number, speaker, text, safe_lines):
         if self.consent != "active":
@@ -47,20 +52,25 @@ class Session:
         old = self.risk
         if speaker == "caller":
             hits = detect(text)
+            support = self.context.assess(text, number, hits)
             language = detect_language(text)
             new_categories = hits.keys() - self.evidence.keys()
             for key, rule in hits.items():
+                if not verified_rule(key, rule, speaker, number, self.turn):
+                    continue
                 weight = CONFIG["weights"].get(key, rule.weight)
                 self.evidence.setdefault(key, dict(id=key, category=key, severity=weight, message=number,
                                                    speaker=speaker, explanation=rule.explanation, recommended_action="Verify independently",
                                                    verification="uncertain" if key == "uncertain" else "rule_matched",
                                                    confidence=rule.confidence, language=language))
+            if support and self.evidence["bank_otp"]["message"] == number:
+                self.evidence["bank_otp"]["antecedent_message"] = support
             if self.delivery_context and new_categories & {"bank_otp", "payment", "financial", "password", "pin_cvv"}:
                 self.evidence.setdefault("purpose_change", dict(id="purpose_change", category="purpose_change", severity=15,
                                                                 message=number, speaker=speaker, explanation="A delivery discussion shifted to money or credentials.",
                                                                 recommended_action="Pause and verify", verification="rule_matched",
                                                                 confidence=0.78, language=language))
-            if re.search(r"\b(delivery|parcel)\b", text, re.I):
+            if self.context.current_purpose == "delivery":
                 self.delivery_context = True
             if not hits and re.search(r"\b(?:only the delivery window|just the delivery time)\b", text, re.I):
                 self.evidence.pop("uncertain", None)
@@ -76,6 +86,14 @@ class Session:
                                                 re.search(r"\d{3}|password|\botp\b|\bcvv\b|\bpin\b|@", text, re.I))
         actions = decide(self.state, speaker, sensitive, classify(
             old) != self.state or number - self.last_warning >= CONFIG["cooldown_turns"])
+        if classifier.MODEL is not None:
+            try:
+                categories = {k for k,e in self.evidence.items() if e["verification"]=="rule_matched"}
+                self.classifier_estimate = classifier.estimate(categories, classifier.MODEL)
+            except (ArithmeticError, TypeError, ValueError, KeyError):
+                self.classifier_estimate = None
+        if speaker == "user":
+            self.context.speaker_intent["user"] = "possible disclosure" if sensitive else "reply"
         self.hint = HINTS["verify"] if self.risk else None
         if any("WARNING" in a for a in actions):
             self.last_warning = number
@@ -86,6 +104,22 @@ class Session:
                                  risk=self.risk, actions=actions, delivered="PAUSE_OUTGOING_MESSAGE" not in actions))
         self.history = self.history[-80:]
 
+    def snapshot(self):
+        from dataclasses import asdict
+        result = asdict(self)
+        result["context"].update(
+            stage=("payment request" if "payment" in self.evidence else
+                   "information request" if self.evidence.keys() & REQUESTED else
+                   "pressure" if self.evidence.keys() & PRESSURE else "undetermined"),
+            requested_categories=sorted(self.evidence.keys() & REQUESTED),
+            manipulation_indicators=sorted(self.evidence.keys() & PRESSURE),
+            verified_references={k:e["message"] for k,e in self.evidence.items() if e["verification"]=="rule_matched"},
+            previous_interventions={k:v for k,v in self.actions.items() if k not in {"ALLOW","MONITOR"}},
+            risk_trajectory=[h["risk"] for h in self.history[-8:]],
+            uncertainty=self.state if self.state in {"INSUFFICIENT_EVIDENCE","PROTECTION_UNAVAILABLE"} else "heuristic",
+        )
+        return result
+
     def report(self):
         verified = [e for e in self.evidence.values(
         ) if e["verification"] == "rule_matched"]
@@ -95,7 +129,8 @@ class Session:
         return dict(incident_id=uuid4().hex, session_id=self.id, timestamp=datetime.now(timezone.utc).isoformat(),
                     classification=self.state, peak_risk=self.peak, final_risk=self.risk, first_warning_turn=self.first_warning,
                     evidence=[{"category": e["category"],
-                               "message":e["message"]} for e in verified],
+                               "message":e["message"], **({"antecedent_message":e["antecedent_message"]}
+                                 if "antecedent_message" in e else {})} for e in verified],
                     protective_actions=[a for a in self.actions if a not in {
                         "ALLOW", "MONITOR"}] + actions,
                     consent=self.consent, redaction="metadata only", explanation=" ".join(e["explanation"] for e in verified))

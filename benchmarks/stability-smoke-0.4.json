@@ -1,0 +1,23 @@
+{
+  "duration_seconds": 15.18,
+  "concurrent_sessions": 25,
+  "successful_turn_requests": 125,
+  "failed_session_workers": 0,
+  "error_types": [],
+  "evaluation_client_peak_rss_mib": 35.7578125,
+  "api_p95_upper_ms": 40,
+  "backend_rss_samples_seconds_kib_swap_kib": [
+    [
+      0,
+      48224,
+      0
+    ],
+    [
+      15,
+      49084,
+      0
+    ]
+  ],
+  "application_peak_rss_mib": 47.93359375,
+  "rss_growth_mib": 0.83984375
+}

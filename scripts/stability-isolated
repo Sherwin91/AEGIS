@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Run against a separate staged bundle and a new private, ephemeral profile.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+bundle=$(realpath -e "${1:?Supply the absolute path to a staged evaluation bundle}")
+duration=${2:-14400}
+exec bwrap --unshare-all --die-with-parent --new-session --cap-drop ALL --clearenv \
+  --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+  --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home --dir /home/evaluator \
+  --ro-bind "$bundle" /simulation --ro-bind "$root/.venv" /runtime --chdir /simulation \
+  --setenv HOME /home/evaluator --setenv XDG_STATE_HOME /tmp/state --setenv AEGIS_PROFILE evaluation \
+  --setenv PYTHONDONTWRITEBYTECODE 1 --setenv PATH /runtime/bin:/usr/bin \
+  /bin/bash -eu -c '
+    /runtime/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8001 --no-access-log >/tmp/server.log 2>&1 &
+    pid=$!
+    trap "kill $pid 2>/dev/null || true" EXIT
+    for n in {1..50}; do curl --silent --fail http://127.0.0.1:8001/api/health >/dev/null && break; sleep .2; done
+    /runtime/bin/python -m benchmarks.stability --duration-seconds "$1" --port 8001 --backend-pid "$pid"
+  ' bash "$duration"

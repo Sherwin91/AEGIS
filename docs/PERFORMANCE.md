@@ -34,3 +34,5 @@ Measured in this checkout on the configured Linux host, against the isolated loo
 | Provider calls | 0 |
 
 This run meets the stated memory, detection, API and concurrency targets. Process RSS was sampled at approximately 20 ms intervals; browser memory and frontend development server memory are excluded. Browser latency includes UI rendering and is not an API target. The four-hour sustained test and measurements under a 4 GiB machine-wide memory cap have not been independently verified.
+
+The 0.4.0 comparison and workload conditions are recorded in VERIFICATION_0.4.md and benchmarks/performance-0.4.json.

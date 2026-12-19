@@ -71,10 +71,10 @@ def evaluate(path=OUTPUT):
         else path.name,
         "examples": len(rows),
         "provenance": (
-            "Synthetic templates kept separate from development fixtures; generated "
+            "Former 0.3 evaluation corpus, inspected for 0.4 development; generated "
             "without detector imports; labels are not independently validated."
         ),
-        "prediction": "Any cumulative score >= 40; one result per conversation.",
+        "prediction": "Final cumulative score >= 40; one result per conversation.",
         "confusion_matrix": {
             "actual_positive": {"predicted_positive": counts["tp"],
                                 "predicted_negative": counts["fn"]},
