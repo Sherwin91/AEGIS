@@ -1,4 +1,4 @@
-# AEGIS 0.5.0
+# AEGIS 0.6.0
 
 CYBER-02 local defensive conversation simulator. The browser and single-worker API run on loopback. Use fictional messages only. No credentials, GPU, external model, audio service or messaging account are needed.
 
@@ -54,6 +54,12 @@ Each process supports 32 concurrent sessions and retains 80 recent turns per ses
 The future provider contracts in interfaces.py are advisory. Runtime uses deterministic rules only. Before attaching Reality Scam Intercept or Watchdog, test each adapter against redacted inputs and policy isolation, then calibrate against independently labelled conversations.
 
 The 0.4 implementation baseline was exercised on Linux Mint 22.3 with an i3-1115G4 and 3.6 GiB usable memory. The 0.5 candidate benchmark is offline and optional; it does not change application dependencies or startup. See [0.5 performance results](docs/PERFORMANCE_0.5.md) for measured benchmark process memory and the limits of those measurements.
+
+## 0.6 semantic and public advisory status
+
+The 0.6 development build adds strict Pydantic semantic-analysis interfaces, separate session semantic consent and shadow-only provider results. Deterministic rules remain authoritative. Strict evaluation mode constructs no hosted provider. No hosted credential is bundled, no live model was executed and no mock-provider accuracy is represented as real-model accuracy.
+
+The public advisory Intelligence Center reads curated seed or owner-approved guidance. Paid Olostep refresh is available only through `python3 aegis_olostep.py refresh --authorize-spend --max-credits N` in an owner shell with explicit environment gates. `python3 aegis_olostep.py test` verifies the offline seed without network access. LangGraph is not installed; no large local model is required.
 
 ## Hardened evaluation build (0.4.0)
 

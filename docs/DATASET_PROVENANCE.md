@@ -25,3 +25,9 @@ git -C /tmp/ICFD-31k checkout 5d02311657b2ca6454b5fb1c67bcdeb056b589c3
 ```
 
 The benchmark verifies every file hash and final label against the manifest and excludes the previously inspected example. It constructs features from messages visible by each annotation timestamp. The official ICFD test split, independent AEGIS label review, author/source metadata for the AEGIS synthetic corpus, and an untouched multilingual final test set remain unavailable.
+
+## 0.6 separation
+
+The 0.6 semantic work does not modify, train against or relabel `evaluation/blind-0.4.jsonl` or `evaluation/heldout.jsonl`. The frozen blind corpus remains the unchanged diagnostic and the held-out corpus remains development/inspected. No independent human-labelled 0.6 final partition was obtained.
+
+Mock semantic results use only synthetic assessments authored in tests. Mock provider output is never reported as language-model accuracy. Olostep uses public authority URLs and public advisory extraction only; no conversation text or incident metadata is included.

@@ -1,0 +1,67 @@
+[
+  {
+    "advisory_id": "a61b62fe79a1",
+    "source_id": "npci-upi-faq",
+    "source_name": "National Payments Corporation of India",
+    "source_url": "https://www.npci.org.in/faqs/upi",
+    "category": "upi_safety",
+    "title": "Keep your UPI PIN private",
+    "guidance": "NPCI states that a UPI PIN authorizes bank transactions and should not be shared. Its UPI FAQ says bank customer support will not ask for it.",
+    "retrieved_at": "2026-12-19T00:00:00Z",
+    "valid_until": "2027-03-19T00:00:00Z",
+    "review_status": "curated_seed",
+    "reviewed_at": "2026-12-19T00:00:00Z"
+  },
+  {
+    "advisory_id": "5ef8224a7692",
+    "source_id": "rbi-cyber-fraud",
+    "source_name": "Reserve Bank of India",
+    "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=53185",
+    "category": "bank_fraud",
+    "title": "Verify unexpected banking requests independently",
+    "guidance": "RBI advises never to share OTPs, passwords, PINs, card details, or account credentials, including with callers claiming to represent a bank. Contact the bank using an independently verified channel.",
+    "retrieved_at": "2026-12-19T00:00:00Z",
+    "valid_until": "2027-03-19T00:00:00Z",
+    "review_status": "curated_seed",
+    "reviewed_at": "2026-12-19T00:00:00Z"
+  },
+  {
+    "advisory_id": "4da0072be328",
+    "source_id": "cert-in-cyber-awareness",
+    "source_name": "Indian Computer Emergency Response Team",
+    "source_url": "https://www.cert-in.org.in/PDF/CSH_Booklet.pdf",
+    "category": "phishing",
+    "title": "Do not disclose authentication codes",
+    "guidance": "CERT-In awareness guidance says never to share an OTP, PIN, password, or card information over phone or internet, including for receiving money.",
+    "retrieved_at": "2026-12-19T00:00:00Z",
+    "valid_until": "2027-03-19T00:00:00Z",
+    "review_status": "curated_seed",
+    "reviewed_at": "2026-12-19T00:00:00Z"
+  },
+  {
+    "advisory_id": "814b96614ae4",
+    "source_id": "india-post-fraud-alert",
+    "source_name": "Department of Posts, India",
+    "source_url": "https://www.indiapost.gov.in/",
+    "category": "postal_delivery",
+    "title": "Check delivery messages through official channels",
+    "guidance": "India Post's public fraud alert warns against suspicious links impersonating the postal service and advises using its official site. Do not send OTP or financial details through unauthorized links.",
+    "retrieved_at": "2026-12-19T00:00:00Z",
+    "valid_until": "2027-03-19T00:00:00Z",
+    "review_status": "curated_seed",
+    "reviewed_at": "2026-12-19T00:00:00Z"
+  },
+  {
+    "advisory_id": "c2536b25f7a4",
+    "source_id": "national-cybercrime-portal",
+    "source_name": "National Cyber Crime Reporting Portal",
+    "source_url": "https://cybercrime.gov.in/",
+    "category": "cyber_reporting",
+    "title": "Report suspected financial cyber fraud promptly",
+    "guidance": "The National Cyber Crime Reporting Portal says victims of financial cyber fraud can call helpline 1930. Use the official portal and contact your bank promptly through a verified channel.",
+    "retrieved_at": "2026-12-19T00:00:00Z",
+    "valid_until": "2027-03-19T00:00:00Z",
+    "review_status": "curated_seed",
+    "reviewed_at": "2026-12-19T00:00:00Z"
+  }
+]

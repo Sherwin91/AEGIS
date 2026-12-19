@@ -36,12 +36,23 @@ class Session:
     delivery_context: bool = False
     classifier_estimate: float | None = None
     context: Context = field(default_factory=Context)
+    semantic_consent: bool = False
+    semantic_generation: int = 0
+    semantic_status: str = "disabled"
+    semantic_assessment: dict | None = None
+    semantic_shadow: dict | None = None
 
     def transition(self, target):
         if target not in TRANSITIONS[self.consent]:
             raise Conflict("Invalid consent transition")
         self.consent = target
         self.context.pending_bank_code = None
+        self.semantic_generation += 1
+        if target != "active":
+            self.semantic_consent = False
+            self.semantic_status = "disabled"
+            self.semantic_assessment = None
+            self.semantic_shadow = None
 
     def process(self, number, speaker, text, safe_lines):
         if self.consent != "active":

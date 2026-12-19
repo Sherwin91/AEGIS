@@ -1,5 +1,11 @@
 import { RiskPanel } from "./components/RiskPanel";
-import type { Session, Scenario, RecordData } from "./types/simulation";
+import type {
+  Session,
+  Scenario,
+  RecordData,
+  SemanticProviderStatus,
+  IntelligenceSnapshot,
+} from "./types/simulation";
 import { api } from "./services/api";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -32,6 +38,10 @@ function App() {
     [busy, lock] = useState(false);
   const [evaluator, setEvaluator] = useState(false);
   const [online, connected] = useState(false);
+  const [semanticProvider, setSemanticProvider] =
+    useState<SemanticProviderStatus | null>(null);
+  const [intelligence, setIntelligence] =
+    useState<IntelligenceSnapshot | null>(null);
   async function run(fn: () => Promise<void>) {
     lock(true);
     err("");
@@ -61,6 +71,8 @@ function App() {
       library(await api("scenarios"));
       const status = await api("health");
       health(status.engine);
+      setSemanticProvider(status.semantic_provider);
+      setIntelligence(await api("intelligence"));
       setEvaluator(status.role === "EVALUATOR");
       if(status.role === "USER") role("user");
       if(!status.catalog_available) err("Scenario library unavailable. Manual simulation is available.");
@@ -104,6 +116,16 @@ function App() {
   async function consent(state: string) {
     set(await api(path + "consent", "POST", { state }));
     report(null);
+    play(false);
+  }
+  async function semanticConsent(enabled: boolean) {
+    set(
+      await api(
+        path + "semantic-consent",
+        "POST",
+        { enabled },
+      ),
+    );
     play(false);
   }
   async function send(who: string, text: string) {
@@ -319,6 +341,125 @@ function App() {
               </form>
             </article>
             <RiskPanel session={s} />
+            <article>
+              <h2>
+                <Activity /> Semantic analysis · shadow
+              </h2>
+              <p>
+                Provider: {semanticProvider?.status ?? "Status unavailable"} ·
+                mode: shadow (cannot change delivery decisions)
+              </p>
+              <p>
+                Optional analysis sends minimized, redacted fictional turns to
+                the configured provider only after separate consent. It is
+                disabled in evaluation profile.
+              </p>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={s.semantic_consent}
+                  disabled={
+                    !evaluator ||
+                    !active ||
+                    !semanticProvider?.enabled ||
+                    busy
+                  }
+                  onChange={(event) =>
+                    void run(() => semanticConsent(event.target.checked))
+                  }
+                />{" "}
+                Allow optional semantic analysis for this session
+              </label>
+              <p role="status">{s.semantic_status}</p>
+              {s.semantic_assessment && s.semantic_shadow && (
+                <div>
+                  <p>
+                    <b>Intent:</b> {s.semantic_assessment.intent} ·{" "}
+                    <b>uncertainty:</b> {s.semantic_assessment.uncertainty}
+                  </p>
+                  <p>
+                    <b>Requested action:</b>{" "}
+                    {s.semantic_assessment.requested_action} ·{" "}
+                    <b>information:</b>{" "}
+                    {s.semantic_assessment.requested_information.join(", ") ||
+                      "none identified"}
+                  </p>
+                  <p>
+                    <b>Category:</b> {s.semantic_assessment.risk_category} ·{" "}
+                    <b>suggestion:</b>{" "}
+                    {s.semantic_shadow.suggested_action}
+                  </p>
+                  <p>
+                    Evidence turns:{" "}
+                    {s.semantic_shadow.supporting_turn_ids.join(", ") ||
+                      "none"}
+                    {s.semantic_shadow.counterevidence_turn_ids.length > 0 &&
+                      ` · counterevidence turns: ${s.semantic_shadow.counterevidence_turn_ids.join(", ")}`}
+                  </p>
+                  <p>
+                    Effective action remains deterministic:{" "}
+                    {s.semantic_shadow.effective_action}
+                  </p>
+                </div>
+              )}
+              {semanticProvider && (
+                <small>
+                  Provider requests {semanticProvider.requests} · tokens{" "}
+                  {semanticProvider.input_tokens}/
+                  {semanticProvider.output_tokens} · estimated cost{" "}
+                  {semanticProvider.estimated_cost_usd === null
+                    ? "unavailable"
+                    : `$${semanticProvider.estimated_cost_usd}`}
+                </small>
+              )}
+            </article>
+            <article>
+              <h2>
+                <Layers /> Public advisory intelligence
+              </h2>
+              <p>
+                {intelligence?.provider_status ?? "Advisory status unavailable"}
+                {" · "}
+                {intelligence?.published_count ?? 0} available ·{" "}
+                {intelligence?.request_count ?? 0} Olostep requests recorded
+              </p>
+              <p>
+                Public guidance only. Refresh is owner-controlled; scraped
+                suggestions are withheld until reviewed and approved. No
+                conversation or incident data is sent to Olostep.
+              </p>
+              {intelligence?.advisories.map((item) => (
+                <section key={item.advisory_id}>
+                  <p>
+                    <a
+                      href={item.source_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.source_name}
+                    </a>{" "}
+                    · {item.category.replaceAll("_", " ")} ·{" "}
+                    {item.review_status.replaceAll("_", " ")}
+                  </p>
+                  <strong>{item.title}</strong>
+                  <p>{item.guidance}</p>
+                  <small>
+                    Retrieved {new Date(item.retrieved_at).toLocaleDateString()}
+                    {" · "}Valid through{" "}
+                    {new Date(item.valid_until).toLocaleDateString()}
+                  </small>
+                </section>
+              ))}
+              {intelligence?.last_refresh_at && (
+                <small>
+                  Last refresh {new Date(intelligence.last_refresh_at).toLocaleString()}
+                  {" · "}estimated {intelligence.estimated_credits} credits ·
+                  observed use{" "}
+                  {intelligence.observed_credit_use ?? "unavailable"} ·
+                  balance {intelligence.credit_balance ?? "unavailable"}
+                </small>
+              )}
+            </article>
             <article>
               <h2>
                 <Layers /> Scenario library

@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 import os
 import sqlite3
 import time
@@ -19,8 +20,21 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from typing_extensions import Annotated
 from .session import Session, Conflict
+from .semantic import (
+    ProviderFailure,
+    SemanticContext,
+    SemanticEngine,
+    SemanticRequest,
+    Turn,
+    build_semantic_engine,
+    minimize_text,
+    validate_references,
+)
+from .semantic_policy import shadow_decision
+from .intelligence import IntelligenceService
 
 ROOT = Path(__file__).resolve().parents[2]
+logger = logging.getLogger("aegis.semantic")
 library, catalog_available = load_catalog(ROOT / "scenarios/library.json")
 safe_lines = frozenset(s["text"] for case in library for s in case["steps"]
                        if "text" in s and "CANARY" not in s["text"]) | {"I will verify independently."}
@@ -55,12 +69,95 @@ MESSAGE_LIMIT = 60
 MESSAGE_WINDOW_SECONDS = 60
 advisor = AdvisoryEngine()
 advice_tasks = {}
+semantic_engine = build_semantic_engine(access.PROFILE)
+semantic_tasks = {}
+semantic_inputs: dict[str, deque[Turn]] = {}
+intelligence = IntelligenceService.for_profile(access.PROFILE)
 
 
 def cancel_advice(sid):
     task = advice_tasks.pop(sid, None)
     if task is not None:
         task.cancel()
+
+
+def cancel_semantic(sid):
+    task = semantic_tasks.pop(sid, None)
+    if task is not None:
+        task.cancel()
+
+
+def clear_semantic_input(sid):
+    cancel_semantic(sid)
+    semantic_inputs.pop(sid, None)
+
+
+def semantic_request(candidate: Session, turns: list[Turn]) -> SemanticRequest:
+    context = candidate.context
+    return SemanticRequest(
+        current_turn=candidate.turn,
+        turns=turns,
+        context=SemanticContext(
+            original_purpose=context.original_purpose[:64],
+            current_purpose=context.current_purpose[:64],
+            claimed_organization=context.claimed_organization,
+            requested_actions=context.requested_actions[-8:],
+            requested_information_types=context.requested_information_types[-8:],
+            financial_context=context.financial_context,
+            urgency=context.urgency,
+            coercion=context.coercion,
+            secrecy=context.secrecy,
+            contradictory_evidence=context.contradictory_evidence,
+            contextual_negation=context.contextual_negation,
+            previous_requests=context.previous_requests[-8:],
+            supporting_message_references=context.supporting_message_references,
+        ),
+    )
+
+
+async def optional_semantic(
+    sid: str,
+    candidate: Session,
+    request: SemanticRequest,
+    generation: int,
+) -> None:
+    try:
+        assessment = await semantic_engine.analyze(request)
+        validate_references(assessment, request)
+    except asyncio.CancelledError:
+        raise
+    except ProviderFailure as error:
+        if (
+            sessions.get(sid) is candidate
+            and candidate.semantic_generation == generation
+            and candidate.semantic_consent
+        ):
+            candidate.semantic_status = f"Unavailable ({error.code})"
+            publish(sid)
+    except Exception:
+        logger.error("Semantic task failed (unexpected_error)")
+        if (
+            sessions.get(sid) is candidate
+            and candidate.semantic_generation == generation
+            and candidate.semantic_consent
+        ):
+            candidate.semantic_status = "Unavailable (unexpected error)"
+            publish(sid)
+    else:
+        if (
+            sessions.get(sid) is candidate
+            and candidate.turn == request.current_turn
+            and candidate.semantic_generation == generation
+            and candidate.semantic_consent
+            and candidate.consent == "active"
+        ):
+            candidate.semantic_assessment = assessment.model_dump(mode="json")
+            candidate.semantic_shadow = shadow_decision(candidate, assessment)
+            candidate.semantic_status = "Shadow result ready"
+            publish(sid)
+    finally:
+        if semantic_tasks.get(sid) is asyncio.current_task():
+            semantic_tasks.pop(sid, None)
 
 
 class Input(BaseModel):
@@ -78,6 +175,10 @@ class Consent(Input):
     state: Literal["active", "paused", "withdrawn"]
 
 
+class SemanticConsent(Input):
+    enabled: bool
+
+
 def db():
     conn = sqlite3.connect(os.getenv("AEGIS_DB", str(access.STATE_DIR / "incidents.sqlite3")), timeout=0.15)
     conn.execute("CREATE TABLE IF NOT EXISTS report_turns(owner TEXT, session TEXT, turn INTEGER, incident TEXT, PRIMARY KEY(owner,session,turn))")
@@ -91,6 +192,7 @@ def publish(sid):
 
 def discard(sid):
     cancel_advice(sid)
+    clear_semantic_input(sid)
     publish(sid)
     for mapping in (events, sessions, owners, touched, message_arrivals):
         mapping.pop(sid, None)
@@ -131,9 +233,22 @@ async def health():
     cleanup()
     own = [s for sid,s in sessions.items() if owners[sid] == access.principal.get()]
     degraded = any(s.state == "PROTECTION_UNAVAILABLE" for s in own)
+    provider = semantic_engine.provider
     return {"engine":"Protection unavailable" if degraded else "Deterministic rules",
             "classifier":classifier.STATUS, "provider":advisor.status, "llm_calls":advisor.calls, "estimated_tokens":0 if not advisor.calls else None, "role":access.ROLE,
-            "profile":access.PROFILE, "catalog_available":catalog_available, "sessions":len(own)}
+            "profile":access.PROFILE, "catalog_available":catalog_available, "sessions":len(own),
+            "semantic_provider": {
+                "status": semantic_engine.status,
+                "provider": provider.name if provider else "none",
+                "model": provider.model if provider else None,
+                "enabled": provider is not None and access.PROFILE != "evaluation",
+                "mode": "shadow",
+                "requests": semantic_engine.calls,
+                "failures": semantic_engine.failures,
+                "input_tokens": semantic_engine.input_tokens,
+                "output_tokens": semantic_engine.output_tokens,
+                "estimated_cost_usd": semantic_engine.estimated_cost_usd,
+            }}
 
 
 @app.get("/api/scenarios")
@@ -141,6 +256,11 @@ async def scenarios():
     if access.ROLE != "EVALUATOR":
         return []
     return library
+
+
+@app.get("/api/intelligence")
+async def public_intelligence():
+    return intelligence.snapshot()
 
 
 @app.get("/api/sessions")
@@ -173,6 +293,33 @@ async def consent(sid: str, body: Consent):
     s = session(sid)
     s.transition(body.state)
     cancel_advice(sid)
+    if body.state != "active":
+        clear_semantic_input(sid)
+    else:
+        cancel_semantic(sid)
+    publish(sid)
+    return s.snapshot()
+
+
+@app.post("/api/sessions/{sid}/semantic-consent")
+async def semantic_consent(sid: str, body: SemanticConsent):
+    s = session(sid)
+    if access.ROLE != "EVALUATOR":
+        raise HTTPException(403, "Semantic analysis is evaluator-only")
+    if s.consent != "active":
+        raise Conflict("Active monitoring consent is required")
+    if access.PROFILE == "evaluation" or semantic_engine.provider is None:
+        raise HTTPException(409, "Semantic provider is unavailable in this profile")
+    cancel_semantic(sid)
+    s.semantic_generation += 1
+    s.semantic_consent = body.enabled
+    s.semantic_assessment = None
+    s.semantic_shadow = None
+    s.semantic_status = "Waiting for next caller turn" if body.enabled else "disabled"
+    if body.enabled:
+        semantic_inputs[sid] = deque(maxlen=8)
+    else:
+        semantic_inputs.pop(sid, None)
     publish(sid)
     return s.snapshot()
 
@@ -204,6 +351,26 @@ async def message(sid: str, body: Message):
     sessions[sid] = candidate
     publish(sid)
     cancel_advice(sid)
+    cancel_semantic(sid)
+    if candidate.semantic_consent and access.PROFILE != "evaluation":
+        candidate.semantic_generation += 1
+        candidate.semantic_assessment = None
+        candidate.semantic_shadow = None
+        inputs = semantic_inputs.setdefault(sid, deque(maxlen=8))
+        inputs.append(Turn(
+            turn_id=body.number,
+            speaker=body.speaker,
+            text=minimize_text(body.text),
+        ))
+        if body.speaker == "caller":
+            candidate.semantic_status = "Analysis pending"
+            request = semantic_request(candidate, list(inputs))
+            generation = candidate.semantic_generation
+            semantic_tasks[sid] = asyncio.create_task(
+                optional_semantic(sid, candidate, request, generation)
+            )
+        else:
+            candidate.semantic_status = "Waiting for next caller turn"
     if advisor.provider is not None and not advisor.busy:
         async def optional_advice():
             await advisor.advise(candidate, lambda: sessions.get(sid))

@@ -14,4 +14,6 @@ dist/
 *.sig
 .hypothesis/
 *.sqlite3-*
+olostep_cache.json
+.aegis-intelligence/
 .artifacts/

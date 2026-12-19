@@ -11,6 +11,7 @@ backend/__init__.py
 backend/app/__init__.py
 backend/app/access.py
 backend/app/advice.py
+backend/app/advisory_seed.json
 backend/app/catalog.py
 backend/app/classifier.py
 backend/app/classifier_counts.json
@@ -22,11 +23,16 @@ backend/app/logging.py
 backend/app/main.py
 backend/app/policy.py
 backend/app/session.py
+backend/app/intelligence.py
+backend/app/semantic.py
+backend/app/semantic_policy.py
 backend/requirements.txt
 backend/requirements-ml.txt
 backend/tests/test_boundaries.py
 backend/tests/test_context.py
 backend/tests/test_simulation.py
+backend/tests/test_semantic.py
+backend/tests/test_intelligence.py
 benchmarks/blind-baseline-0.3.json
 benchmarks/blind-results-0.4.json
 benchmarks/browser-performance-0.4.json
@@ -56,7 +62,10 @@ config/logging.json
 docs/ARCHITECTURE.md
 docs/ATTRIBUTION.md
 docs/DATASET_PROVENANCE.md
+docs/EVALUATION_0.6.md
+docs/PERFORMANCE_0.6.md
 docs/DEPENDENCIES.md
+aegis_olostep.py
 docs/EVALUATION_0.4.md
 docs/EVALUATION_0.5.md
 docs/FALSE_NEGATIVE_ANALYSIS.md

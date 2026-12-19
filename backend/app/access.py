@@ -74,7 +74,9 @@ class RequestBoundary:
                         break
         except TimeoutError:
             return await reject(408, "Request timed out")
-        if data and not scope["path"].endswith(("/messages", "/consent")):
+        if data and not scope["path"].endswith(
+            ("/messages", "/consent", "/semantic-consent")
+        ):
             return await reject(422, "Unexpected request body")
         async def bounded_receive():
             nonlocal data

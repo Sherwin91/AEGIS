@@ -78,3 +78,11 @@ Against the progressive chunk labels, the calibration-selected word model warned
 The benchmark runs only when explicitly invoked. Scikit-learn and its numeric dependencies live in `backend/requirements-ml.txt`, not the application requirements. No trained artifact is committed or loaded at application startup. Classifier outputs do not change evidence, risk, warnings, outgoing-message holds, consent, session ownership or authorization. Missing optional packages therefore have no effect on offline application behavior.
 
 No semantic encoder was downloaded or tested: this pilot has no multilingual coverage, and a 19-story set cannot support a meaningful semantic-model selection. The complete ICFD data is gated and was not downloaded. Further work needs a larger independently adjudicated, multilingual and source-disjoint final test set before any model integration.
+
+## AEGIS 0.6 semantic decision
+
+No live language model or statistical model is enabled by AEGIS 0.6. The implementation adds a provider-independent, strict-Pydantic OpenAI-compatible interface and a deterministic mock for tests. Hosted inference remains disabled in strict evaluation profile and requires separate session consent plus competition/network approval in development.
+
+The result is shadow-only. It cannot alter the rule-derived risk, warning, disclosure hold or incident. Mock execution validates parsing, evidence reference rules, bounded retries, cancellation, stale-result guards and shadow arbitration; it does not demonstrate semantic accuracy. No live provider credentials were available, so live latency, token use and cost remain unverified.
+
+LangGraph was not installed or integrated. The fixed sequential state flow is smaller, immediately offline and avoids framework startup/memory dependencies on the 4 GB target. Olostep is a public-advisory refresh, not a conversation classifier.

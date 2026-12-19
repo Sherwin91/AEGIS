@@ -15,3 +15,11 @@ Request bodies are bounded to 16 KiB, messages to 2,000 characters and ingress r
 INSUFFICIENT_EVIDENCE represents initialization or a free-form turn with no verified risk. A detector failure changes the assessment to PROTECTION_UNAVAILABLE, preserves the last committed turn and evidence, and holds outgoing delivery until a successful caller assessment. A low numerical risk is the previous score during failure. Caller identity and criminal intent cannot be established by a rule match.
 
 Messages, catalogs and provider outputs are data; message content has no tool or policy-dispatch path. Optional async adapters receive synthetic session ID, state and rule-matched references. Pydantic rejects extra fields, invalid confidence and unauthorized actions. A suggestion must match the session, speaker, category and supporting turn before it can display a predefined hint. No production adapter, external service or model tool is configured. Displayed rule confidence is a heuristic value, not a calibrated probability.
+
+## 0.6 semantic and public-advisory controls
+
+The optional hosted semantic provider is fail-open only for local availability, never for protective actions: the deterministic controller commits before shadow analysis and remains authoritative. Separate session consent is required, evaluator role is required, evaluation profile disables networking, and pause/withdrawal cancels pending work and clears semantic state. Stale turn/generation checks prevent late output from updating a newer or withdrawn session.
+
+Provider responses are not executed instructions. Pydantic rejects extra fields and unsupported values. Caller evidence is limited to existing caller turn IDs; unsupported references invalidate the entire result. The provider's confidence field is not requested or treated as calibrated. Model output cannot change consent, authorization, session isolation or disclosure policy.
+
+Olostep public refresh has a separate owner-controlled CLI and credit budget. It accepts only a fixed list of government/public authority HTTPS URLs. It sends no conversation text. Responses are bounded, schema-validated and stored as pending; publication requires an interactive owner approval. Curated seed guidance remains available offline and the cache is bounded and fail-soft.

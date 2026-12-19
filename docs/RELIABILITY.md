@@ -11,3 +11,7 @@ An unavailable or modified scenario catalog disables scripted replay and leaves 
 Version 0.4 supports isolated performance verification with scripts/stability-isolated and bounded per-session context. The model-count file is verified for structure and range when advisory classification is enabled. Missing or malformed counts disable that component while deterministic protection remains available.
 
 Version 0.5 adds an offline benchmark-only scikit-learn dependency set; it is not installed or loaded by the application. Model fitting failures therefore cannot change runtime protection. The new structured context preserves the existing bounded turn/evidence behavior and does not influence risk transitions. No long-duration stability claim is made for 0.5; the available prior run evidence covered 225 seconds, not four hours.
+
+Version 0.6 adds a two-concurrency semantic engine, configurable timeout, one bounded retry, and a 30-second circuit after three failures. Provider calls are asynchronous and cancellation-aware. Strict evaluation mode never creates a provider. Unsupported evidence or invalid structured output fails closed to a status and cannot alter the deterministic baseline.
+
+Olostep refresh is outside the application event loop and is not scheduled by the dashboard. Credit balance and usage are reported as provider metadata. Invalid or oversized cache/status data is rejected and the system can continue with curated seed guidance. LangGraph and a mandatory local model are not used, so they add no startup or offline dependency.

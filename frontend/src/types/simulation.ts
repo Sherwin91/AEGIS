@@ -29,6 +29,65 @@ export type Session = {
   state: string;
   history: Turn[];
   evidence: Record<string, Signal>;
+  semantic_consent: boolean;
+  semantic_status: string;
+  semantic_assessment: {
+    intent: string;
+    requested_action: string;
+    requested_information: string[];
+    risk_category: string;
+    supporting_turn_ids: number[];
+    counterevidence_turn_ids: number[];
+    uncertainty: string;
+    recommended_intervention: string;
+  } | null;
+  semantic_shadow: {
+    mode: string;
+    baseline_action: string;
+    suggested_action: string;
+    effective_action: string;
+    supporting_turn_ids: number[];
+    counterevidence_turn_ids: number[];
+    safety_note: string;
+  } | null;
+};
+export type SemanticProviderStatus = {
+  status: string;
+  provider: string;
+  model: string | null;
+  enabled: boolean;
+  mode: "shadow";
+  requests: number;
+  failures: number;
+  input_tokens: number;
+  output_tokens: number;
+  estimated_cost_usd: number | null;
+};
+export type AdvisoryCard = {
+  advisory_id: string;
+  source_id: string;
+  source_name: string;
+  source_url: string;
+  category: string;
+  title: string;
+  guidance: string;
+  retrieved_at: string;
+  valid_until: string;
+  review_status: "curated_seed" | "owner_approved";
+  reviewed_at: string | null;
+};
+export type IntelligenceSnapshot = {
+  provider_status: string;
+  last_refresh_at: string | null;
+  request_count: number;
+  estimated_credits: number;
+  observed_credit_use: number | null;
+  credit_balance: number | null;
+  pending_count: number;
+  published_count: number;
+  error_code: string | null;
+  refresh_owner_controlled: true;
+  advisories: AdvisoryCard[];
 };
 export type Step =
   | { new_caller: true }

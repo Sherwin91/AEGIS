@@ -4,6 +4,10 @@ The backend lock pins Python packages in backend/requirements.txt. npm ci instal
 
 The 0.5 model experiment is optional and isolated in backend/requirements-ml.txt. It pins scikit-learn 1.8.0, NumPy 2.3.5, SciPy 1.16.3, joblib 1.5.2 and threadpoolctl 3.6.0; these are not installed by the application lock and are not imported by the application. The comparison uses sparse TF-IDF and linear classifiers, creates no model file, and runs only by explicit benchmark command. scripts/sbom.py inventories these declared optional packages with scope `optional_ml`, using the pinned BSD-3-Clause license declaration when an optional package is not installed. No trained weights or gated dataset files are included.
 
+The 0.6 semantic interface uses existing Pydantic and httpx application dependencies. No LangGraph package or local-model package is declared or installed. Hosted inference is optional and disabled by default. The Pydantic schemas, mock provider and evidence validation are in the application lock's existing dependency set.
+
+Olostep uses the existing httpx dependency for direct HTTPS requests. It is not a runtime import for basic offline operation and has no SDK dependency. Public refresh remains an owner CLI operation; no Olostep key or credit purchase is configured by the repository.
+
 Version 0.3.0 adds no runtime or development dependencies. The held-out corpus builder, evaluator and stability runner use the Python standard library plus already-locked application/test dependencies. The corpus is synthetic and its generated labels have not received independent human review.
 
 Run scripts/audit with pip-audit on PATH or set PIP_AUDIT to its absolute executable. This maintainer command contacts package advisory services. Runtime simulation needs no network beyond loopback. The original reference and future adapter projects are attributed in docs/ATTRIBUTION.md and excluded from application distributions.

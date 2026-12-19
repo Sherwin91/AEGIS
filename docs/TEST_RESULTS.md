@@ -40,3 +40,15 @@ The model diagnostic uses 296 training, 94 calibration and 110 grouped validatio
 The ICFD sample manifest verifies all 19 source hashes. The 540-example 0.4 corpus and its labels/results are preserved, but now marked diagnostic after inspection. Optional ML dependencies are isolated from application requirements and the app operates offline without them. The 134.9 MiB training process peak is below the experiment-process limit, and measured model inference is below 100 ms p95. `scripts/clean-build` verified a fresh backend installation with 207 tests and a clean npm install/build; this application-only environment does not install the optional ML lock. No four-hour 0.5 stability run was completed; the prior evidence spans 225 seconds. A browser workflow against local development servers passed, but browser validation on the clean build, a dedicated optional-model-missing negative test, and official hackathon rule compliance remain unverified. The regenerated SBOM and release inventory are complete and validated.
 
 For version 0.4.0, see VERIFICATION_0.4.md and EVALUATION_0.4.md for regression, isolation, storage recovery and frozen-corpus results. The previously held-out corpus is now development data.
+
+## Version 0.6.0 development branch
+
+The repository suite passed 226 tests on the workspace and 224 tests in the source-clean candidate. Pylance syntax checks found no errors in the new semantic, intelligence and Olostep modules. The frontend build passed at package version 0.6.0. The browser workflow passed consent, replay, held reply, replacement, incident export, withdrawal and deletion.
+
+Semantic and Olostep mock/contract tests passed. Mock provider tests verify strict Pydantic output, evidence references, redaction, cancellation, stale-result rejection and shadow-only policy. No provider credential was available. No live language model or paid Olostep request was made. Strict evaluation profile constructs no semantic provider.
+
+The immutable frozen 540-conversation corpus remains unchanged: 20 TP, 270 TN, 0 FP, 250 FN, 7.41% recall and 0.1379 F1. The 500 former held-out conversations were 250 TP, 250 TN, 0 FP, 0 FN in their existing development benchmark. The former held-out result is not independent 0.6 accuracy evidence.
+
+A 25-session probe validated 500 API turns: detection p95 0.106 ms, API p95 527.570 ms, 51.7 MiB backend idle RSS and 178.9 MiB app process-tree peak. A fresh 228.42-second stability smoke completed 1,861 turns with 25 sessions and no failed workers; backend peak RSS was 52.83 MiB and an API p95 upper bound was 115 ms. Four-hour stability and independent real-device 4 GiB qualification remain unverified.
+
+The standalone Olostep offline seed check passed. Mocked Olostep HTTP tests passed source allowlist, response bounds, schema extraction, credit accounting and owner approval. Live source refresh and credit usage remain pending credentials and authorization.
