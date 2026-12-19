@@ -94,6 +94,7 @@ type Health = {
   role: string;
   profile: string;
   sessions: number;
+  investigations?: { active: number; capacity_per_browser: number; external_verification: string };
   catalog_available: boolean;
   semantic_provider: {
     status: string;
@@ -111,14 +112,61 @@ type Health = {
   };
 };
 
+type InvestigationEvent = {
+  event_id: number;
+  investigation_id: string;
+  timestamp: string;
+  agent_name: string;
+  event_type: string;
+  summary: string;
+  status: string;
+  data: Record<string, string | number | boolean | string[]>;
+};
+
+type Investigation = {
+  id: string;
+  status: string;
+  result?: {
+    riskScore: number;
+    riskLevel: string;
+    riskIsHeuristic: boolean;
+    evidenceCoverage: string;
+    summary: string;
+    findings: Array<{ category: string; severity: number; confidence: number; explanation: string }>;
+    privacyCategories: string[];
+    recommendations: string[];
+    externalVerification: string;
+    durationMs: number;
+    retained: boolean;
+  } | null;
+  error?: string | null;
+  events: InvestigationEvent[];
+};
+
+function mergeInvestigationSnapshot(previous: Investigation, snapshot: {
+  id: string;
+  status: string;
+  result?: Investigation["result"] | null;
+  error?: string | null;
+}): Investigation {
+  return {
+    ...previous,
+    status: snapshot.status,
+    result: snapshot.result ?? previous.result,
+    error: snapshot.error ?? undefined,
+  };
+}
+
+type Observation = { kind: "conversation" | "sms" | "email"; text: string; sender?: string; subject?: string };
+
 const NAV: Array<{ id: Page; label: string; icon: typeof Activity }> = [
-  { id: "command", label: "Command Center", icon: Activity },
-  { id: "guardian", label: "Live Guardian", icon: Radio },
-  { id: "scanner", label: "Smart Scanner", icon: ScanLine },
-  { id: "intelligence", label: "Threat Intelligence", icon: Globe2 },
-  { id: "vault", label: "Incident Vault", icon: LockKeyhole },
-  { id: "simulation", label: "Simulation Lab", icon: Layers3 },
-  { id: "analytics", label: "Analytics", icon: BarChart3 },
+  { id: "command", label: "Snoop Home", icon: Activity },
+  { id: "guardian", label: "Snoop Live", icon: Radio },
+  { id: "scanner", label: "Deep Sniff", icon: ScanLine },
+  { id: "intelligence", label: "Public Signals", icon: Globe2 },
+  { id: "vault", label: "Case Memory", icon: LockKeyhole },
+  { id: "simulation", label: "Simulation Arena", icon: Layers3 },
+  { id: "analytics", label: "Agent Activity", icon: BarChart3 },
   { id: "health", label: "System Health", icon: HeartPulse },
   { id: "settings", label: "Settings", icon: SettingsIcon },
 ];
@@ -150,9 +198,11 @@ function App() {
   } | null>(null);
   const [analytics, setAnalytics] = useState<Record<string, unknown> | null>(null);
   const [incidents, setIncidents] = useState<Record<string, unknown>[]>([]);
+  const [cases, setCases] = useState<Array<{ id: string; created_at: string; risk_score: number; risk_level: string; summary: string }>>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [connected, setConnected] = useState(false);
+  const [investigation, setInvestigation] = useState<Investigation | null>(null);
 
   async function refresh() {
     const h = await api("health");
@@ -161,6 +211,7 @@ function App() {
     setIntelligence(await api("intelligence"));
     setAnalytics(await api("analytics"));
     setIncidents(await api("incidents"));
+    setCases(await api("cases"));
     setScenarios(await api("scenarios"));
   }
 
@@ -186,7 +237,12 @@ function App() {
       setIntelligence(await api("intelligence"));
       setAnalytics(await api("analytics"));
       setIncidents(await api("incidents"));
+      setCases(await api("cases"));
       setScenarios(await api("scenarios"));
+      if (investigation?.id) {
+        const current = await api("investigations/" + investigation.id);
+        setInvestigation((previous) => previous ? mergeInvestigationSnapshot(previous, current) : previous);
+      }
       if (rows.length) setSession(await api("sessions/" + rows[0].id));
       else {
         const created = await api("sessions", "POST");
@@ -219,16 +275,50 @@ function App() {
     };
   }, [session?.id]);
 
+  useEffect(() => {
+    if (!investigation?.id || ["completed", "failed", "cancelled"].includes(investigation.status)) return;
+    const iid = investigation.id;
+    let alive = true;
+    let terminalReceived = false;
+    let ws: WebSocket;
+    let timer = 0;
+    const connect = () => {
+      if (!alive) return;
+      const scheme = location.protocol === "https:" ? "wss:" : "ws:";
+      ws = new WebSocket(scheme + "//" + location.host + "/api/investigations/ws/" + iid);
+      ws.onmessage = (message) => {
+        const event = JSON.parse(message.data) as InvestigationEvent;
+        if (!alive) return;
+        setInvestigation((previous) => {
+          if (!previous || previous.id !== iid || previous.events.some((row) => row.event_id === event.event_id)) return previous;
+          const terminal = ["investigation.completed", "investigation.failed", "investigation.cancelled"].includes(event.event_type);
+          return { ...previous, status: terminal ? event.event_type.split(".")[1] : "running", events: [...previous.events, event] };
+        });
+        if (event.event_type === "investigation.completed" || event.event_type === "investigation.failed") {
+          terminalReceived = true;
+          void api("investigations/" + iid).then((row) => alive && setInvestigation((previous) => previous?.id === iid ? mergeInvestigationSnapshot(previous, row) : previous));
+          if (event.event_type === "investigation.completed") void api("cases").then((rows) => alive && setCases(rows));
+          ws.close();
+        }
+      };
+      ws.onclose = () => {
+        if (alive && !terminalReceived) timer = window.setTimeout(connect, 1000);
+      };
+    };
+    connect();
+    return () => { alive = false; clearTimeout(timer); ws?.close(); };
+  }, [investigation?.id]);
+
   const path = "sessions/" + session?.id;
 
   return (
-    <div className="aegis-shell">
+    <div className="aegis-shell snoop-app">
       <aside className={mobileNav ? "sidebar open" : "sidebar"}>
         <div className="brand">
-          <span className="brand-mark"><Shield /></span>
+          <span className="brand-mark"><HoundMark /></span>
           <div>
-            <strong>AEGIS</strong>
-            <small>COMMAND CENTER</small>
+            <strong>SNOOP DOGS</strong>
+            <small>SNIFF OUT DECEPTION</small>
           </div>
           <button className="icon-button close-nav" onClick={() => setMobileNav(false)} aria-label="Close navigation">
             <X />
@@ -268,7 +358,7 @@ function App() {
           </button>
           <div className="topbar-title">
             <span>{NAV.find((item) => item.id === page)?.label}</span>
-            <small>Defensive simulation console</small>
+            <small>Investigate first. Protect what matters.</small>
           </div>
           <div className="topbar-actions">
             <span className="environment"><i /> {health?.profile ?? "offline"}</span>
@@ -286,6 +376,19 @@ function App() {
             health={health}
             analytics={analytics}
             incidents={incidents}
+            cases={cases}
+            investigation={investigation}
+            busy={busy}
+            onInvestigate={(observation, retain) => void run(async () => {
+              const started = await api("investigations", "POST", {
+                request: { ...observation, voice_consent: false }, retain,
+              });
+              setInvestigation({ id: started.id, status: started.status, events: [] });
+            })}
+            onCancelInvestigation={() => investigation && void run(async () => {
+              await api("investigations/" + investigation.id + "/cancel", "POST");
+              setInvestigation((previous) => previous ? { ...previous, status: "cancelling" } : previous);
+            })}
             onOpenPage={setPage}
           />
         )}
@@ -305,7 +408,7 @@ function App() {
           <ThreatIntelligence intelligence={intelligence} />
         )}
         {page === "vault" && (
-          <IncidentVault incidents={incidents} refresh={() => void run(refresh)} />
+          <IncidentVault incidents={incidents} cases={cases} refresh={() => void run(refresh)} onDeleteCase={(id) => void run(async () => { await api("cases/" + id, "DELETE"); setCases(await api("cases")); setInvestigation((current) => current?.id === id ? null : current); })} />
         )}
         {page === "simulation" && (
           <SimulationLab
@@ -354,28 +457,147 @@ function PageHeader({
   );
 }
 
+function HoundMark() {
+  return (
+    <svg className="hound-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M7 8 19 13 24 10 29 13 41 8 38 25Q36 39 24 41 12 39 10 25Z" fill="currentColor" />
+      <path d="m10 13 8 3-6 8ZM38 13l-8 3 6 8Z" fill="#101722" opacity=".86" />
+      <path d="M16 25q3-4 7 0m2 0q4-4 7 0" fill="none" stroke="#101722" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M21 31q3-3 6 0l-3 3Z" fill="#101722" />
+    </svg>
+  );
+}
+
+type SnoopState = "IDLE" | "LISTENING" | "ANALYZING" | "SEARCHING" | "VERIFYING" | "CORRELATING" | "WARNING" | "PROTECTING" | "COMPLETED" | "OFFLINE" | "ERROR";
+
+function SnoopCompanion({ state, detail }: { state: SnoopState; detail: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section className={`snoop-companion state-${state.toLowerCase()}`} aria-label={`Snoop status: ${state}`}>
+      <button className="snoop-dog-button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label="Toggle Snoop status details">
+        <span className="snoop-dog-art"><HoundMark /><i className="hound-eye left"/><i className="hound-eye right"/></span>
+        <span className="snoop-copy"><small>SNOOP · {state}</small><strong>{detail}</strong><em>Tap to {open ? "close" : "inspect"} Snoop’s current status</em></span>
+        <span className="snoop-state-dot" />
+      </button>
+      {open && <div className="snoop-state-detail"><b>What Snoop is doing</b><p>{detail} The current workflow is local-first; public web verification is not active for this case.</p></div>}
+    </section>
+  );
+}
+
+function InvestigationDesk({
+  busy,
+  investigation,
+  onInvestigate,
+  onCancel,
+}: {
+  busy: boolean;
+  investigation: Investigation | null;
+  onInvestigate: (observation: Observation, retain: boolean) => void;
+  onCancel: () => void;
+}) {
+  const [kind, setKind] = useState<Observation["kind"]>("conversation");
+  const [text, setText] = useState("");
+  const [sender, setSender] = useState("");
+  const [subject, setSubject] = useState("");
+  const [retain, setRetain] = useState(false);
+  const result = investigation?.result;
+  const working = investigation?.status === "running" || investigation?.status === "cancelling";
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (!text.trim() || working || busy) return;
+    onInvestigate({ kind, text: text.trim(), ...(kind === "email" ? { sender, subject } : kind === "sms" ? { sender } : {}) }, retain);
+  }
+  return (
+    <div className="investigation-layout">
+      <article className="panel investigation-input-panel">
+        <PanelTitle icon={<Search />} title="Start an investigation" />
+        <p className="panel-lede">Paste fictional or user-provided content. Local analysis runs first; the message itself is never sent to public search.</p>
+        <form onSubmit={submit}>
+          <div className="investigation-kind" role="group" aria-label="Content type">
+            {(["conversation", "sms", "email"] as const).map((value) => <button key={value} type="button" className={kind === value ? "active" : ""} onClick={() => setKind(value)}>{value === "conversation" ? "Message" : value.toUpperCase()}</button>)}
+          </div>
+          {kind === "email" && <div className="investigation-meta-fields"><input aria-label="Sender" value={sender} maxLength={256} onChange={(e) => setSender(e.target.value)} placeholder="Sender (optional)"/><input aria-label="Subject" value={subject} maxLength={256} onChange={(e) => setSubject(e.target.value)} placeholder="Subject (optional)"/></div>}
+          {kind === "sms" && <input className="investigation-sender" aria-label="Sender" value={sender} maxLength={256} onChange={(e) => setSender(e.target.value)} placeholder="Sender (optional)"/>}
+          <label className="sr-only" htmlFor="investigation-content">Content to inspect</label>
+          <textarea id="investigation-content" value={text} maxLength={5000} onChange={(e) => setText(e.target.value)} placeholder="Paste a message, email, or fictional conversation…" />
+          <div className="investigation-controls"><label><input type="checkbox" checked={retain} onChange={(e) => setRetain(e.target.checked)} /> Retain redacted findings in Case Memory</label><span>{text.length}/5000</span></div>
+          <div className="investigation-actions"><button className="primary" type="submit" disabled={!text.trim() || busy || working}><Search /> Investigate locally</button>{working && <button className="secondary" type="button" onClick={onCancel}>Cancel</button>}</div>
+        </form>
+        <p className="privacy-footnote">Raw content is processed in memory and not saved in the case report. External verification is not requested by this workflow.</p>
+      </article>
+      <article className="panel investigation-result-panel">
+        <PanelTitle icon={<Activity />} title="Investigation trail" action={investigation && <code>{investigation.id.slice(0, 10)}</code>} />
+        {!investigation && <EmptyState icon={<HoundMark />} title="Snoop is ready" description="Start a local investigation to see the actual analysis steps and findings here." />}
+        {investigation && <>
+          <div className={`investigation-status risk-${result?.riskLevel ?? investigation.status}`}>
+            <span>{result ? String(result.riskScore) : "··"}</span><div><small>{result ? `HEURISTIC · ${result.riskLevel.toUpperCase()}` : investigation.status.toUpperCase()}</small><strong>{result?.summary ?? "Local agents are working through the investigation."}</strong></div>
+          </div>
+          {result && <>
+            <div className="investigation-facts"><span>Coverage <b>{result.evidenceCoverage.replaceAll("_", " ")}</b></span><span>Elapsed <b>{result.durationMs} ms</b></span><span>External check <b>{result.externalVerification.replaceAll("_", " ")}</b></span></div>
+            {result.findings.length > 0 && <div className="investigation-findings"><h3>Evidence found</h3>{result.findings.map((finding) => <div key={finding.category}><b>{finding.category.replaceAll("_", " ")}</b><p>{finding.explanation}</p><small>Rule strength {Math.round(finding.confidence * 100)}% · heuristic, not calibrated</small></div>)}</div>}
+            {result.privacyCategories.length > 0 && <p className="privacy-alert"><ShieldAlert /> Possible sensitive data was detected and excluded from the saved report: {result.privacyCategories.map((item) => item.replaceAll("_", " ")).join(", ")}.</p>}
+            <div className="investigation-recommendations">{result.recommendations.map((item) => <p key={item}><CheckCircle2 /> {item}</p>)}</div>
+          </>}
+          {investigation.error && <p role="alert" className="privacy-alert"><AlertTriangle /> {investigation.error}</p>}
+          <div className="agent-event-list" aria-live="polite">{investigation.events.map((event) => <div key={event.event_id}><span className="event-marker"/><div><small>{event.agent_name.replaceAll("_", " ")} · {event.event_type.split(".").pop()}</small><p>{event.summary}</p></div></div>)}</div>
+        </>}
+      </article>
+    </div>
+  );
+}
+
+function errorState(health: Health | null, investigation: Investigation | null, busy: boolean, session: Session | null): SnoopState {
+  if (!health || health.engine.toLowerCase().includes("unavailable")) return "OFFLINE";
+  if (investigation?.status === "failed") return "ERROR";
+  if (busy || investigation?.status === "running" || investigation?.status === "cancelling") {
+    const last = investigation?.events.at(-1)?.agent_name;
+    if (last === "privacy_guardian") return "PROTECTING";
+    if (last === "evidence_correlator") return "CORRELATING";
+    return "ANALYZING";
+  }
+  if (["critical", "high", "suspicious"].includes(investigation?.result?.riskLevel ?? "")) return "WARNING";
+  if (investigation?.status === "completed") return "COMPLETED";
+  if (session?.consent === "active") return "LISTENING";
+  return "IDLE";
+}
+
 function CommandCenter({
   session,
   health,
   analytics,
   incidents,
+  cases,
+  investigation,
+  busy,
+  onInvestigate,
+  onCancelInvestigation,
   onOpenPage,
 }: {
   session: Session | null;
   health: Health | null;
   analytics: Record<string, unknown> | null;
   incidents: Record<string, unknown>[];
+  cases: Array<{ id: string; created_at: string; risk_score: number; risk_level: string; summary: string }>;
+  investigation: Investigation | null;
+  busy: boolean;
+  onInvestigate: (observation: Observation, retain: boolean) => void;
+  onCancelInvestigation: () => void;
   onOpenPage: (page: Page) => void;
 }) {
   const risk = session?.risk ?? 0;
+  const latestEvent = investigation?.events.at(-1);
+  const snoopState: SnoopState = errorState(health, investigation, busy, session);
+  const snoopDetail = snoopState === "IDLE" ? "Ready to inspect a message." : snoopState === "ANALYZING" ? latestEvent?.summary ?? "Running local analysis steps." : snoopState === "CORRELATING" ? "Correlating unique local findings." : snoopState === "PROTECTING" ? "Checking for possible sensitive values." : snoopState === "WARNING" ? "Review the evidence and safer next steps." : snoopState === "COMPLETED" ? "Local analysis is complete; absence of findings is not proof of safety." : snoopState === "ERROR" ? "The investigation could not finish; no safety conclusion is available." : snoopState === "OFFLINE" ? "The local engine is unavailable." : "Monitoring state is shown from the active session.";
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Unified intelligence"
-        title="Good afternoon"
-        description="One defensive view across conversations, media, advisories and incidents."
-        action={<button className="primary" onClick={() => onOpenPage("scanner")}><ScanLine /> New scan</button>}
+        eyebrow="SNOOP DOGS · INVESTIGATION DESK"
+        title="Find the facts. Protect the person."
+        description="Start with a local review. Keep the evidence trail clear and the sensitive details private."
+        action={<button className="primary" onClick={() => document.getElementById("investigation-content")?.focus()}><Search /> New investigation</button>}
       />
+      <div className="snoop-home-top"><SnoopCompanion state={snoopState} detail={snoopDetail} /><div className="local-engine-tag"><span className="status-dot online"/> Local detector <b>available</b><small>External verification: not configured</small></div></div>
+      <InvestigationDesk busy={busy} investigation={investigation} onInvestigate={onInvestigate} onCancel={onCancelInvestigation} />
       <div className="metric-grid">
         <MetricCard label="Current risk" value={String(risk)} suffix="/100" tone={risk >= 60 ? "danger" : risk >= 20 ? "warning" : "safe"} icon={<Shield />} />
         <MetricCard label="Active sessions" value={String((analytics?.active_sessions as number) ?? 0)} tone="cyan" icon={<Radio />} />
@@ -403,14 +625,18 @@ function CommandCenter({
           ) : <EmptyState icon={<Activity />} title="No active session" description="Create a session in Live Guardian." />}
         </article>
         <article className="panel">
-          <PanelTitle icon={<FileText />} title="Recent incident activity" />
-          {incidents.length ? incidents.slice(0, 5).map((item) => (
-            <button className="list-row" key={String(item.incident_id)} onClick={() => onOpenPage("vault")}>
+          <PanelTitle icon={<FileText />} title="Recent case activity" />
+          {cases.length ? cases.slice(0, 5).map((item) => (
+            <button className="list-row" key={item.id} onClick={() => onOpenPage("vault")}>
               <span className="list-icon"><ShieldAlert /></span>
-              <div><strong>{String(item.classification)}</strong><small>{String(item.incident_id).slice(0, 12)} · peak {String(item.peak_risk)}</small></div>
+              <div><strong>{item.risk_level.replaceAll("_", " ")}</strong><small>{item.id.slice(0, 12)} · risk {item.risk_score} · {new Date(item.created_at).toLocaleDateString()}</small></div>
               <ChevronRight />
             </button>
-          )) : <EmptyState icon={<CheckCircle2 />} title="No retained incidents" description="Incidents appear only after explicit retention." />}
+          )) : incidents.length ? incidents.slice(0, 5).map((item) => (
+            <button className="list-row" key={String(item.incident_id)} onClick={() => onOpenPage("vault")}>
+              <span className="list-icon"><ShieldAlert /></span><div><strong>{String(item.classification)}</strong><small>{String(item.incident_id).slice(0, 12)} · peak {String(item.peak_risk)}</small></div><ChevronRight />
+            </button>
+          )) : <EmptyState icon={<CheckCircle2 />} title="No retained cases" description="Choose retention when an investigation should be saved." />}
         </article>
       </div>
     </div>
@@ -849,24 +1075,44 @@ function ThreatIntelligence({ intelligence }: { intelligence: any }) {
   );
 }
 
-function IncidentVault({ incidents, refresh }: { incidents: Record<string, unknown>[]; refresh: () => void }) {
-  function exportIncident(item: Record<string, unknown>) {
+function IncidentVault({ incidents, cases, refresh, onDeleteCase }: {
+  incidents: Record<string, unknown>[];
+  cases: Array<{ id: string; created_at: string; risk_score: number; risk_level: string; summary: string }>;
+  refresh: () => void;
+  onDeleteCase: (id: string) => void;
+}) {
+  function download(item: Record<string, unknown>, name: string) {
     const blob = new Blob([JSON.stringify(item, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "aegis-" + String(item.incident_id ?? "incident") + ".json";
+    anchor.download = name;
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function exportIncident(item: Record<string, unknown>) {
+    download(item, "snoop-dogs-incident-" + String(item.incident_id ?? "record") + ".json");
+  }
+  async function exportCase(id: string) {
+    const detail = await api("investigations/" + id);
+    download(detail, "snoop-dogs-case-" + id + ".json");
   }
   return (
     <div className="page">
       <PageHeader
         eyebrow="Metadata-only evidence"
-        title="Incident Vault"
-        description="Locally retained synthetic incident reports. Raw transcripts are not stored."
-        action={<button disabled={!incidents.length} onClick={refresh}><RefreshCw /> Refresh</button>}
+        title="Case Memory"
+        description="Only cases explicitly retained by you appear here. Saved records contain redacted analysis metadata."
+        action={<button disabled={!incidents.length && !cases.length} onClick={refresh}><RefreshCw /> Refresh</button>}
       />
+      {cases.length > 0 && <>
+        <h2 className="case-section-title">Retained investigations</h2>
+        <div className="incident-list">{cases.map((item) => <article className="panel incident-row" key={item.id}>
+          <div className="incident-icon"><ShieldAlert /></div>
+          <div><small>{new Date(item.created_at).toLocaleString()} · {item.id.slice(0, 12)}</small><h3>{item.risk_level.replaceAll("_", " ")}</h3><p>Heuristic risk {item.risk_score} · {item.summary}</p></div>
+          <div className="case-actions"><button onClick={() => void exportCase(item.id)}><FileText /> Export redacted JSON</button><button className="danger" onClick={() => onDeleteCase(item.id)}>Delete</button></div>
+        </article>)}</div>
+      </>}
       {incidents.length ? (
         <div className="incident-list">
           {incidents.map((item) => (

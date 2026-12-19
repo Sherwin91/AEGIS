@@ -22,6 +22,7 @@ backend/app/context.py
 backend/app/detection.py
 backend/app/intelligence.py
 backend/app/interfaces.py
+backend/app/investigations.py
 backend/app/logging.py
 backend/app/main.py
 backend/app/policy.py
@@ -67,6 +68,7 @@ config/development.env
 config/evaluation.env
 config/logging.json
 docs/ARCHITECTURE.md
+docs/API.md
 docs/ATTRIBUTION.md
 docs/COMPETITION_DEMO.md
 docs/DATASET_PROVENANCE.md
@@ -78,6 +80,7 @@ docs/EVALUATION_1.0.md
 docs/FALSE_NEGATIVE_ANALYSIS.md
 docs/FEATURE_COMPLETION_1.0.md
 docs/IMPLEMENTATION_PLAN.md
+docs/IMPLEMENTATION_STATUS.md
 docs/JUDGE_QA.md
 docs/KNOWN_LIMITATIONS.md
 docs/MODEL_COMPARISON.md

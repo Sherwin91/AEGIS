@@ -21,4 +21,6 @@ Semantic analysis remains optional and shadow-only. No live provider or accuracy
 
 ## Verification from this pass
 
-`./scripts/check`: 245 backend tests passed and the TypeScript/Vite production build passed. `frontend/tests/simulation.cjs`: selected browser workflow passed. Responsive-width checks at 1366, 1440, and 390 CSS pixels found no document horizontal overflow on the Command Center. These results are software checks, not model efficacy or whole-machine qualification.
+`./scripts/check`: 248 backend tests passed and the TypeScript/Vite production build passed. `frontend/tests/simulation.cjs` passed the local investigation event/result display, opt-in case retention/export/deletion, consented conversation, URL scanner, and selected intelligence, case-memory, analytics, health, and settings routes. This browser run is selected-flow coverage, not exhaustive route/control verification. Responsive-width checks from an earlier pass covered only the Command Center at 1366, 1440, and 390 CSS pixels. These results are software checks, not model efficacy or whole-machine qualification.
+
+The investigation UI was corrected to unwrap the result snapshot and stop replaying completed WebSocket streams. Its metadata report remains owner-scoped and raw submitted content is not retained.

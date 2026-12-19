@@ -287,3 +287,70 @@ def test_http_limiter_discards_expired_global_arrivals():
         assert len(boundary.arrivals)==1
     finally:
         client.close()
+
+
+def test_local_investigation_stream_is_redacted_and_owner_bound(local):
+    body={"request":{"kind":"conversation","text":"Caller asked me to share this code: 482913 and reply fast."},"retain":False}
+    started=local.post("/api/investigations",json=body)
+    assert started.status_code==202
+    iid=started.json()["id"]
+    events=[]
+    with local.websocket_connect("ws://localhost/api/investigations/ws/"+iid,headers=ORIGIN) as ws:
+        while True:
+            event=ws.receive_json()
+            events.append(event)
+            if event["event_type"] in {"investigation.completed","investigation.failed","investigation.cancelled"}:
+                break
+    result=local.get("/api/investigations/"+iid).json()
+    assert result["status"]=="completed"
+    assert result["result"]["riskIsHeuristic"] is True
+    assert "possible_authentication_code" in result["result"]["privacyCategories"]
+    assert [event["event_type"] for event in events][0]=="investigation.started"
+    assert events[-1]["event_type"]=="investigation.completed"
+    assert "482913" not in json.dumps(events)
+    other=TestClient(main.app,base_url="http://localhost")
+    try:
+        assert other.get("/api/investigations/"+iid).status_code==404
+    finally:
+        other.close()
+
+
+def test_investigation_retention_is_explicit_redacted_and_deletable(local):
+    raw="demo.user@example.invalid asked to share OTP 318642"
+    started=local.post("/api/investigations",json={
+        "request":{"kind":"sms","text":raw},"retain":True,
+    }).json()
+    iid=started["id"]
+    for _ in range(100):
+        response=local.get("/api/investigations/"+iid)
+        if response.json()["status"]!="running": break
+        import time; time.sleep(.005)
+    assert response.json()["status"]=="completed"
+    stored=local.get("/api/cases").json()
+    assert [item["id"] for item in stored]==[iid]
+    assert raw not in json.dumps(stored)
+    assert "318642" not in json.dumps(local.get("/api/investigations/"+iid+"/events").json())
+    assert local.delete("/api/cases/"+iid).json()["deleted"] is True
+    assert local.get("/api/cases").json()==[]
+
+
+def test_investigation_cancel_is_owner_bound(local,monkeypatch):
+    async def slow_pipeline(*args,**kwargs):
+        await asyncio.sleep(30)
+    monkeypatch.setattr(main,"execute_local",slow_pipeline)
+    iid=local.post("/api/investigations",json={
+        "request":{"kind":"conversation","text":"A fictional message"},
+    }).json()["id"]
+    other=TestClient(main.app,base_url="http://localhost")
+    try:
+        assert other.post("/api/investigations/"+iid+"/cancel").status_code==404
+        assert local.post("/api/investigations/"+iid+"/cancel").status_code==200
+        for _ in range(100):
+            result=local.get("/api/investigations/"+iid).json()
+            if result["status"]!="running": break
+            import time; time.sleep(.005)
+        assert result["status"]=="cancelled"
+        events=local.get("/api/investigations/"+iid+"/events").json()
+        assert events[-1]["event_type"]=="investigation.cancelled"
+    finally:
+        other.close()

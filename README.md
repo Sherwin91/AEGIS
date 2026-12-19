@@ -1,6 +1,6 @@
-# AEGIS 1.1.0 development candidate
+# SNOOP DOGS · AEGIS 1.1.0 development candidate
 
-CYBER-02 local defensive conversation simulator. The browser and single-worker API run on loopback. Use fictional messages only. No credentials, GPU, external model, audio service or messaging account are needed.
+**Sniff out deception before it becomes damage.** SNOOP DOGS is the product identity for the AEGIS local-first defensive conversation simulator. The browser and single-worker API run on loopback. Use fictional messages only. No credentials, GPU, external model, audio service or messaging account are needed for the local investigation workflow.
 
 ## Start
 
@@ -22,6 +22,10 @@ Grant monitoring consent, select **Outgoing disclosure**, and press **Step** twi
 Start a new session for an independent scenario replay. The selector changes the script for subsequent turns of the current conversation. All callers share a fictional order ID to demonstrate isolation. Pause stops intake, resume enables it, and withdrawal permanently disables intake for that session. Reset deletes the current session and retained reports, then creates a fresh caller. Delete removes the session and its retained incidents. After a process restart, retained reports remain accessible with the owning browser cookie and session ID through GET /api/sessions/{id}/reports and removable by the same browser with DELETE /api/sessions/{id}.
 
 Only curated simulation lines are displayed verbatim. Free-form text is evaluated transiently and replaced by a fixed mask before it enters conversation history. Incident JSON contains server-generated metadata and rule explanations. There is no route to send a paused value. Unknown outgoing text at high risk receives conservative review. SQLite is local and unencrypted.
+
+## SNOOP DOGS investigation desk
+
+On Snoop Home, paste a message or email into **Start an investigation**. The local deterministic detector, privacy category scan, and evidence correlator run as actual bounded stages and stream redacted progress events. Results are heuristic and may miss scams. Choose **Retain redacted findings in Case Memory** only when you want the metadata result saved; raw submitted text is not included in the retained record. The current investigation desk does not send content to Olostep or another web service. See [the API contract](docs/API.md) and [implementation status](docs/IMPLEMENTATION_STATUS.md).
 
 ## Verification
 

@@ -107,6 +107,7 @@ class RequestBoundary:
                 "/rsi/deferral",
                 "/rsi/takeover",
                 "/analyze",
+                "/investigations",
             )
         ):
             return await reject(422, "Unexpected request body")

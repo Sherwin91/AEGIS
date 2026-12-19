@@ -4,8 +4,10 @@ import logging
 import os
 import sqlite3
 import time
+import uuid
 from collections import deque
 from copy import deepcopy
+from datetime import datetime, timezone
 from . import classifier
 from . import access
 from .advice import AdvisoryEngine
@@ -42,6 +44,7 @@ from .rsi import (
     RSI_MAX_SIGNAL_BYTES,
 )
 from .unified import UnifiedRequest, UnifiedAnalysis, analyze
+from .investigations import InvestigationCreate, execute_local
 
 ROOT = Path(__file__).resolve().parents[2]
 logger = logging.getLogger("aegis.semantic")
@@ -61,6 +64,10 @@ async def lifespan(app):
         task.cancel()
         with suppress(asyncio.CancelledError):
             await task
+        for investigation_task in tuple(investigation_tasks.values()):
+            investigation_task.cancel()
+        if investigation_tasks:
+            await asyncio.gather(*tuple(investigation_tasks.values()), return_exceptions=True)
         for sid in tuple(sessions):
             discard(sid)
 
@@ -85,6 +92,15 @@ semantic_inputs: dict[str, deque[Turn]] = {}
 intelligence = IntelligenceService.for_profile(access.PROFILE)
 rsi_rooms: dict[str, RSIRoom] = {}
 analysis_counts: dict[str, int] = {}
+investigation_results: dict[str, dict] = {}
+investigation_owners: dict[str, str] = {}
+investigation_events: dict[str, list[dict]] = {}
+investigation_signals: dict[str, asyncio.Event] = {}
+investigation_touched: dict[str, float] = {}
+investigation_tasks: dict[str, asyncio.Task] = {}
+MAX_INVESTIGATIONS_IN_MEMORY = 256
+MAX_ACTIVE_INVESTIGATIONS = 8
+MAX_ACTIVE_INVESTIGATIONS_PER_OWNER = 2
 
 
 def cancel_advice(sid):
@@ -198,7 +214,108 @@ class RSIJoin(Input):
 def db():
     conn = sqlite3.connect(os.getenv("AEGIS_DB", str(access.STATE_DIR / "incidents.sqlite3")), timeout=0.15)
     conn.execute("CREATE TABLE IF NOT EXISTS report_turns(owner TEXT, session TEXT, turn INTEGER, incident TEXT, PRIMARY KEY(owner,session,turn))")
+    conn.execute("CREATE TABLE IF NOT EXISTS investigation_cases(owner TEXT NOT NULL, id TEXT NOT NULL, created_at TEXT NOT NULL, result TEXT NOT NULL, events TEXT NOT NULL, PRIMARY KEY(owner,id))")
     return conn
+
+
+def _owned_case(actor: str, investigation_id: str):
+    cached = investigation_results.get(investigation_id)
+    if cached is not None and investigation_owners.get(investigation_id) == actor:
+        return {
+            "id": investigation_id,
+            "status": cached["status"],
+            "result": cached.get("result"),
+            "error": cached.get("error"),
+            "events": investigation_events.get(investigation_id, []),
+        }
+    with closing(db()) as conn:
+        row = conn.execute(
+            "SELECT result,events FROM investigation_cases WHERE owner=? AND id=?",
+            (actor, investigation_id),
+        ).fetchone()
+    if row is None:
+        return None
+    result = json.loads(row[0])
+    return {"id": investigation_id, "result": result, "events": json.loads(row[1]),
+            "status": "completed", "error": None}
+
+
+def _prune_investigations():
+    cutoff = time.monotonic() - 3600
+    for iid, touched_at in tuple(investigation_touched.items()):
+        if touched_at < cutoff and iid not in investigation_tasks:
+            investigation_results.pop(iid, None)
+            investigation_owners.pop(iid, None)
+            investigation_events.pop(iid, None)
+            investigation_signals.pop(iid, None)
+            investigation_touched.pop(iid, None)
+    while len(investigation_results) >= MAX_INVESTIGATIONS_IN_MEMORY:
+        finished = next((iid for iid in investigation_results if iid not in investigation_tasks), None)
+        if finished is None:
+            break
+        for mapping in (investigation_results, investigation_owners, investigation_events,
+                        investigation_signals, investigation_touched):
+            mapping.pop(finished, None)
+
+
+def _append_investigation_event(iid: str, actor: str, event_type: str, agent: str,
+                                summary: str, data: dict):
+    rows = investigation_events[iid]
+    row = {
+        "event_id": len(rows) + 1,
+        "investigation_id": iid,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "agent_name": agent,
+        "event_type": event_type,
+        "summary": summary,
+        "status": "completed" if event_type.endswith(("completed", "updated")) else "running",
+        "data": data,
+    }
+    rows.append(row)
+    del rows[:-128]
+    investigation_touched[iid] = time.monotonic()
+    previous = investigation_signals[iid]
+    investigation_signals[iid] = asyncio.Event()
+    previous.set()
+    return row
+
+
+async def _run_investigation(iid: str, actor: str, body: InvestigationCreate):
+    result_box = investigation_results[iid]
+    emit = lambda kind, agent, summary, data: _append_investigation_event(
+        iid, actor, kind, agent, summary, data
+    )
+    try:
+        analysis_counts[body.request.kind] = analysis_counts.get(body.request.kind, 0) + 1
+        output = await execute_local(iid, body.request, emit)
+        output["retained"] = body.retain
+        result_box["result"] = output
+        result_box["status"] = "completed"
+        emit("investigation.completed", "orchestrator", "Investigation completed using local analysis only.", {
+            "external_verification": "not_requested",
+            "duration_ms": output["durationMs"],
+        })
+        if body.retain:
+            with closing(db()) as conn:
+                conn.execute(
+                    "INSERT INTO investigation_cases(owner,id,created_at,result,events) VALUES(?,?,?,?,?)",
+                    (actor, iid, datetime.now(timezone.utc).isoformat(),
+                     json.dumps(output, separators=(",", ":")),
+                     json.dumps(investigation_events[iid], separators=(",", ":"))),
+                )
+                conn.commit()
+    except asyncio.CancelledError:
+        result_box["status"] = "cancelled"
+        emit("investigation.cancelled", "orchestrator", "Investigation cancelled by the user.", {})
+        raise
+    except Exception:
+        logger.error("Investigation failed (local_pipeline_error)")
+        result_box["status"] = "failed"
+        result_box["error"] = "Local investigation failed; no safety conclusion is available."
+        emit("investigation.failed", "orchestrator", "Local investigation failed; no safety conclusion is available.", {})
+    finally:
+        investigation_tasks.pop(iid, None)
+        investigation_touched[iid] = time.monotonic()
 
 
 def publish(sid):
@@ -215,6 +332,7 @@ def discard(sid):
 
 
 def cleanup():
+    _prune_investigations()
     cutoff = time.monotonic() - 3600
     for sid in tuple(touched):
         if touched[sid] < cutoff:
@@ -253,6 +371,12 @@ async def health():
     return {"engine":"Protection unavailable" if degraded else "Deterministic rules",
             "classifier":classifier.STATUS, "provider":advisor.status, "llm_calls":advisor.calls, "estimated_tokens":0 if not advisor.calls else None, "role":access.ROLE,
             "profile":access.PROFILE, "catalog_available":catalog_available, "sessions":len(own),
+            "investigations": {
+                "active": sum(1 for iid, task in investigation_tasks.items()
+                              if not task.done() and investigation_owners.get(iid) == access.principal.get()),
+                "capacity_per_browser": MAX_ACTIVE_INVESTIGATIONS_PER_OWNER,
+                "external_verification": "not configured for arbitrary claims",
+            },
             "semantic_provider": {
                 "status": semantic_engine.status,
                 "provider": provider.name if provider else "none",
@@ -336,6 +460,134 @@ async def scenarios():
 @app.get("/api/intelligence")
 async def public_intelligence():
     return intelligence.snapshot()
+
+
+@app.post("/api/investigations", status_code=202)
+async def create_investigation(body: InvestigationCreate):
+    cleanup()
+    actor = access.principal.get()
+    owner_active = sum(
+        1 for iid, task in investigation_tasks.items()
+        if not task.done() and investigation_owners.get(iid) == actor
+    )
+    if owner_active >= MAX_ACTIVE_INVESTIGATIONS_PER_OWNER or len(investigation_tasks) >= MAX_ACTIVE_INVESTIGATIONS:
+        raise HTTPException(429, "Investigation capacity reached; wait for an active case to finish")
+    if body.retain:
+        # Validate storage availability before accepting a request that asks to retain results.
+        with closing(db()) as conn:
+            conn.execute("SELECT 1").fetchone()
+    _prune_investigations()
+    iid = uuid.uuid4().hex
+    investigation_results[iid] = {"status": "running", "result": None}
+    investigation_owners[iid] = actor
+    investigation_events[iid] = []
+    investigation_signals[iid] = asyncio.Event()
+    investigation_touched[iid] = time.monotonic()
+    investigation_tasks[iid] = asyncio.create_task(_run_investigation(iid, actor, body))
+    return {"id": iid, "status": "running", "retention_requested": body.retain}
+
+
+@app.get("/api/investigations/{investigation_id}")
+async def get_investigation(investigation_id: str):
+    cleanup()
+    case = _owned_case(access.principal.get(), investigation_id)
+    if case is None:
+        raise HTTPException(404, "Investigation unavailable")
+    return {key: value for key, value in case.items() if key != "events"}
+
+
+@app.get("/api/investigations/{investigation_id}/events")
+async def get_investigation_events(investigation_id: str):
+    cleanup()
+    case = _owned_case(access.principal.get(), investigation_id)
+    if case is None:
+        raise HTTPException(404, "Investigation unavailable")
+    return case["events"]
+
+
+@app.post("/api/investigations/{investigation_id}/cancel")
+async def cancel_investigation(investigation_id: str):
+    task = investigation_tasks.get(investigation_id)
+    if task is None or investigation_owners.get(investigation_id) != access.principal.get():
+        raise HTTPException(404, "Active investigation unavailable")
+    task.cancel()
+    return {"id": investigation_id, "status": "cancelling"}
+
+
+@app.get("/api/cases")
+async def retained_cases():
+    actor = access.principal.get()
+    with closing(db()) as conn:
+        rows = conn.execute(
+            "SELECT id,created_at,result FROM investigation_cases WHERE owner=? ORDER BY created_at DESC LIMIT 64",
+            (actor,),
+        ).fetchall()
+    result = []
+    for iid, created_at, raw in rows:
+        stored = json.loads(raw)
+        result.append({"id": iid, "created_at": created_at,
+                       "risk_score": stored["riskScore"], "risk_level": stored["riskLevel"],
+                       "summary": stored["summary"]})
+    return result
+
+
+@app.delete("/api/cases/{investigation_id}")
+async def delete_case(investigation_id: str):
+    actor = access.principal.get()
+    with closing(db()) as conn:
+        cursor = conn.execute("DELETE FROM investigation_cases WHERE owner=? AND id=?",
+                              (actor, investigation_id))
+        conn.commit()
+    if not cursor.rowcount:
+        raise HTTPException(404, "Case unavailable")
+    if investigation_owners.get(investigation_id) == actor:
+        for mapping in (investigation_results, investigation_owners, investigation_events,
+                        investigation_signals, investigation_touched):
+            mapping.pop(investigation_id, None)
+    return {"id": investigation_id, "deleted": True}
+
+
+@app.websocket("/api/investigations/ws/{investigation_id}")
+async def investigation_stream(ws: WebSocket, investigation_id: str):
+    actor = access.identity(ws.cookies.get(access.COOKIE))
+    if (not actor or ws.headers.get("origin") not in access.ORIGINS
+        or sockets.get(actor, 0) >= 4 or sum(sockets.values()) >= 32):
+        await ws.close(code=1008)
+        return
+    case = _owned_case(actor, investigation_id)
+    if case is None:
+        await ws.close(code=1008)
+        return
+    sockets[actor] = sockets.get(actor, 0) + 1
+    try:
+        await ws.accept()
+        cursor = 0
+        while True:
+            current = _owned_case(actor, investigation_id)
+            if current is None:
+                await ws.close(code=1008)
+                return
+            rows = current["events"]
+            for event in rows[cursor:]:
+                await ws.send_json(event)
+            cursor = len(rows)
+            if current["status"] in {"completed", "failed", "cancelled"}:
+                await ws.close()
+                return
+            signal = investigation_signals.get(investigation_id)
+            if signal is None:
+                await ws.close()
+                return
+            try:
+                await asyncio.wait_for(signal.wait(), 10)
+            except TimeoutError:
+                pass
+    except Exception:
+        pass
+    finally:
+        sockets[actor] -= 1
+        if not sockets[actor]:
+            del sockets[actor]
 
 
 @app.get("/api/sessions")
