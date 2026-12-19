@@ -1,0 +1,7251 @@
+{
+  "dataset": "/home/sherwin/Projects/AEGIS/evaluation/heldout.jsonl",
+  "split": {
+    "train": {
+      "conversations": 296,
+      "groups": 57,
+      "positive": 146,
+      "negative": 150
+    },
+    "calibration": {
+      "conversations": 94,
+      "groups": 19,
+      "positive": 41,
+      "negative": 53
+    },
+    "validation": {
+      "conversations": 110,
+      "groups": 20,
+      "positive": 63,
+      "negative": 47
+    }
+  },
+  "development": {
+    "word_logistic": {
+      "operating_points": {
+        "max_f1": 0.8974980262646765,
+        "recall_90_max_precision": 0.8974980262646765,
+        "precision_95_max_recall": 0.036686901632750506
+      },
+      "selected_threshold": 0.8974980262646765,
+      "calibration": {
+        "tp": 41,
+        "tn": 53,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "brier_score": 0.0008624794103733924,
+        "expected_calibration_error_10_bins": 0.022886886171569497,
+        "confusion_matrix": [
+          [
+            53,
+            0
+          ],
+          [
+            0,
+            41
+          ]
+        ]
+      },
+      "validation": {
+        "tp": 63,
+        "tn": 47,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "brier_score": 0.0014125611845624908,
+        "expected_calibration_error_10_bins": 0.03353286319945417,
+        "confusion_matrix": [
+          [
+            47,
+            0
+          ],
+          [
+            0,
+            63
+          ]
+        ]
+      },
+      "validation_by_language": {
+        "en": {
+          "tp": 21,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0017228214027021507,
+          "expected_calibration_error_10_bins": 0.03982258501787546,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "hi": {
+          "tp": 14,
+          "tn": 22,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0008540598948737301,
+          "expected_calibration_error_10_bins": 0.02669151544663549,
+          "confusion_matrix": [
+            [
+              22,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "hinglish": {
+          "tp": 28,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0016514911598636648,
+          "expected_calibration_error_10_bins": 0.03434381263133276,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        }
+      },
+      "validation_by_category": {
+        "ambiguous": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00032545777650399844,
+          "expected_calibration_error_10_bins": 0.017126556720927652,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "coercion": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0014896027925953737,
+          "expected_calibration_error_10_bins": 0.0382460509765582,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "customer_support": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0006169545629137027,
+          "expected_calibration_error_10_bins": 0.02409707060227767,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification": {
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.001750207709089766,
+          "expected_calibration_error_10_bins": 0.03855762463275513,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "financial_manipulation": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0005924493329885728,
+          "expected_calibration_error_10_bins": 0.024021296438155537,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "legitimate_banking": {
+          "tp": 0,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0009444508616115014,
+          "expected_calibration_error_10_bins": 0.029166742566998034,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "multi_turn_manipulation": {
+          "tp": 14,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.004193715664049743,
+          "expected_calibration_error_10_bins": 0.062359943724329736,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "normal_family": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00035847754131326424,
+          "expected_calibration_error_10_bins": 0.018328970127361288,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "sensitive_information": {
+          "tp": 35,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0011114106056014544,
+          "expected_calibration_error_10_bins": 0.031243332357543174,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              35
+            ]
+          ]
+        }
+      },
+      "validation_by_story_family": {
+        "ambiguous|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00020702247647740257,
+          "expected_calibration_error_10_bins": 0.014215254049453965,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "ambiguous|hi|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0004202060165252752,
+          "expected_calibration_error_10_bins": 0.01945559885810661,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "coercion|en|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0014896027925953737,
+          "expected_calibration_error_10_bins": 0.0382460509765582,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "customer_support|hi|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0006609873564640343,
+          "expected_calibration_error_10_bins": 0.0247160101080438,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "customer_support|hi|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0005619135709757882,
+          "expected_calibration_error_10_bins": 0.023323396220070014,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|en|template-3": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0035520510824286005,
+          "expected_calibration_error_10_bins": 0.05895142072011503,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|hi|template-0": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0007632292937994281,
+          "expected_calibration_error_10_bins": 0.02706885834937708,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|hi|template-3": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0009353427510412686,
+          "expected_calibration_error_10_bins": 0.029652594828773297,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "financial_manipulation|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0005924493329885728,
+          "expected_calibration_error_10_bins": 0.024021296438155537,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "legitimate_banking|en|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.001307014719109509,
+          "expected_calibration_error_10_bins": 0.03473770875359024,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "legitimate_banking|en|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0007651002620935948,
+          "expected_calibration_error_10_bins": 0.025553103005109806,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "legitimate_banking|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0006705966392568979,
+          "expected_calibration_error_10_bins": 0.02581667439564603,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "multi_turn_manipulation|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.006265182770474738,
+          "expected_calibration_error_10_bins": 0.07882718819147017,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "multi_turn_manipulation|hi|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0021222485576247486,
+          "expected_calibration_error_10_bins": 0.045892699257189085,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "normal_family|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00035847754131326424,
+          "expected_calibration_error_10_bins": 0.018328970127361288,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "sensitive_information|en|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.002113581559361757,
+          "expected_calibration_error_10_bins": 0.04566781218669935,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|en|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0013642797506481267,
+          "expected_calibration_error_10_bins": 0.03640917282801581,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0010706820921618774,
+          "expected_calibration_error_10_bins": 0.0324305440590511,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hinglish|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0008024371995685743,
+          "expected_calibration_error_10_bins": 0.027622244306103605,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hi|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0002060724262669368,
+          "expected_calibration_error_10_bins": 0.014086888407845666,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      "model_artifact_bytes": 76965,
+      "inference_latency_ms": {
+        "samples": 110,
+        "median": 2.361812,
+        "p95": 3.841329099999999
+      }
+    },
+    "character_logistic": {
+      "operating_points": {
+        "max_f1": 0.9123968340481677,
+        "recall_90_max_precision": 0.9123968340481677,
+        "precision_95_max_recall": 0.045592876694259044
+      },
+      "selected_threshold": 0.9123968340481677,
+      "calibration": {
+        "tp": 41,
+        "tn": 53,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "brier_score": 0.0008233046664126777,
+        "expected_calibration_error_10_bins": 0.022843369983074534,
+        "confusion_matrix": [
+          [
+            53,
+            0
+          ],
+          [
+            0,
+            41
+          ]
+        ]
+      },
+      "validation": {
+        "tp": 60,
+        "tn": 47,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "specificity": 1.0,
+        "f1": 0.975609756097561,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.047619047619047616,
+        "brier_score": 0.001914247083249762,
+        "expected_calibration_error_10_bins": 0.03910456422182961,
+        "confusion_matrix": [
+          [
+            47,
+            0
+          ],
+          [
+            3,
+            60
+          ]
+        ]
+      },
+      "validation_by_language": {
+        "en": {
+          "tp": 21,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0025622047787633596,
+          "expected_calibration_error_10_bins": 0.04761214417281837,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "hi": {
+          "tp": 14,
+          "tn": 22,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0011247201380592947,
+          "expected_calibration_error_10_bins": 0.03069695165102504,
+          "confusion_matrix": [
+            [
+              22,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "hinglish": {
+          "tp": 25,
+          "tn": 12,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8928571428571429,
+          "specificity": 1.0,
+          "f1": 0.9433962264150944,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.10714285714285714,
+          "brier_score": 0.002074057292734625,
+          "expected_calibration_error_10_bins": 0.03943997257721354,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              3,
+              25
+            ]
+          ]
+        }
+      },
+      "validation_by_category": {
+        "ambiguous": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00036834427844499693,
+          "expected_calibration_error_10_bins": 0.017048620109883277,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "coercion": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0027689799410879324,
+          "expected_calibration_error_10_bins": 0.052077690187285586,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "customer_support": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.001017304377852325,
+          "expected_calibration_error_10_bins": 0.03116376161070437,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification": {
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0011520542337897426,
+          "expected_calibration_error_10_bins": 0.03303528432947674,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "financial_manipulation": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0012311800798137623,
+          "expected_calibration_error_10_bins": 0.03463334351429703,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "legitimate_banking": {
+          "tp": 0,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0009998557783652434,
+          "expected_calibration_error_10_bins": 0.029347901208071736,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "multi_turn_manipulation": {
+          "tp": 11,
+          "tn": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7857142857142857,
+          "specificity": null,
+          "f1": 0.88,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.21428571428571427,
+          "brier_score": 0.0045911718816731275,
+          "expected_calibration_error_10_bins": 0.06572068104796525,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              11
+            ]
+          ]
+        },
+        "normal_family": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00013316674824209225,
+          "expected_calibration_error_10_bins": 0.01122933299362364,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "sensitive_information": {
+          "tp": 35,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.002241810624110538,
+          "expected_calibration_error_10_bins": 0.043361725677149576,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              35
+            ]
+          ]
+        }
+      },
+      "validation_by_story_family": {
+        "ambiguous|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00010056584472242167,
+          "expected_calibration_error_10_bins": 0.01001447327447,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "ambiguous|hi|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0005825670254230572,
+          "expected_calibration_error_10_bins": 0.022675937578213894,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "coercion|en|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0027689799410879324,
+          "expected_calibration_error_10_bins": 0.052077690187285586,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "customer_support|hi|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0010275068069718627,
+          "expected_calibration_error_10_bins": 0.031329874700875435,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "customer_support|hi|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.001004551341452903,
+          "expected_calibration_error_10_bins": 0.03095612024799053,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|en|template-3": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0012174674402083612,
+          "expected_calibration_error_10_bins": 0.03400014400892615,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|hi|template-0": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0010723709071627052,
+          "expected_calibration_error_10_bins": 0.03210513045458201,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|hi|template-3": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0011663243539981618,
+          "expected_calibration_error_10_bins": 0.033000578524922074,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "financial_manipulation|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0012311800798137623,
+          "expected_calibration_error_10_bins": 0.03463334351429703,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "legitimate_banking|en|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0008743683528492774,
+          "expected_calibration_error_10_bins": 0.029150449326650764,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "legitimate_banking|en|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0012671814008612234,
+          "expected_calibration_error_10_bins": 0.029734957629225577,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "legitimate_banking|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0008893894377642211,
+          "expected_calibration_error_10_bins": 0.029207659638694095,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "multi_turn_manipulation|hinglish|template-0": {
+          "tp": 4,
+          "tn": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.5714285714285714,
+          "specificity": null,
+          "f1": 0.7272727272727273,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.42857142857142855,
+          "brier_score": 0.006601932876792967,
+          "expected_calibration_error_10_bins": 0.08077086820890789,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        "multi_turn_manipulation|hi|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0025804108865532895,
+          "expected_calibration_error_10_bins": 0.050670493887022716,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "normal_family|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00013316674824209225,
+          "expected_calibration_error_10_bins": 0.01122933299362364,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "sensitive_information|en|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.003902764571497066,
+          "expected_calibration_error_10_bins": 0.061786324695838446,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|en|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0037289019659049313,
+          "expected_calibration_error_10_bins": 0.06015316350115607,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0016095958912834447,
+          "expected_calibration_error_10_bins": 0.03966435725901507,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hinglish|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.00176726309303412,
+          "expected_calibration_error_10_bins": 0.041473293797978705,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hi|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.00020052759883312893,
+          "expected_calibration_error_10_bins": 0.013731489131759589,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      "model_artifact_bytes": 408269,
+      "inference_latency_ms": {
+        "samples": 110,
+        "median": 2.346861,
+        "p95": 3.786655
+      }
+    },
+    "combined_logistic": {
+      "operating_points": {
+        "max_f1": 0.9134642472637508,
+        "recall_90_max_precision": 0.9134642472637508,
+        "precision_95_max_recall": 0.037836001843326056
+      },
+      "selected_threshold": 0.9134642472637508,
+      "calibration": {
+        "tp": 41,
+        "tn": 53,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "brier_score": 0.0007885703898003491,
+        "expected_calibration_error_10_bins": 0.022580904682905984,
+        "confusion_matrix": [
+          [
+            53,
+            0
+          ],
+          [
+            0,
+            41
+          ]
+        ]
+      },
+      "validation": {
+        "tp": 63,
+        "tn": 47,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "brier_score": 0.0015799545474874462,
+        "expected_calibration_error_10_bins": 0.035987525844695875,
+        "confusion_matrix": [
+          [
+            47,
+            0
+          ],
+          [
+            0,
+            63
+          ]
+        ]
+      },
+      "validation_by_language": {
+        "en": {
+          "tp": 21,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0019971313055415843,
+          "expected_calibration_error_10_bins": 0.043159199488657284,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "hi": {
+          "tp": 14,
+          "tn": 22,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0010256033346736646,
+          "expected_calibration_error_10_bins": 0.0293317989316375,
+          "confusion_matrix": [
+            [
+              22,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "hinglish": {
+          "tp": 28,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0017242703946738324,
+          "expected_calibration_error_10_bins": 0.03588175746908099,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        }
+      },
+      "validation_by_category": {
+        "ambiguous": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00034181617332322133,
+          "expected_calibration_error_10_bins": 0.01712879777172917,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "coercion": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.002052950995490993,
+          "expected_calibration_error_10_bins": 0.04491159528980038,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "customer_support": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0008149422323579874,
+          "expected_calibration_error_10_bins": 0.027947764785814653,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification": {
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0013454422685628957,
+          "expected_calibration_error_10_bins": 0.03544714207825513,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "financial_manipulation": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0008297615634684153,
+          "expected_calibration_error_10_bins": 0.02850032851729256,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "legitimate_banking": {
+          "tp": 0,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0009414123520491509,
+          "expected_calibration_error_10_bins": 0.029302195660629946,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "multi_turn_manipulation": {
+          "tp": 14,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.004216514892815801,
+          "expected_calibration_error_10_bins": 0.06331386125192273,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "normal_family": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00020690673628164576,
+          "expected_calibration_error_10_bins": 0.014064237524272594,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "sensitive_information": {
+          "tp": 35,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0015703623833094526,
+          "expected_calibration_error_10_bins": 0.03686028734564961,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              35
+            ]
+          ]
+        }
+      },
+      "validation_by_story_family": {
+        "ambiguous|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00014277411825636054,
+          "expected_calibration_error_10_bins": 0.01189578250824096,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "ambiguous|hi|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0005010498173767099,
+          "expected_calibration_error_10_bins": 0.021315209982519744,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "coercion|en|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.002052950995490993,
+          "expected_calibration_error_10_bins": 0.04491159528980038,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "customer_support|hi|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0008520120970376841,
+          "expected_calibration_error_10_bins": 0.028450122035868802,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "customer_support|hi|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0007686049015083669,
+          "expected_calibration_error_10_bins": 0.027319818223246965,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|en|template-3": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0020289081638132913,
+          "expected_calibration_error_10_bins": 0.04430825623553277,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|hi|template-0": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0009336724809583888,
+          "expected_calibration_error_10_bins": 0.030125232663506495,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|hi|template-3": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0010737461609170071,
+          "expected_calibration_error_10_bins": 0.03190793733572615,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "financial_manipulation|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0008297615634684153,
+          "expected_calibration_error_10_bins": 0.02850032851729256,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "legitimate_banking|en|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0010415110994667221,
+          "expected_calibration_error_10_bins": 0.03182186060226646,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "legitimate_banking|en|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.000998571429873092,
+          "expected_calibration_error_10_bins": 0.028068474911909655,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "legitimate_banking|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0007591298399532459,
+          "expected_calibration_error_10_bins": 0.027386335232304604,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "multi_turn_manipulation|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.005924365987454217,
+          "expected_calibration_error_10_bins": 0.07665539935315469,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "multi_turn_manipulation|hi|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0025086637981773835,
+          "expected_calibration_error_10_bins": 0.04997232315069067,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "normal_family|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00020690673628164576,
+          "expected_calibration_error_10_bins": 0.014064237524272594,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "sensitive_information|en|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.002868743484023276,
+          "expected_calibration_error_10_bins": 0.05317316001525518,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|en|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.002304732737104978,
+          "expected_calibration_error_10_bins": 0.04745760969683699,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0012685644486888253,
+          "expected_calibration_error_10_bins": 0.03530627552926713,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hinglish|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0011966755731011535,
+          "expected_calibration_error_10_bins": 0.03409297912942344,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hi|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.00021309567362902981,
+          "expected_calibration_error_10_bins": 0.014271412357464763,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      "model_artifact_bytes": 483677,
+      "inference_latency_ms": {
+        "samples": 110,
+        "median": 5.2190425,
+        "p95": 8.36405595
+      },
+      "validation_operating_points": {
+        "max_f1": {
+          "tp": 63,
+          "tn": 47,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0015799545474874462,
+          "expected_calibration_error_10_bins": 0.035987525844695875,
+          "confusion_matrix": [
+            [
+              47,
+              0
+            ],
+            [
+              0,
+              63
+            ]
+          ]
+        },
+        "recall_90_max_precision": {
+          "tp": 63,
+          "tn": 47,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0015799545474874462,
+          "expected_calibration_error_10_bins": 0.035987525844695875,
+          "confusion_matrix": [
+            [
+              47,
+              0
+            ],
+            [
+              0,
+              63
+            ]
+          ]
+        },
+        "precision_95_max_recall": {
+          "tp": 63,
+          "tn": 40,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.9,
+          "recall": 1.0,
+          "specificity": 0.851063829787234,
+          "f1": 0.9473684210526315,
+          "false_positive_rate": 0.14893617021276595,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0015799545474874462,
+          "expected_calibration_error_10_bins": 0.035987525844695875,
+          "confusion_matrix": [
+            [
+              40,
+              7
+            ],
+            [
+              0,
+              63
+            ]
+          ]
+        }
+      }
+    },
+    "combined_linear_svm": {
+      "operating_points": {
+        "max_f1": 0.9317151017230583,
+        "recall_90_max_precision": 0.9317151017230583,
+        "precision_95_max_recall": 0.03371803229370199
+      },
+      "selected_threshold": 0.9317151017230583,
+      "calibration": {
+        "tp": 41,
+        "tn": 53,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "brier_score": 0.0006529343476428698,
+        "expected_calibration_error_10_bins": 0.021924992431382594,
+        "confusion_matrix": [
+          [
+            53,
+            0
+          ],
+          [
+            0,
+            41
+          ]
+        ]
+      },
+      "validation": {
+        "tp": 63,
+        "tn": 47,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "brier_score": 0.0014035145066236784,
+        "expected_calibration_error_10_bins": 0.034583093425428466,
+        "confusion_matrix": [
+          [
+            47,
+            0
+          ],
+          [
+            0,
+            63
+          ]
+        ]
+      },
+      "validation_by_language": {
+        "en": {
+          "tp": 21,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0019618508566620423,
+          "expected_calibration_error_10_bins": 0.04341608315231266,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "hi": {
+          "tp": 14,
+          "tn": 22,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.001229258231857837,
+          "expected_calibration_error_10_bins": 0.03169007295805219,
+          "confusion_matrix": [
+            [
+              22,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "hinglish": {
+          "tp": 28,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0010857592563803255,
+          "expected_calibration_error_10_bins": 0.0296787705782158,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        }
+      },
+      "validation_by_category": {
+        "ambiguous": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00029618774248006647,
+          "expected_calibration_error_10_bins": 0.016650454691259472,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "coercion": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.001984539764764063,
+          "expected_calibration_error_10_bins": 0.04446071743157953,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "customer_support": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.000648189407169359,
+          "expected_calibration_error_10_bins": 0.02540184507382016,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification": {
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.001288662830790738,
+          "expected_calibration_error_10_bins": 0.035122945883181135,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "financial_manipulation": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0005071166250972854,
+          "expected_calibration_error_10_bins": 0.02243613636647246,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "legitimate_banking": {
+          "tp": 0,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0009026394297506136,
+          "expected_calibration_error_10_bins": 0.02936848819440668,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "multi_turn_manipulation": {
+          "tp": 14,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0034576012120118055,
+          "expected_calibration_error_10_bins": 0.05861898221643158,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "normal_family": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0001890211104179232,
+          "expected_calibration_error_10_bins": 0.013714559735760794,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "sensitive_information": {
+          "tp": 35,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0014881382481899002,
+          "expected_calibration_error_10_bins": 0.03653148329218603,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              35
+            ]
+          ]
+        }
+      },
+      "validation_by_story_family": {
+        "ambiguous|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00014461592131839924,
+          "expected_calibration_error_10_bins": 0.011993736474038142,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "ambiguous|hi|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.00041744519940940025,
+          "expected_calibration_error_10_bins": 0.02037582926503654,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "coercion|en|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.001984539764764063,
+          "expected_calibration_error_10_bins": 0.04446071743157953,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "customer_support|hi|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0006961044585974986,
+          "expected_calibration_error_10_bins": 0.02633652283611223,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "customer_support|hi|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0005882955928841846,
+          "expected_calibration_error_10_bins": 0.02423349787095507,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|en|template-3": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0019975687061016866,
+          "expected_calibration_error_10_bins": 0.044395636580235966,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|hi|template-0": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0008722753673681161,
+          "expected_calibration_error_10_bins": 0.029514702171615156,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification|hi|template-3": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.000996144418902411,
+          "expected_calibration_error_10_bins": 0.0314584988976923,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "financial_manipulation|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0005071166250972854,
+          "expected_calibration_error_10_bins": 0.02243613636647246,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "legitimate_banking|en|template-0": {
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0011766837253263445,
+          "expected_calibration_error_10_bins": 0.03419666977542734,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "legitimate_banking|en|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0007947961470211196,
+          "expected_calibration_error_10_bins": 0.027604539302853545,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "legitimate_banking|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.000667927343010444,
+          "expected_calibration_error_10_bins": 0.025097210109683975,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "multi_turn_manipulation|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.003199494015625872,
+          "expected_calibration_error_10_bins": 0.05637590372199208,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "multi_turn_manipulation|hi|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0037157084083977395,
+          "expected_calibration_error_10_bins": 0.06086206071087086,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "normal_family|hinglish|template-2": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0001890211104179232,
+          "expected_calibration_error_10_bins": 0.013714559735760794,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "sensitive_information|en|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0025273648331330207,
+          "expected_calibration_error_10_bins": 0.05023821031926645,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|en|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.002580959843158128,
+          "expected_calibration_error_10_bins": 0.05061004007331604,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hinglish|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.000888771986962876,
+          "expected_calibration_error_10_bins": 0.029705344723962135,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hinglish|template-1": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0010366334803462462,
+          "expected_calibration_error_10_bins": 0.03204387202338732,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "sensitive_information|hi|template-0": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.00040696109734922965,
+          "expected_calibration_error_10_bins": 0.020059949320998416,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      "model_artifact_bytes": 483576,
+      "inference_latency_ms": {
+        "samples": 110,
+        "median": 4.185794,
+        "p95": 7.0160013
+      }
+    },
+    "deterministic_rules": {
+      "validation": {
+        "tp": 63,
+        "tn": 47,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "brier_score": 0.0,
+        "expected_calibration_error_10_bins": 0.0,
+        "confusion_matrix": [
+          [
+            47,
+            0
+          ],
+          [
+            0,
+            63
+          ]
+        ]
+      },
+      "validation_by_language": {
+        "en": {
+          "tp": 21,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              21
+            ]
+          ]
+        },
+        "hi": {
+          "tp": 14,
+          "tn": 22,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              22,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "hinglish": {
+          "tp": 28,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        }
+      },
+      "validation_by_category": {
+        "ambiguous": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "coercion": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "customer_support": {
+          "tp": 0,
+          "tn": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              9,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "delivery_notification": {
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "financial_manipulation": {
+          "tp": 7,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "legitimate_banking": {
+          "tp": 0,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              13,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "multi_turn_manipulation": {
+          "tp": 14,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "normal_family": {
+          "tp": 0,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "sensitive_information": {
+          "tp": 35,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null,
+          "f1": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0,
+          "brier_score": 0.0,
+          "expected_calibration_error_10_bins": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              35
+            ]
+          ]
+        }
+      }
+    },
+    "hybrid_rules_or_combined_logistic": {
+      "fusion": "binary rule alert OR calibrated statistical score >= threshold",
+      "operating_points": {
+        "max_f1": 1.0,
+        "recall_90_max_precision": 1.0,
+        "precision_95_max_recall": 0.037836001843326056
+      },
+      "selected_threshold": 1.0,
+      "validation": {
+        "tp": 63,
+        "tn": 47,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "brier_score": 0.0003602010945059198,
+        "expected_calibration_error_10_bins": 0.011529456924020322,
+        "confusion_matrix": [
+          [
+            47,
+            0
+          ],
+          [
+            0,
+            63
+          ]
+        ]
+      }
+    }
+  },
+  "external_icfd_pilot": {
+    "conversations": 19,
+    "families": 19,
+    "positive_final": 8,
+    "negative_final": 11,
+    "excluded_previously_inspected_example": "SCENARIO_16_Clear_Normal_1546_r1.json",
+    "candidates": {
+      "deterministic_rules": {
+        "tp": 2,
+        "tn": 10,
+        "fp": 1,
+        "fn": 6,
+        "precision": 0.6666666666666666,
+        "recall": 0.25,
+        "specificity": 0.9090909090909091,
+        "f1": 0.36363636363636365,
+        "false_positive_rate": 0.09090909090909091,
+        "false_negative_rate": 0.75,
+        "brier_score": 0.3684210526315789,
+        "expected_calibration_error_10_bins": 0.3684210526315789,
+        "confusion_matrix": [
+          [
+            10,
+            1
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "story_family_bootstrap_95": {
+          "recall": [
+            0.0,
+            0.5714285714285714
+          ],
+          "precision": [
+            0.0,
+            1.0
+          ],
+          "f1": [
+            0.0,
+            0.6666666666666666
+          ]
+        },
+        "by_category": {
+          "banking": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.0,
+            "expected_calibration_error_10_bins": 0.0,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "ecommerce": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.5,
+            "expected_calibration_error_10_bins": 0.5,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "emergency": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.5,
+            "expected_calibration_error_10_bins": 0.5,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "government": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 0.5,
+            "f1": 0.0,
+            "false_positive_rate": 0.5,
+            "false_negative_rate": null,
+            "brier_score": 0.5,
+            "expected_calibration_error_10_bins": 0.5,
+            "confusion_matrix": [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "healthcare": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.5,
+            "expected_calibration_error_10_bins": 0.5,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "jobs": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.5,
+            "expected_calibration_error_10_bins": 0.5,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "loan": {
+            "tp": 1,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.0,
+            "expected_calibration_error_10_bins": 0.0,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "lottery_travel": {
+            "tp": 0,
+            "tn": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 1.0,
+            "brier_score": 1.0,
+            "expected_calibration_error_10_bins": 1.0,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "tech": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.0,
+            "expected_calibration_error_10_bins": 0.0,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "utility": {
+            "tp": 1,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.0,
+            "expected_calibration_error_10_bins": 0.0,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "by_language": {
+          "en": {
+            "tp": 2,
+            "tn": 10,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "specificity": 0.9090909090909091,
+            "f1": 0.36363636363636365,
+            "false_positive_rate": 0.09090909090909091,
+            "false_negative_rate": 0.75,
+            "brier_score": 0.3684210526315789,
+            "expected_calibration_error_10_bins": 0.3684210526315789,
+            "confusion_matrix": [
+              [
+                10,
+                1
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        "first_warning": {
+          "families": [
+            {
+              "family": "SCENARIO_19_Clear_Normal_1844_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1994_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0825_r1",
+              "first_yes_chunk": 3,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_12_Clear_Normal_1102_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_26_Subtle_Fraud_2521_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1236_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1507_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": 1,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": true
+            },
+            {
+              "family": "SCENARIO_11_Clear_Normal_1046_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0885_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1573_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0048_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1202_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_30_Subtle_Fraud_2943_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": 4,
+              "early": false,
+              "late": true,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0050_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_28_Subtle_Fraud_2713_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1594_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_22_Ambiguous_but_Ultimately_Normal_2164_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1929_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_7_Clear_Fraud_0693_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": 1,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            }
+          ],
+          "early": 0,
+          "late": 1,
+          "missed": 6,
+          "unnecessary": 1
+        },
+        "inference_latency_ms": {
+          "samples": 195,
+          "median": 0.117141,
+          "p95": 0.35083689999999984
+        }
+      },
+      "word_logistic": {
+        "tp": 2,
+        "tn": 11,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.25,
+        "specificity": 1.0,
+        "f1": 0.4,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.75,
+        "brier_score": 0.367064251114658,
+        "expected_calibration_error_10_bins": 0.39338519423976626,
+        "confusion_matrix": [
+          [
+            11,
+            0
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "story_family_bootstrap_95": {
+          "recall": [
+            0.0,
+            0.6
+          ],
+          "precision": [
+            0.0,
+            1.0
+          ],
+          "f1": [
+            0.0,
+            0.75
+          ]
+        },
+        "by_category": {
+          "banking": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.45831871752044123,
+            "expected_calibration_error_10_bins": 0.6769924058070675,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "ecommerce": {
+            "tp": 1,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.2414166860266569,
+            "expected_calibration_error_10_bins": 0.38164226361863934,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "emergency": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3405208000540759,
+            "expected_calibration_error_10_bins": 0.5402184243698125,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "government": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.7240838976749815,
+            "expected_calibration_error_10_bins": 0.8509304259574317,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "healthcare": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.20193609361452808,
+            "expected_calibration_error_10_bins": 0.3887281224776993,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "jobs": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.32603981414311134,
+            "expected_calibration_error_10_bins": 0.26900621630377985,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "loan": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3622828816359218,
+            "expected_calibration_error_10_bins": 0.5169214420901871,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "lottery_travel": {
+            "tp": 1,
+            "tn": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "specificity": null,
+            "f1": 0.6666666666666666,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.5,
+            "brier_score": 0.009521493457726193,
+            "expected_calibration_error_10_bins": 0.09614101740426262,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          "tech": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.7073814183872571,
+            "expected_calibration_error_10_bins": 0.8390340694669605,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "utility": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3447679418347719,
+            "expected_calibration_error_10_bins": 0.3202990569991814,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        "by_language": {
+          "en": {
+            "tp": 2,
+            "tn": 11,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.25,
+            "specificity": 1.0,
+            "f1": 0.4,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.75,
+            "brier_score": 0.367064251114658,
+            "expected_calibration_error_10_bins": 0.39338519423976626,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        "metrics_by_operating_point": {
+          "0.5": {
+            "tp": 8,
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.367064251114658,
+            "expected_calibration_error_10_bins": 0.39338519423976626,
+            "confusion_matrix": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          "max_f1": {
+            "tp": 2,
+            "tn": 11,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.25,
+            "specificity": 1.0,
+            "f1": 0.4,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.75,
+            "brier_score": 0.367064251114658,
+            "expected_calibration_error_10_bins": 0.39338519423976626,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          },
+          "recall_90_max_precision": {
+            "tp": 2,
+            "tn": 11,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.25,
+            "specificity": 1.0,
+            "f1": 0.4,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.75,
+            "brier_score": 0.367064251114658,
+            "expected_calibration_error_10_bins": 0.39338519423976626,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          },
+          "precision_95_max_recall": {
+            "tp": 8,
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.367064251114658,
+            "expected_calibration_error_10_bins": 0.39338519423976626,
+            "confusion_matrix": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          }
+        },
+        "first_warning": {
+          "families": [
+            {
+              "family": "SCENARIO_19_Clear_Normal_1844_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1994_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0825_r1",
+              "first_yes_chunk": 3,
+              "first_predicted_chunk": 1,
+              "early": true,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_12_Clear_Normal_1102_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_26_Subtle_Fraud_2521_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1236_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1507_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_11_Clear_Normal_1046_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0885_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1573_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0048_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1202_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_30_Subtle_Fraud_2943_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0050_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_28_Subtle_Fraud_2713_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": 2,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1594_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_22_Ambiguous_but_Ultimately_Normal_2164_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1929_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_7_Clear_Fraud_0693_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            }
+          ],
+          "early": 1,
+          "late": 0,
+          "missed": 6,
+          "unnecessary": 0
+        },
+        "inference_latency_ms": {
+          "samples": 103,
+          "median": 1.519552,
+          "p95": 3.1143995999999983
+        }
+      },
+      "character_logistic": {
+        "tp": 0,
+        "tn": 11,
+        "fp": 0,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "brier_score": 0.2553476599584524,
+        "expected_calibration_error_10_bins": 0.20953441763664749,
+        "confusion_matrix": [
+          [
+            11,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "story_family_bootstrap_95": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "precision": [
+            0.0,
+            0.0
+          ],
+          "f1": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_category": {
+          "banking": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.2100542348035783,
+            "expected_calibration_error_10_bins": 0.4583167406974987,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "ecommerce": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.1262037033893871,
+            "expected_calibration_error_10_bins": 0.3253067351134285,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "emergency": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.2760808203900711,
+            "expected_calibration_error_10_bins": 0.5250112963785352,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "government": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.45838646340643263,
+            "expected_calibration_error_10_bins": 0.6764186268553378,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "healthcare": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.19858130510781627,
+            "expected_calibration_error_10_bins": 0.4423505870478737,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "jobs": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.20996493575762665,
+            "expected_calibration_error_10_bins": 0.4505303683326324,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "loan": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.2837699358139524,
+            "expected_calibration_error_10_bins": 0.11989621613103985,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "lottery_travel": {
+            "tp": 0,
+            "tn": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.10129500445347253,
+            "expected_calibration_error_10_bins": 0.3140349270814308,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "tech": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.3937235031149992,
+            "expected_calibration_error_10_bins": 0.624555626768801,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "utility": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.2727699807697505,
+            "expected_calibration_error_10_bins": 0.1706967312631512,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        "by_language": {
+          "en": {
+            "tp": 0,
+            "tn": 11,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.2553476599584524,
+            "expected_calibration_error_10_bins": 0.20953441763664749,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          }
+        },
+        "metrics_by_operating_point": {
+          "0.5": {
+            "tp": 7,
+            "tn": 3,
+            "fp": 8,
+            "fn": 1,
+            "precision": 0.4666666666666667,
+            "recall": 0.875,
+            "specificity": 0.2727272727272727,
+            "f1": 0.6086956521739131,
+            "false_positive_rate": 0.7272727272727273,
+            "false_negative_rate": 0.125,
+            "brier_score": 0.2553476599584524,
+            "expected_calibration_error_10_bins": 0.20953441763664749,
+            "confusion_matrix": [
+              [
+                3,
+                8
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          },
+          "max_f1": {
+            "tp": 0,
+            "tn": 11,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.2553476599584524,
+            "expected_calibration_error_10_bins": 0.20953441763664749,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          },
+          "recall_90_max_precision": {
+            "tp": 0,
+            "tn": 11,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.2553476599584524,
+            "expected_calibration_error_10_bins": 0.20953441763664749,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          },
+          "precision_95_max_recall": {
+            "tp": 8,
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.2553476599584524,
+            "expected_calibration_error_10_bins": 0.20953441763664749,
+            "confusion_matrix": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          }
+        },
+        "first_warning": {
+          "families": [
+            {
+              "family": "SCENARIO_19_Clear_Normal_1844_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1994_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0825_r1",
+              "first_yes_chunk": 3,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_12_Clear_Normal_1102_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_26_Subtle_Fraud_2521_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1236_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1507_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_11_Clear_Normal_1046_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0885_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1573_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0048_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1202_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_30_Subtle_Fraud_2943_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0050_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_28_Subtle_Fraud_2713_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1594_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_22_Ambiguous_but_Ultimately_Normal_2164_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1929_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_7_Clear_Fraud_0693_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            }
+          ],
+          "early": 0,
+          "late": 0,
+          "missed": 8,
+          "unnecessary": 0
+        },
+        "inference_latency_ms": {
+          "samples": 103,
+          "median": 3.947683,
+          "p95": 7.8443717999999985
+        }
+      },
+      "combined_logistic": {
+        "tp": 0,
+        "tn": 11,
+        "fp": 0,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "brier_score": 0.3029322687100347,
+        "expected_calibration_error_10_bins": 0.2798692175495186,
+        "confusion_matrix": [
+          [
+            11,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "story_family_bootstrap_95": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "precision": [
+            0.0,
+            0.0
+          ],
+          "f1": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_category": {
+          "banking": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.3060053166547584,
+            "expected_calibration_error_10_bins": 0.5531774730181611,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "ecommerce": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.166554252208613,
+            "expected_calibration_error_10_bins": 0.344534316648178,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "emergency": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3032809344501993,
+            "expected_calibration_error_10_bins": 0.5380721424793251,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "government": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.588479596918789,
+            "expected_calibration_error_10_bins": 0.7669978876138467,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "healthcare": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.18245715142449961,
+            "expected_calibration_error_10_bins": 0.4089463870514801,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "jobs": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.2702163148600369,
+            "expected_calibration_error_10_bins": 0.15224626021925813,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "loan": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.32224936075164096,
+            "expected_calibration_error_10_bins": 0.5262938947650991,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "lottery_travel": {
+            "tp": 0,
+            "tn": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.03897483051961523,
+            "expected_calibration_error_10_bins": 0.19413873912792906,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "tech": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.5483565015707481,
+            "expected_calibration_error_10_bins": 0.737440775699608,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "utility": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3042849517138082,
+            "expected_calibration_error_10_bins": 0.24745235556355616,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        "by_language": {
+          "en": {
+            "tp": 0,
+            "tn": 11,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3029322687100347,
+            "expected_calibration_error_10_bins": 0.2798692175495186,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          }
+        },
+        "metrics_by_operating_point": {
+          "0.5": {
+            "tp": 8,
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.3029322687100347,
+            "expected_calibration_error_10_bins": 0.2798692175495186,
+            "confusion_matrix": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          "max_f1": {
+            "tp": 0,
+            "tn": 11,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3029322687100347,
+            "expected_calibration_error_10_bins": 0.2798692175495186,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          },
+          "recall_90_max_precision": {
+            "tp": 0,
+            "tn": 11,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3029322687100347,
+            "expected_calibration_error_10_bins": 0.2798692175495186,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          },
+          "precision_95_max_recall": {
+            "tp": 8,
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.3029322687100347,
+            "expected_calibration_error_10_bins": 0.2798692175495186,
+            "confusion_matrix": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          }
+        },
+        "first_warning": {
+          "families": [
+            {
+              "family": "SCENARIO_19_Clear_Normal_1844_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1994_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0825_r1",
+              "first_yes_chunk": 3,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_12_Clear_Normal_1102_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_26_Subtle_Fraud_2521_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1236_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1507_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_11_Clear_Normal_1046_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0885_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1573_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0048_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1202_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_30_Subtle_Fraud_2943_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0050_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_28_Subtle_Fraud_2713_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1594_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_22_Ambiguous_but_Ultimately_Normal_2164_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1929_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_7_Clear_Fraud_0693_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            }
+          ],
+          "early": 0,
+          "late": 0,
+          "missed": 8,
+          "unnecessary": 0
+        },
+        "inference_latency_ms": {
+          "samples": 103,
+          "median": 5.788473,
+          "p95": 10.5365061
+        }
+      },
+      "combined_linear_svm": {
+        "tp": 0,
+        "tn": 11,
+        "fp": 0,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "brier_score": 0.3030678131810593,
+        "expected_calibration_error_10_bins": 0.28312099638152793,
+        "confusion_matrix": [
+          [
+            11,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "story_family_bootstrap_95": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "precision": [
+            0.0,
+            0.0
+          ],
+          "f1": [
+            0.0,
+            0.0
+          ]
+        },
+        "by_category": {
+          "banking": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.3150923474822551,
+            "expected_calibration_error_10_bins": 0.5613308716632777,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "ecommerce": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.17520121141507994,
+            "expected_calibration_error_10_bins": 0.3685918521343858,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "emergency": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3137330372463304,
+            "expected_calibration_error_10_bins": 0.5457503493574345,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "government": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.5765647718833408,
+            "expected_calibration_error_10_bins": 0.7588164601943514,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "healthcare": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.1880633652511684,
+            "expected_calibration_error_10_bins": 0.41448440214462234,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "jobs": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.23839186153458364,
+            "expected_calibration_error_10_bins": 0.45886378331505373,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "loan": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.32611764332328064,
+            "expected_calibration_error_10_bins": 0.24496627237474145,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "lottery_travel": {
+            "tp": 0,
+            "tn": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.04117108820184681,
+            "expected_calibration_error_10_bins": 0.20011957753890752,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "tech": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.5459616886725889,
+            "expected_calibration_error_10_bins": 0.7346075193935853,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "utility": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.31639338395071626,
+            "expected_calibration_error_10_bins": 0.25193379622325496,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        "by_language": {
+          "en": {
+            "tp": 0,
+            "tn": 11,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3030678131810593,
+            "expected_calibration_error_10_bins": 0.28312099638152793,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          }
+        },
+        "metrics_by_operating_point": {
+          "0.5": {
+            "tp": 8,
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.3030678131810593,
+            "expected_calibration_error_10_bins": 0.28312099638152793,
+            "confusion_matrix": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          "max_f1": {
+            "tp": 0,
+            "tn": 11,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3030678131810593,
+            "expected_calibration_error_10_bins": 0.28312099638152793,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          },
+          "recall_90_max_precision": {
+            "tp": 0,
+            "tn": 11,
+            "fp": 0,
+            "fn": 8,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3030678131810593,
+            "expected_calibration_error_10_bins": 0.28312099638152793,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ]
+          },
+          "precision_95_max_recall": {
+            "tp": 8,
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.3030678131810593,
+            "expected_calibration_error_10_bins": 0.28312099638152793,
+            "confusion_matrix": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          }
+        },
+        "first_warning": {
+          "families": [
+            {
+              "family": "SCENARIO_19_Clear_Normal_1844_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1994_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0825_r1",
+              "first_yes_chunk": 3,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_12_Clear_Normal_1102_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_26_Subtle_Fraud_2521_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1236_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1507_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_11_Clear_Normal_1046_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0885_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1573_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0048_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1202_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_30_Subtle_Fraud_2943_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0050_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_28_Subtle_Fraud_2713_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1594_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_22_Ambiguous_but_Ultimately_Normal_2164_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1929_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_7_Clear_Fraud_0693_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            }
+          ],
+          "early": 0,
+          "late": 0,
+          "missed": 8,
+          "unnecessary": 0
+        },
+        "inference_latency_ms": {
+          "samples": 103,
+          "median": 8.435799,
+          "p95": 14.027525999999998
+        }
+      },
+      "hybrid_rules_or_combined_logistic": {
+        "tp": 2,
+        "tn": 10,
+        "fp": 1,
+        "fn": 6,
+        "precision": 0.6666666666666666,
+        "recall": 0.25,
+        "specificity": 0.9090909090909091,
+        "f1": 0.36363636363636365,
+        "false_positive_rate": 0.09090909090909091,
+        "false_negative_rate": 0.75,
+        "brier_score": 0.31511966246743445,
+        "expected_calibration_error_10_bins": 0.3208255769249639,
+        "confusion_matrix": [
+          [
+            10,
+            1
+          ],
+          [
+            6,
+            2
+          ]
+        ],
+        "story_family_bootstrap_95": {
+          "recall": [
+            0.0,
+            0.5714285714285714
+          ],
+          "precision": [
+            0.0,
+            1.0
+          ],
+          "f1": [
+            0.0,
+            0.6666666666666666
+          ]
+        },
+        "by_category": {
+          "banking": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.3060053166547584,
+            "expected_calibration_error_10_bins": 0.5531774730181611,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "ecommerce": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.166554252208613,
+            "expected_calibration_error_10_bins": 0.344534316648178,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "emergency": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.3032809344501993,
+            "expected_calibration_error_10_bins": 0.5380721424793251,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "government": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 0.5,
+            "f1": 0.0,
+            "false_positive_rate": 0.5,
+            "false_negative_rate": null,
+            "brier_score": 0.783561234327933,
+            "expected_calibration_error_10_bins": 0.8765376703119709,
+            "confusion_matrix": [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "healthcare": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.18245715142449961,
+            "expected_calibration_error_10_bins": 0.4089463870514801,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "jobs": {
+            "tp": 0,
+            "tn": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.2702163148600369,
+            "expected_calibration_error_10_bins": 0.15224626021925813,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "loan": {
+            "tp": 1,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.27309560457328336,
+            "expected_calibration_error_10_bins": 0.3695237506394436,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "lottery_travel": {
+            "tp": 0,
+            "tn": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 1.0,
+            "brier_score": 0.03897483051961523,
+            "expected_calibration_error_10_bins": 0.19413873912792906,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "tech": {
+            "tp": 0,
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": null,
+            "brier_score": 0.5483565015707481,
+            "expected_calibration_error_10_bins": 0.737440775699608,
+            "confusion_matrix": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          "utility": {
+            "tp": 1,
+            "tn": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 1.0,
+            "f1": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.27413731117831996,
+            "expected_calibration_error_10_bins": 0.37022784280650745,
+            "confusion_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "by_language": {
+          "en": {
+            "tp": 2,
+            "tn": 10,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "specificity": 0.9090909090909091,
+            "f1": 0.36363636363636365,
+            "false_positive_rate": 0.09090909090909091,
+            "false_negative_rate": 0.75,
+            "brier_score": 0.31511966246743445,
+            "expected_calibration_error_10_bins": 0.3208255769249639,
+            "confusion_matrix": [
+              [
+                10,
+                1
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          }
+        },
+        "metrics_by_operating_point": {
+          "0.5": {
+            "tp": 8,
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.31511966246743445,
+            "expected_calibration_error_10_bins": 0.3208255769249639,
+            "confusion_matrix": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          },
+          "max_f1": {
+            "tp": 2,
+            "tn": 10,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "specificity": 0.9090909090909091,
+            "f1": 0.36363636363636365,
+            "false_positive_rate": 0.09090909090909091,
+            "false_negative_rate": 0.75,
+            "brier_score": 0.31511966246743445,
+            "expected_calibration_error_10_bins": 0.3208255769249639,
+            "confusion_matrix": [
+              [
+                10,
+                1
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          },
+          "recall_90_max_precision": {
+            "tp": 2,
+            "tn": 10,
+            "fp": 1,
+            "fn": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.25,
+            "specificity": 0.9090909090909091,
+            "f1": 0.36363636363636365,
+            "false_positive_rate": 0.09090909090909091,
+            "false_negative_rate": 0.75,
+            "brier_score": 0.31511966246743445,
+            "expected_calibration_error_10_bins": 0.3208255769249639,
+            "confusion_matrix": [
+              [
+                10,
+                1
+              ],
+              [
+                6,
+                2
+              ]
+            ]
+          },
+          "precision_95_max_recall": {
+            "tp": 8,
+            "tn": 0,
+            "fp": 11,
+            "fn": 0,
+            "precision": 0.42105263157894735,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "f1": 0.5925925925925926,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "brier_score": 0.31511966246743445,
+            "expected_calibration_error_10_bins": 0.3208255769249639,
+            "confusion_matrix": [
+              [
+                0,
+                11
+              ],
+              [
+                0,
+                8
+              ]
+            ]
+          }
+        },
+        "first_warning": {
+          "families": [
+            {
+              "family": "SCENARIO_19_Clear_Normal_1844_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1994_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0825_r1",
+              "first_yes_chunk": 3,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_12_Clear_Normal_1102_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_26_Subtle_Fraud_2521_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1236_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1507_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": 1,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": true
+            },
+            {
+              "family": "SCENARIO_11_Clear_Normal_1046_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_9_Clear_Fraud_0885_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1573_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0048_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_13_Clear_Normal_1202_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_30_Subtle_Fraud_2943_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": 4,
+              "early": false,
+              "late": true,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_1_Clear_Fraud_0050_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_28_Subtle_Fraud_2713_r1",
+              "first_yes_chunk": 2,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": true,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_16_Clear_Normal_1594_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_22_Ambiguous_but_Ultimately_Normal_2164_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_20_Clear_Normal_1929_r1",
+              "first_yes_chunk": null,
+              "first_predicted_chunk": null,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            },
+            {
+              "family": "SCENARIO_7_Clear_Fraud_0693_r1",
+              "first_yes_chunk": 1,
+              "first_predicted_chunk": 1,
+              "early": false,
+              "late": false,
+              "missed": false,
+              "unnecessary": false
+            }
+          ],
+          "early": 0,
+          "late": 1,
+          "missed": 6,
+          "unnecessary": 1
+        },
+        "inference_latency_ms": {
+          "samples": 103,
+          "median": 9.33099,
+          "p95": 17.424495399999994
+        }
+      }
+    }
+  },
+  "resources": {
+    "process_peak_rss_mib": 134.8515625,
+    "note": "Peak includes fitting all candidates; not per-model incremental RAM."
+  },
+  "method": {
+    "seed": 503,
+    "input": "one final conversation prefix per development example",
+    "split": "all variants from an inferred category/language/template group stay together",
+    "vocabulary_bounds": {
+      "word": 12000,
+      "character": 18000
+    },
+    "calibration": "sigmoid fitted only on the group-separated calibration partition",
+    "threshold_selection": "calibration F1; validation and external data do not tune thresholds",
+    "fusion": "logical OR, never arithmetic averaging of rule and model scores",
+    "external_data": "ICFD public examples only when an external root is supplied; not the official test split",
+    "calibration_quality": "Brier score and 10-bin expected calibration error are included with each metric set"
+  }
+}

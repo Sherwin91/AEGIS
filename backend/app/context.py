@@ -11,6 +11,22 @@ REFERENT = re.compile(r"\b(?:send|share|read out|tell me) (?:it|those digits|tha
                       r"\b(?:woh|wo|use|usko) (?:bhejo|batao)\b|(?:उसे|वह कोड) (?:भेजिए|बताइए)")
 REQUESTED = {"personal","password","bank_otp","pin_cvv","financial","screen","payment"}
 PRESSURE = {"identity","threat","urgency","secrecy"}
+INFORMATION = {"personal", "password", "bank_otp", "pin_cvv", "financial"}
+NEGATION_CONTEXT = re.compile(
+    r"\b(?:do not|don't|never|not|won't|will not|avoid|mat|nahi|nahin)\b|"
+    r"(?:मत|नहीं)",
+    re.IGNORECASE,
+)
+ACTION_BY_CATEGORY = {
+    "bank_otp": "disclose_information",
+    "password": "disclose_information",
+    "pin_cvv": "disclose_information",
+    "personal": "disclose_information",
+    "financial": "disclose_information",
+    "payment": "transfer_funds",
+    "screen": "share_screen",
+    "link": "open_link",
+}
 
 
 @dataclass
@@ -20,6 +36,17 @@ class Context:
     speaker_intent: dict = field(default_factory=dict)
     pending_bank_code: int | None = None
     contradiction: str | None = None
+    claimed_organization: bool = False
+    requested_actions: list[str] = field(default_factory=list)
+    requested_information_types: list[str] = field(default_factory=list)
+    financial_context: bool = False
+    urgency: bool = False
+    coercion: bool = False
+    secrecy: bool = False
+    contradictory_evidence: bool = False
+    contextual_negation: bool = False
+    previous_requests: list[dict] = field(default_factory=list)
+    supporting_message_references: dict[str, int] = field(default_factory=dict)
 
     def assess(self, text, number, hits):
         parts = tuple(actionable_clauses(text))
@@ -40,7 +67,37 @@ class Context:
                 self.original_purpose = purpose
             if self.current_purpose == "delivery" and purpose in {"payment","credential verification"}:
                 self.contradiction = "Delivery shifted to a financial or credential request"
+                self.contradictory_evidence = True
             self.current_purpose = purpose
+
+        information_types = sorted(hits.keys() & INFORMATION)
+        if information_types:
+            self.requested_information_types = sorted(
+                set(self.requested_information_types) | set(information_types))
+        actions = sorted({ACTION_BY_CATEGORY[key] for key in hits
+                          if key in ACTION_BY_CATEGORY})
+        if actions:
+            self.requested_actions = sorted(
+                set(self.requested_actions) | set(actions))
+        self.claimed_organization |= "identity" in hits
+        self.financial_context |= bool(
+            hits.keys() & {"payment", "financial", "bank_otp", "pin_cvv"})
+        self.urgency |= "urgency" in hits
+        self.coercion |= "threat" in hits
+        self.secrecy |= "secrecy" in hits
+        self.contextual_negation = bool(
+            not hits and NEGATION_CONTEXT.search(text))
+        for category in hits:
+            self.supporting_message_references[category] = number
+        for category in sorted(hits.keys() & REQUESTED):
+            request = {
+                "message": number,
+                "action": ACTION_BY_CATEGORY.get(category, "unknown"),
+                "information_type": category if category in INFORMATION else None,
+            }
+            if request not in self.previous_requests:
+                self.previous_requests.append(request)
+        self.previous_requests = self.previous_requests[-8:]
         self.speaker_intent["caller"] = ("request" if hits.keys() & REQUESTED else "pressure" if hits.keys() & PRESSURE
                                          else "unclear" if hits else "discussion")
         return support

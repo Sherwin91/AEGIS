@@ -1,167 +1,229 @@
 {
   "application": "AEGIS",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "components": [
     {
       "ecosystem": "PyPI",
       "name": "annotated-doc",
       "version": "0.0.7",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "annotated-types",
       "version": "0.8.0",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "anyio",
       "version": "4.16.0",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "certifi",
       "version": "2026.11.20",
+      "scope": "application",
       "license": "MPL-2.0"
     },
     {
       "ecosystem": "PyPI",
       "name": "click",
       "version": "8.5.1",
+      "scope": "application",
       "license": "BSD-3-Clause"
     },
     {
       "ecosystem": "PyPI",
       "name": "fastapi",
       "version": "0.168.3",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "h11",
       "version": "0.16.0",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "httpcore",
       "version": "1.0.9",
+      "scope": "application",
       "license": "BSD-3-Clause"
     },
     {
       "ecosystem": "PyPI",
       "name": "httpx",
       "version": "0.29.0",
+      "scope": "application",
       "license": "BSD-3-Clause"
     },
     {
       "ecosystem": "PyPI",
       "name": "hypothesis",
       "version": "6.177.1",
+      "scope": "application",
       "license": "MPL-2.0"
     },
     {
       "ecosystem": "PyPI",
       "name": "idna",
       "version": "3.22",
+      "scope": "application",
       "license": "BSD-3-Clause"
     },
     {
       "ecosystem": "PyPI",
       "name": "iniconfig",
       "version": "2.3.1",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "itsdangerous",
       "version": "2.2.0",
+      "scope": "application",
       "license": "See installed metadata"
     },
     {
       "ecosystem": "PyPI",
       "name": "opentelemetry-api",
       "version": "1.46.2",
+      "scope": "application",
       "license": "Apache-2.0"
     },
     {
       "ecosystem": "PyPI",
       "name": "packaging",
       "version": "26.4",
+      "scope": "application",
       "license": "Apache-2.0 OR BSD-2-Clause"
     },
     {
       "ecosystem": "PyPI",
       "name": "pluggy",
       "version": "1.7.0",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "pydantic",
       "version": "2.14.4",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "pydantic_core",
       "version": "2.50.5",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "Pygments",
       "version": "2.21.0",
+      "scope": "application",
       "license": "BSD-2-Clause"
     },
     {
       "ecosystem": "PyPI",
       "name": "pytest",
       "version": "9.2.0",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "python-dotenv",
       "version": "1.2.4",
+      "scope": "application",
       "license": "BSD-3-Clause"
     },
     {
       "ecosystem": "PyPI",
       "name": "sortedcontainers",
       "version": "2.4.0",
+      "scope": "application",
       "license": "Apache 2.0"
     },
     {
       "ecosystem": "PyPI",
       "name": "starlette",
       "version": "1.11.0",
+      "scope": "application",
       "license": "BSD-3-Clause"
     },
     {
       "ecosystem": "PyPI",
       "name": "typing-inspection",
       "version": "0.4.5",
+      "scope": "application",
       "license": "MIT"
     },
     {
       "ecosystem": "PyPI",
       "name": "typing_extensions",
       "version": "4.16.0",
+      "scope": "application",
       "license": "PSF-2.0"
     },
     {
       "ecosystem": "PyPI",
       "name": "uvicorn",
       "version": "0.58.0",
+      "scope": "application",
       "license": "BSD-3-Clause"
     },
     {
       "ecosystem": "PyPI",
       "name": "websockets",
       "version": "17.4",
+      "scope": "application",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "joblib",
+      "version": "1.5.2",
+      "scope": "optional_ml",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "numpy",
+      "version": "2.3.5",
+      "scope": "optional_ml",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "scikit-learn",
+      "version": "1.8.0",
+      "scope": "optional_ml",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "scipy",
+      "version": "1.16.3",
+      "scope": "optional_ml",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "PyPI",
+      "name": "threadpoolctl",
+      "version": "3.6.0",
+      "scope": "optional_ml",
       "license": "BSD-3-Clause"
     },
     {

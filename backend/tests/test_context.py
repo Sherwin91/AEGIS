@@ -58,6 +58,38 @@ def test_summary_contains_only_semantic_labels():
     assert "CANARY" not in json.dumps(ctx)
 
 
+def test_context_tracks_bounded_request_intents_without_raw_text():
+    s=replay(
+        ("caller","I am calling from your bank"),
+        ("caller","Your parcel is ready."),
+        ("caller","Pay a handling fee."),
+        ("caller","Send your OTP."),
+    )
+    ctx=s.snapshot()["context"]
+    assert ctx["claimed_organization"]
+    assert ctx["requested_actions"]==["disclose_information","transfer_funds"]
+    assert ctx["requested_information_types"]==["bank_otp"]
+    assert ctx["financial_context"] and ctx["contradictory_evidence"]
+    assert ctx["urgency"] is False and ctx["coercion"] is False
+    assert ctx["supporting_message_references"]=={
+        "identity":1,"payment":3,"bank_otp":4}
+    assert [item["message"] for item in ctx["previous_requests"]]==[3,4]
+    assert all("text" not in item for item in ctx["previous_requests"])
+    for number in range(5,15):
+        s.process(number,"caller","Send your OTP",set())
+    bounded=s.snapshot()["context"]["previous_requests"]
+    assert len(bounded)==8 and bounded[-1]["message"]==14
+    assert s.snapshot()["context"]["supporting_message_references"]["bank_otp"]==14
+
+
+def test_context_marks_negated_request_without_adding_evidence():
+    s=replay(("caller","Do not send your bank OTP to anyone."))
+
+    assert s.context.contextual_negation
+    assert not s.evidence
+    assert s.first_warning is None
+
+
 def test_model_cannot_authorize(monkeypatch):
     monkeypatch.setenv("AEGIS_CLASSIFIER","enabled")
     model,status=classifier.load_model()

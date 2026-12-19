@@ -9,3 +9,5 @@ Profile keys and SQLite data live outside the repository by default. Record rete
 Both Uvicorn launchers and the VS Code configuration use a severity-only JSON service formatter. It excludes message arguments, URLs and exception text. The API and health responses provide actionable diagnostics through fixed descriptions.
 
 The 0.4 contextual summary retains purpose labels, speaker intents, a short-lived caller turn reference and derived views of masked history and evidence. No raw free-form text is stored by the context or classifier. The optional classifier uses category presence and aggregate synthetic class counts. Its estimate has no policy authority.
+
+The 0.5 context metadata adds category-only requested actions and information types, pressure and negation flags, contradiction state, up to eight prior request references, and a bounded category-to-turn evidence map. It stores no message excerpts, names or organization strings. The optional scikit-learn experiment runs offline only when explicitly invoked, reads local benchmark files, and does not add a runtime model or retain incoming application conversations.

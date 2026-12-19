@@ -1,5 +1,7 @@
 # Frozen evaluation
 
+**Status update (0.5.0):** This corpus and its 0.4 result remain frozen and unchanged, but after inspection during root-cause analysis it is classified as diagnostic data, not an untouched independent test set. It was not used for 0.5 training, feature selection or calibration. See [the 0.5 evaluation](EVALUATION_0.5.md) and [provenance](DATASET_PROVENANCE.md).
+
 The test corpus was committed in 49f0533 before the detection changes. It contains 540 unique conversations across 18 labelled story families, three language realizations, five initial situations and two user responses. Some endings introduce a fresh caller on the same order. The 54 distinct closing utterances have zero normalized exact matches across prior scripted/development turns. The story constructions were newly authored. Shared terminology and semantic overlap remain possible.
 
 This is a development-separated, author-labelled test. The same author prepared both the fixtures and implementation; independent human label review and double-blinding were unavailable. Variation within a family is correlated. The result measures these scripts, not 540 independent scam mechanisms. The labels were frozen and the detector was not retuned on the results.

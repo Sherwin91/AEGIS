@@ -1,4 +1,4 @@
-# AEGIS 0.4.0
+# AEGIS 0.5.0
 
 CYBER-02 local defensive conversation simulator. The browser and single-worker API run on loopback. Use fictional messages only. No credentials, GPU, external model, audio service or messaging account are needed.
 
@@ -29,10 +29,13 @@ Only curated simulation lines are displayed verbatim. Free-form text is evaluate
 ./scripts/test -q
 .venv/bin/python -m benchmarks.evaluate
 .venv/bin/python -m benchmarks.evaluate_heldout
+# Optional model comparison only:
+.venv/bin/pip install -r backend/requirements-ml.txt
+.venv/bin/python -m benchmarks.compare_models_05 --icfd-root /path/to/ICFD-31k
 (cd frontend && npm run build)
 ```
 
-The 25 replay fixtures and the former 500-conversation evaluation set are development inputs. The separately frozen 540-conversation corpus measures detection on new stories. See [evaluation results](docs/EVALUATION_0.4.md), [false negative analysis](docs/FALSE_NEGATIVE_ANALYSIS.md) and [verification](docs/VERIFICATION_0.4.md). Set AEGIS_CLASSIFIER=enabled for an optional offline advisory estimate. Policy and evidence remain deterministic.
+The 25 replay fixtures and the former 500-conversation evaluation set are development inputs. The frozen 540-conversation corpus is now diagnostic; its 7.4% recall is not an independent release estimate. The optional model benchmark uses the existing development set plus a source-pinned, small ICFD diagnostic pilot; no statistical model is used at application startup. See [root-cause analysis](docs/ROOT_CAUSE_0.5.md), [dataset provenance](docs/DATASET_PROVENANCE.md), [model comparison](docs/MODEL_COMPARISON.md), [evaluation](docs/EVALUATION_0.5.md) and [performance](docs/PERFORMANCE_0.5.md). Set AEGIS_CLASSIFIER=enabled for the existing optional offline advisory estimate; it does not influence policy or evidence.
 
 ## Layout
 
@@ -46,11 +49,11 @@ The 25 replay fixtures and the former 500-conversation evaluation set are develo
 
 ## Operating limits
 
-Each process supports 32 concurrent sessions and retains 80 recent turns per session. Message intake is limited to 60 turns per session per rolling minute. Critical signals and summary decisions survive turn eviction. Use one worker. Restarting loses in-memory sessions. Rules support selected English, Devanagari Hindi and Hinglish patterns. The held-out synthetic set measured 86% recall overall and 66.3% on Hinglish, so missed scams remain a material limitation. Ambiguity, indirect requests, unseen phrasing and mixed clauses need independent evaluation. Rule confidence is a heuristic strength label, not a calibrated probability. Rule verification establishes a pattern match, not the caller's real identity. Weights live alongside rules in detection.py and can be overridden by category in config.json. State thresholds and cooldowns are also configurable there.
+Each process supports 32 concurrent sessions and retains 80 recent turns per session. Message intake is limited to 60 turns per session per rolling minute. Critical signals and summary decisions survive turn eviction. Use one worker. Restarting loses in-memory sessions. Rules support selected English, Devanagari Hindi and Hinglish patterns. The former 500-example synthetic development corpus measured 86% recall overall and 66.3% on Hinglish; the subsequently inspected 540-example diagnostic corpus measured only 7.4% recall. Both are author-generated synthetic data, and recall on independent Hindi/Hinglish conversations is unverified. Ambiguity, indirect requests, unseen phrasing and mixed clauses remain material limitations. Rule confidence is a heuristic strength label, not a calibrated probability. Rule verification establishes a pattern match, not the caller's real identity. Weights live alongside rules in detection.py and can be overridden by category in config.json. State thresholds and cooldowns are also configurable there.
 
 The future provider contracts in interfaces.py are advisory. Runtime uses deterministic rules only. Before attaching Reality Scam Intercept or Watchdog, test each adapter against redacted inputs and policy isolation, then calibrate against independently labelled conversations.
 
-The implementation was exercised on Linux Mint 22.3 with an i3-1115G4 and 3.6 GiB usable memory. One post-replay process snapshot showed about 47 MiB resident for Uvicorn and 128 MiB for Vite. This excludes the browser, build tools and other processes. Local dependencies occupied 53 MiB for Python and 164 MiB for Node.
+The 0.4 implementation baseline was exercised on Linux Mint 22.3 with an i3-1115G4 and 3.6 GiB usable memory. The 0.5 candidate benchmark is offline and optional; it does not change application dependencies or startup. See [0.5 performance results](docs/PERFORMANCE_0.5.md) for measured benchmark process memory and the limits of those measurements.
 
 ## Hardened evaluation build (0.4.0)
 

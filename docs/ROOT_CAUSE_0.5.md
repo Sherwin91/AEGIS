@@ -1,0 +1,40 @@
+# AEGIS 0.5.0 detection-gap root cause
+
+## Scope and evidence
+
+This investigation was completed before changing detector code. The source commit `85865810ea18ac9652a3a72840417799a7bb1106` is preserved on `development/0.4.0`; work proceeds on `development/0.5.0`. The frozen corpus `evaluation/blind-0.4.jsonl` and committed result `benchmarks/blind-results-0.4.json` were not modified. The benchmark was replayed against the checked-in implementation and produced a JSON-identical result. The original 205 backend tests passed before implementation work.
+
+The corpus contains 540 conversations: 270 labelled positive and 270 negative; 180 rows per declared language (`en`, `hi`, `hinglish`); three caller/user turns per conversation; and 18 family IDs with 30 rows each. Each family has one label and category. It has no author, source, or explicit scenario-template fields. Unicode-aware normalization found 540 distinct complete transcripts and no exact duplicates. This does **not** make the 540 rows independent: each family repeats a decisive final utterance across ten rows per language. There are 27 distinct positive final utterances and 27 distinct negative final utterances among the 270 examples of each class, and 75 distinct utterances overall. The independent unit is closer to story/template family than row.
+
+The current evaluator processes conversation turns in order, resets the `Session` before a turn marked `new_caller`, and records the first policy action containing `WARNING`. Positive labels specify warning turn 3; negative labels specify no warning. All 540 records have non-empty text. The result file has 20 TP, 270 TN, 0 FP, and 250 FN. A replay found that **all 250 false-negative conversations finish with risk 0 and no evidence**. The 20 detected conversations are 10 Hindi coercion stories at risk 60 and 10 Hinglish financial stories at risk 45. No missed case was actually held as an outgoing disclosure. Thus the low recall is not explained by a misspelled turn, warning-counter drift, a score just below threshold, or a pause action being omitted by the metric.
+
+## Findings by hypothesis
+
+| Hypothesis | Finding |
+|---|---|
+| Evaluation implementation defect | No defect explaining the gap was reproduced. Labels, speakers and three-turn order are read directly from the JSONL; the frozen metrics are reproducible. The warning event is a policy warning (`SOFT_WARNING`/`STRONG_WARNING`), rather than any non-warning `MONITOR` event. |
+| Label disagreement | Unresolved, not demonstrated. Labels are author-provided and not independently adjudicated. The positive groups describe risky financial, credential, screen-access, coercion and secrecy behavior, but the corpus alone cannot establish inter-rater agreement. |
+| Thresholds too conservative | Not the primary cause. The warning threshold begins at 40 and a single payment rule (45) is sufficient. Every false negative had risk 0, so lowering score thresholds alone cannot recover them. |
+| Pattern overfitting / missing semantics | Strongly supported. The runtime has deterministic lexical rules and a small set of explicit cross-turn references, not a semantic classifier. It recognizes only two of the 27 repeated positive final-turn forms in this corpus. Many explicit requests are invisible to the feature extractor, so risk aggregation has nothing to sum. |
+| Insufficient diversity / distribution shift | Supported as a limitation. Although there are 540 distinct transcripts, there are only 18 story families and 27 unique positive decisive utterances, repeated ten times each. No source/author metadata permits a stronger source-disjoint analysis. The 0.3 development fixtures and this frozen set differ in scenarios and wording. |
+| Text normalization | The detector applies NFKC, lowercasing and clause/context suppression. No normalization defect was found that accounts for all zero-risk misses. Romanized and Devanagari Hindi are distinct forms; this corpus's language labels were preserved in analysis. |
+| Evidence aggregation / risk transitions | Evidence is deduplicated by category and severity is summed once per category; risk is capped at 100 and classified at configured thresholds 20/40/60/80. Sequential replay confirmed this path. Since missed conversations have no evidence, aggregation and transitions are downstream, not the cause. |
+| Optional classifier contribution | The classifier is disabled by default. When enabled it computes an advisory probability from deterministic category-presence counts; it does not change risk, warnings, evidence, or actions. Its counts were derived from the retired development corpus, so it is neither an independent semantic model nor evidence of classifier benefit. |
+
+## Dataset and overlap controls
+
+The blind corpus was committed in `49f0533` before the `0.4.0` detector changes. The previous 500-example `evaluation/heldout.jsonl` is already development data and was used by the earlier rule work and advisory category counts. It must not be described as an independent test set or used to claim new generalization. The frozen 540-example corpus has now been inspected for this investigation and is classified as **diagnostic**, not a future untouched test set. It remains immutable with its original labels and result.
+
+An audit-only Unicode-normalized comparison found no exact full-conversation or exact-message overlap between the 500 development records and the 540 diagnostic records. The modeling pipeline does not load or inspect the 540-record corpus. The development records were separated by inferred category/language/template group; all variations from each inferred group remain in one partition. The original 0.4 implementation's 86.0% result on the 500 records is a development result, not an independent generalization estimate.
+
+The ICFD-31k repository documents 31,000 synthetic conversations and separate official train, validation, test and cross-domain splits. Its data terms permit defensive research/education, prohibit offensive uses, and require written permission for commercial deployment. The complete Hugging Face dataset is gated behind acceptance of its conditions; an unauthenticated shard request returned HTTP 401. No credentials were available or used, and the full corpus was not downloaded. The upstream GitHub repository does publish 20 representative training examples (4,476 chunks) under the same defensive-use terms. These are a small sample, not the official test split, and cannot support release-level confidence.
+
+The four-hour stability artifacts were also inspected. The expected `final.json` and `soak.json` are zero bytes. The RSS log has 16 samples spanning 225 seconds (3.75 minutes), not four hours. This is incomplete smoke-run evidence; no four-hour completion claim is supported.
+
+## Context metadata change
+
+The 0.5 work adds bounded, text-free context fields for claimed institutional authority, requested action and information-type categories, financial context, pressure indicators, negation, contradiction, and up to eight previous request references. Supporting evidence is represented by category and turn number. These fields summarize deterministic rule hits; they are not semantic ground truth and do not add risk, warn, authorize actions, or retain message text. A regression test verifies a negated instruction is marked as context while adding no evidence.
+
+## Root-cause conclusion
+
+The performance gap is primarily **feature-coverage/generalization failure**: sparse hand-written rules see no positive signal in most new story language, with a second major limitation being correlated, author-generated evaluation examples that overstate effective sample size. No evidence supports changing thresholds as a sufficient fix. Evaluation mechanics reproduce the reported numbers, but independent label quality and broad real-world generalization remain unverified. A statistical model will be considered only through group-separated development, calibration and validation, with untouched source-disjoint data for confirmation. No test corpus will be tuned against.

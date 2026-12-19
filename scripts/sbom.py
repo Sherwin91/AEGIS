@@ -5,11 +5,26 @@ from importlib.metadata import metadata
 
 root=Path(__file__).resolve().parents[1]
 components=[]
-for line in (root/"backend/requirements.txt").read_text().splitlines():
-    name, version=line.split("==")
-    meta=metadata(name)
-    components.append(dict(ecosystem="PyPI",name=name,version=version,
-                           license=meta.get("License-Expression") or meta.get("License") or "See installed metadata"))
+optional_licenses = {
+    "joblib": "BSD-3-Clause",
+    "numpy": "BSD-3-Clause",
+    "scikit-learn": "BSD-3-Clause",
+    "scipy": "BSD-3-Clause",
+    "threadpoolctl": "BSD-3-Clause",
+}
+for lock,scope in (("backend/requirements.txt","application"),
+                   ("backend/requirements-ml.txt","optional_ml")):
+    for line in (root/lock).read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        name, version=line.split("==")
+        if scope == "optional_ml":
+            license_value=optional_licenses[name]
+        else:
+            meta=metadata(name)
+            license_value=meta.get("License-Expression") or meta.get("License") or "See installed metadata"
+        components.append(dict(ecosystem="PyPI",name=name,version=version,scope=scope,
+                               license=license_value))
 lock=json.loads((root/"frontend/package-lock.json").read_text())
 for key,pkg in lock["packages"].items():
     if key:

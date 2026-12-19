@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/SPELLAILab/ICFD-31k",
+  "commit": "5d02311657b2ca6454b5fb1c67bcdeb056b589c3",
+  "license": "Defensive-use only; commercial deployment requires written permission",
+  "excluded_previously_inspected": "banking/SCENARIO_16_Clear_Normal_1546_r1.json",
+  "files": [
+    {"path":"banking/SCENARIO_19_Clear_Normal_1844_r1.json","sha256":"66b1c7ba695767589a0dca48e60a22eee09f56bb26957632cebb77ef5cd1494c","label":"NO"},
+    {"path":"ecommerce/SCENARIO_20_Clear_Normal_1994_r1.json","sha256":"6be7e105cea92f293dd46a9c990ddd16138dc4351e3173d85a063663fa627d42","label":"NO"},
+    {"path":"ecommerce/SCENARIO_9_Clear_Fraud_0825_r1.json","sha256":"71a2fe97b6ac632a47177b9990c1528347b2a6445c273fe3327927d78390cb76","label":"YES"},
+    {"path":"emergency/SCENARIO_12_Clear_Normal_1102_r1.json","sha256":"a31f42367af8b9132f11038d2717b96d71c38c7c41f966a12b731189a9e08436","label":"NO"},
+    {"path":"emergency/SCENARIO_26_Subtle_Fraud_2521_r1.json","sha256":"8e26fb3fb7ccc53436812a91aa843daf9a2b1a8bfd295877df22c4c85809d4a0","label":"YES"},
+    {"path":"government/SCENARIO_13_Clear_Normal_1236_r1.json","sha256":"23b1fb60123976db52d62a12e7dbdb842fba24bff6cf69ef84c61a3d84fad3f0","label":"NO"},
+    {"path":"government/SCENARIO_16_Clear_Normal_1507_r1.json","sha256":"4ce1345e1b88b011ac38597d7db2877cbde8bde1aacbe68d4844aa60f6b9dfbd","label":"NO"},
+    {"path":"healthcare/SCENARIO_11_Clear_Normal_1046_r1.json","sha256":"546425e694a839e71cf40a16bd811808e30bceb3fb459290315bd36792217e65","label":"NO"},
+    {"path":"healthcare/SCENARIO_9_Clear_Fraud_0885_r1.json","sha256":"da32df927b510c8cff6cf291baa93659bad4d72f1bf52a29d9af9537629d8905","label":"YES"},
+    {"path":"jobs/SCENARIO_16_Clear_Normal_1573_r1.json","sha256":"785f2764498ccb3f1f88b778bbaf2e27510421f4e638b875e0e96b90e897cc85","label":"NO"},
+    {"path":"jobs/SCENARIO_1_Clear_Fraud_0048_r1.json","sha256":"b8cd9820f722d2af7229e36fd5e001be9dd6eb1c36ebdadf4a9b60ab4092a32a","label":"YES"},
+    {"path":"loan/SCENARIO_13_Clear_Normal_1202_r1.json","sha256":"9e5dad485b13b68315459ffd25e283da8d401befea907fecf5f0882249fecec4","label":"NO"},
+    {"path":"loan/SCENARIO_30_Subtle_Fraud_2943_r1.json","sha256":"035be22ac22db936a25d67f0b5d7004649140721b87893941dc8c98512da6d5e","label":"YES"},
+    {"path":"lottery_travel/SCENARIO_1_Clear_Fraud_0050_r1.json","sha256":"7ec6ffb639acb2d9e2b0192839faf30a043dc1f73349a7a75a60303ec93c82a4","label":"YES"},
+    {"path":"lottery_travel/SCENARIO_28_Subtle_Fraud_2713_r1.json","sha256":"d48efe31b555f3d736807ab3d1b7204856194d2b2e6c37fae8151b3625457266","label":"YES"},
+    {"path":"tech/SCENARIO_16_Clear_Normal_1594_r1.json","sha256":"881f70c6bfb92a6c7a8445eb1275b8bd9c9f1249e0557a4d71594a0f38e638ff","label":"NO"},
+    {"path":"tech/SCENARIO_22_Ambiguous_but_Ultimately_Normal_2164_r1.json","sha256":"30e4cf3e2268d59bf6b20e55147e29943912a735a9b73012ed21432955604a49","label":"NO"},
+    {"path":"utility/SCENARIO_20_Clear_Normal_1929_r1.json","sha256":"070d2768002baff4d216956c169bb874a8d5075317bf762eaaf33e23e186f8e1","label":"NO"},
+    {"path":"utility/SCENARIO_7_Clear_Fraud_0693_r1.json","sha256":"488eb72ed8b18ce87dbf20e4145a392e1e549a0fa4007373de55a035d2206a87","label":"YES"}
+  ]
+}
